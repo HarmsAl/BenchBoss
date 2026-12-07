@@ -1089,6 +1089,7 @@
       },
       shifts: {
         rinkMode: "Rink A (Single Bench)",
+        activeSet: "G1_A",
         currentShift: 1,
         secondsRemaining: 120,
         timerRunning: false,
@@ -1099,18 +1100,77 @@
         shotPoints: []
       }
     };
+    // Compute 32-Shift Equal Ice Rotation across 2 Games x 2 Sides (4 Roster Sets) with F1(Dog), F2(Fox), D1(Hawk), D2(Rhino)
+    function getShiftSetRoster(activeSet) {
+      const setCode = activeSet || "G1_A";
+      const isGame2 = setCode.startsWith("G2");
+      const targetSide = setCode.endsWith("_B") ? "B" : "A";
+      const byRank = [...state.players].sort((a, b) => (Number(a.rank) || 99) - (Number(b.rank) || 99) || a.id - b.id);
 
-    let activeModal = null;
-    let toastTimer = null;
-    let undoCallback = null;
-    let timerInterval = null;
+      const allDressed = byRank.filter(p => p.present);
+      const goalies = allDressed.filter(p => p.pos === "G");
+      const skaters = allDressed.filter(p => p.pos !== "G").map(p => ({
+        ...p,
+        ab: computePlayerAbMeta(p, byRank)
+      }));
 
-    function esc(str) {
-      return String(str == null ? "" : str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+      let sideSkaters = [];
+      if (state.splitMode === "Balanced A/B") {
+        sideSkaters = skaters.filter(p => p.ab.balanced === targetSide);
+      } else {
+        sideSkaters = skaters.filter(p => (isGame2 ? p.ab.modGame2 : p.ab.modGame1) === targetSide);
+      }
+
+      if (!sideSkaters.length) sideSkaters = skaters;
+
+      const goalie = targetSide === "A"
+        ? (goalies[0] || null)
+        : (goalies[1] || goalies[0] || null);
+
+      const labelMap = {
+        G1_A: "Game 1 • Side A",
+        G1_B: "Game 1 • Side B",
+        G2_A: "Game 2 • Side A",
+        G2_B: "Game 2 • Side B"
+      };
+
+      return {
+        setCode,
+        label: labelMap[setCode] || "Game 1 • Side A",
+        isGame2,
+        targetSide,
+        skaters: sideSkaters,
+        goalie
+      };
+    }
+
+    function getShiftLineup(shiftNum, activeSetOverride) {
+      const setInfo = getShiftSetRoster(activeSetOverride || state.shifts.activeSet);
+      const dressedSkaters = setInfo.skaters;
+      const goalie = setInfo.goalie;
+
+      if (!dressedSkaters.length) {
+        return { onIce: [], bench: [], goalie, half: shiftNum <= 16 ? 1 : 2, setInfo };
+      }
+
+      const n = dressedSkaters.length;
+      const offset = ((shiftNum - 1) * 4) % n;
+      const roleLabels = ["F1 (Dog)", "F2 (Fox)", "D1 (Hawk)", "D2 (Rhino)"];
+      const selected = [];
+      const selectedIds = new Set();
+
+      for (let i = 0; i < Math.min(4, n); i++) {
+        const pl = dressedSkaters[(offset + i) % n];
+        selectedIds.add(pl.id);
+        let role = roleLabels[i] || "Skater";
+        if (shiftNum > 16 && pl.pos === "D" && i < 2) {
+          role = `${roleLabels[i]} • U9 D→F`;
+        }
+        selected.push({ ...pl, shiftRole: role });
+      }
+
+      const bench = dressedSkaters.filter(p => !selectedIds.has(p.id));
+      return { onIce: selected, bench, goalie, half: shiftNum <= 16 ? 1 : 2, setInfo };
     }
 
     function getTeamBrand() {
@@ -1509,13 +1569,23 @@
       const team = getTeamBrand();
       const activeGame = getActiveGame();
       const sh = state.shifts;
-      const lineup = getShiftLineup(sh.currentShift);
+      const activeSet = sh.activeSet || "G1_A";
+      const lineup = getShiftLineup(sh.currentShift, activeSet);
+      const nextShiftNum = sh.currentShift < 32 ? sh.currentShift + 1 : 1;
+      const nextLineup = getShiftLineup(nextShiftNum, activeSet);
+
+      const setsMeta = [
+        { code: "G1_A", title: "Game 1 • Side A", sub: "1st Game • Rink A" },
+        { code: "G1_B", title: "Game 1 • Side B", sub: "1st Game • Rink B" },
+        { code: "G2_A", title: "Game 2 • Side A", sub: "2nd Game • Rink A" },
+        { code: "G2_B", title: "Game 2 • Side B", sub: "2nd Game • Rink B" }
+      ];
 
       return `
         <div class="bench-hero">
           <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
             <div>
-              <span class="badge badge-live">LIVE BENCH TIMER &bull; HALF ${lineup.half} OF 2</span>
+              <span class="badge badge-live">LIVE BENCH TIMER &bull; ${esc(lineup.setInfo.label)} &bull; HALF ${lineup.half} OF 2</span>
               <h2 style="margin:4px 0 0;font-size:20px;font-weight:900;">Shift #${sh.currentShift} of 32 &bull; <span class="tabular-nums" style="color:var(--accent);">${formatClock(sh.secondsRemaining)}</span></h2>
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
@@ -1525,6 +1595,32 @@
               <button type="button" class="btn btn-primary btn-sm" data-action="toggle-timer">${sh.timerRunning ? "Pause Clock" : "Start Clock"}</button>
               <button type="button" class="btn btn-sm" data-action="reset-timer">Reset 2:00</button>
               <button type="button" class="btn btn-success btn-sm" data-action="next-shift">Next Shift &rarr;</button>
+            </div>
+          </div>
+
+          <div style="margin-top:12px;padding-top:12px;border-top:1px solid #334155;">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+              <span style="font-size:11px;font-weight:800;color:#94a3b8;text-transform:uppercase;letter-spacing:0.04em;">
+                4 Roster Sets (2 Games &times; Side A / Side B) &bull; Mode: <strong style="color:#ffffff;">${esc(state.splitMode)}</strong>
+              </span>
+              <button type="button" class="btn btn-sm" style="background:#1e293b;color:#fde047;border-color:#475569;" data-action="flip-shift-side">
+                Quick Flip Side (${lineup.setInfo.targetSide === "A" ? "A → B" : "B → A"})
+              </button>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;">
+              ${setsMeta.map(sm => {
+                const info = getShiftSetRoster(sm.code);
+                const isAct = activeSet === sm.code;
+                return `
+                  <button type="button" data-action="select-shift-set" data-set="${sm.code}" style="text-align:left;padding:9px 11px;border-radius:10px;border:2px solid ${isAct ? "var(--accent)" : "#334155"};background:${isAct ? "rgba(234,179,8,0.16)" : "#1e293b"};color:#ffffff;cursor:pointer;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:900;color:${isAct ? "var(--accent)" : "#ffffff"};">
+                      <span>${esc(sm.title)}</span>
+                      <span>${info.skaters.length} Sk</span>
+                    </div>
+                    <div style="font-size:11px;color:#cbd5e1;margin-top:2px;">Goalie: ${info.goalie ? `#${info.goalie.num} ${esc(info.goalie.name.split(" ")[0])}` : "TBD"}</div>
+                  </button>
+                `;
+              }).join("")}
             </div>
           </div>
 
@@ -1567,35 +1663,57 @@
           ` : ""}
         </div>
 
-        <section class="card">
-          <div class="card-header">
-            <div>
-              <h2 class="card-title">On Ice Now &mdash; Shift #${sh.currentShift}</h2>
-              <p class="card-sub">Goalie in Net: <strong>${lineup.goalie ? `#${lineup.goalie.num} ${esc(lineup.goalie.name)}` : "Unassigned"}</strong> &bull; ${sh.currentShift > 16 ? "2nd Half: Defensemen rotated to Forward" : "1st Half: Standard Positions"}</p>
-            </div>
-          </div>
-          <div class="grid-4">
-            ${lineup.onIce.map(p => `
-              <div class="stat-tile highlight">
-                <div class="stat-label">${esc(p.shiftRole)}</div>
-                <div style="font-size:18px;font-weight:900;margin-top:4px;">#${p.num} ${esc(p.name)}</div>
-                <div class="stat-foot">G: ${p.goals} &bull; A: ${p.assists} &bull; SOG: ${p.shots}</div>
+        <div class="grid-2">
+          <section class="card" style="border:2px solid var(--accent);">
+            <div class="card-header">
+              <div>
+                <span class="badge badge-win">ON ICE NOW</span>
+                <h2 class="card-title" style="margin-top:4px;">Shift #${sh.currentShift} &mdash; ${esc(lineup.setInfo.label)}</h2>
+                <p class="card-sub">Goalie: <strong>${lineup.goalie ? `#${lineup.goalie.num} ${esc(lineup.goalie.name)}` : "Unassigned"}</strong> &bull; Bench: ${lineup.bench.map(b => `#${b.num} ${esc(b.name.split(" ")[0])}`).join(", ") || "None"}</p>
               </div>
-            `).join("")}
-          </div>
-        </section>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              ${lineup.onIce.map(p => `
+                <div class="stat-tile highlight">
+                  <div class="stat-label" style="color:#0f172a;">${esc(p.shiftRole)}</div>
+                  <div style="font-size:17px;font-weight:900;margin-top:3px;">#${p.num} ${esc(p.name)}</div>
+                  <div class="stat-foot">G: ${p.goals} &bull; A: ${p.assists} &bull; SOG: ${p.shots}</div>
+                </div>
+              `).join("")}
+            </div>
+          </section>
+
+          <section class="card" style="background:#f8fafc;border:2px dashed #94a3b8;">
+            <div class="card-header">
+              <div>
+                <span class="badge badge-api">ON DECK &mdash; TAP DOORS NEXT</span>
+                <h2 class="card-title" style="margin-top:4px;">Next Shift #${nextShiftNum} &mdash; ${esc(nextLineup.setInfo.label)}</h2>
+                <p class="card-sub">Line up players at the bench gate in order: <strong>Dog &rarr; Fox &rarr; Hawk &rarr; Rhino</strong></p>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              ${nextLineup.onIce.map(p => `
+                <div class="stat-tile" style="background:#ffffff;">
+                  <div class="stat-label">${esc(p.shiftRole)}</div>
+                  <div style="font-size:16px;font-weight:900;margin-top:3px;">#${p.num} ${esc(p.name)}</div>
+                  <div class="stat-foot">Ready on Bench</div>
+                </div>
+              `).join("")}
+            </div>
+          </section>
+        </div>
 
         <section class="card">
           <div class="card-header">
             <div>
-              <h2 class="card-title">32-Shift Rotation Matrix</h2>
-              <p class="card-sub">Tap any shift cell to jump directly to that shift</p>
+              <h2 class="card-title">32-Shift Rotation Matrix (${esc(lineup.setInfo.label)})</h2>
+              <p class="card-sub">F1(Dog), F2(Fox), D1(Hawk), D2(Rhino) for every shift &bull; Tap any shift card to jump</p>
             </div>
           </div>
           <div class="shift-matrix">
             ${Array.from({ length: 32 }, (_, idx) => {
               const sNum = idx + 1;
-              const info = getShiftLineup(sNum);
+              const info = getShiftLineup(sNum, activeSet);
               const cls = sNum === sh.currentShift ? "current" : (sNum < sh.currentShift ? "done" : "");
               return `
                 <div class="shift-cell ${cls}" data-action="jump-shift" data-shift="${sNum}">
@@ -1603,8 +1721,8 @@
                     <span>Shift #${sNum}</span>
                     <span>H${info.half}</span>
                   </div>
-                  <div style="font-size:11.5px;margin-top:4px;font-weight:700;">
-                    ${info.onIce.map(x => `#${x.num}`).join(", ") || "-"}
+                  <div style="font-size:11px;margin-top:5px;line-height:1.35;">
+                    ${info.onIce.map(x => `<div><strong>${esc(x.shiftRole.split(" ")[0])}:</strong> #${x.num} ${esc(x.name.split(" ")[0])}</div>`).join("")}
                   </div>
                 </div>
               `;
@@ -1665,46 +1783,242 @@
     }
 
     function renderRankingsTab() {
-// ... existing code ... -->
-    function renderStatsTab() {
-      const sorted = [...state.players].sort((a, b) => ((b.goals + b.assists) - (a.goals + a.assists)) || b.goals - a.goals || a.num - b.num);
+      const sec = state.security;
+      if (!sec.rankingsUnlocked) {
+        const dots = Array.from({ length: 4 }, (_, i) => `<span class="pin-dot ${i < sec.pinBuffer.length ? "filled" : ""}"></span>`).join("");
+        return `
+          <div class="pin-gate-wrap">
+            <div style="font-size:32px;margin-bottom:6px;">&#128274;</div>
+            <h2 style="margin:0;font-size:19px;font-weight:900;">Confidential Roster &amp; A/B Splits</h2>
+            <p style="margin:6px 0 0;font-size:13px;color:#475569;">Enter your Coach PIN to manage the master roster, Hockey Canada Balanced / Modified A/B assignments, and player rankings.</p>
+            <div class="pin-dots">${dots}</div>
+            ${sec.pinError ? `<div style="color:#dc2626;font-size:12.5px;font-weight:800;margin-bottom:10px;">${esc(sec.pinError)}</div>` : ""}
+            <div class="pin-keypad">
+              ${[1,2,3,4,5,6,7,8,9].map(d => `<button type="button" class="pin-key" data-action="pin-digit" data-digit="${d}">${d}</button>`).join("")}
+              <button type="button" class="pin-key key-action" data-action="pin-clear">Clear</button>
+              <button type="button" class="pin-key" data-action="pin-digit" data-digit="0">0</button>
+              <button type="button" class="pin-key key-unlock" data-action="pin-submit">Unlock</button>
+            </div>
+            <div style="font-size:11.5px;color:#64748b;">Default Coach PIN: <strong>2018</strong> &bull; <button type="button" style="background:none;border:none;color:#2563eb;font-weight:700;cursor:pointer;text-decoration:underline;padding:0;" data-action="pin-reset-default">Reset to 2018</button></div>
+          </div>
+        `;
+      }
+
+      const byRank = [...state.players].sort((a, b) => (Number(a.rank) || 99) - (Number(b.rank) || 99) || a.id - b.id);
+      const enriched = byRank.map(p => ({ ...p, ab: computePlayerAbMeta(p, byRank) }));
+
+      const flt = state.rosterFilter;
+      const q = (flt.search || "").trim().toLowerCase();
+      let filtered = enriched.filter(p => {
+        if (q && !p.name.toLowerCase().includes(q) && !String(p.num).includes(q)) return false;
+        if (flt.pos !== "ALL" && p.pos !== flt.pos) return false;
+        if (flt.hand !== "ALL" && p.hand !== flt.hand) return false;
+        if (flt.group !== "ALL" && p.ab.group !== flt.group) return false;
+        if (flt.balanced !== "ALL" && p.ab.balanced !== flt.balanced) return false;
+        if (flt.game1 !== "ALL" && p.ab.modGame1 !== flt.game1) return false;
+        if (flt.game2 !== "ALL" && p.ab.modGame2 !== flt.game2) return false;
+        return true;
+      });
+
+      if (flt.sortBy === "num") filtered.sort((a, b) => a.num - b.num);
+      else if (flt.sortBy === "name") filtered.sort((a, b) => a.name.localeCompare(b.name));
+      else filtered.sort((a, b) => a.ab.effectiveRank - b.ab.effectiveRank);
+
+      const recs = computeRecords();
+      const totalStandings = [
+        ...PEER_STANDINGS.map(s => ({ ...s, pts: s.w * 2 + s.t, diff: s.gf - s.ga, isUs: false })),
+        {
+          team: getTeamBrand().teamName,
+          gp: recs.league.gp,
+          w: recs.league.w,
+          l: recs.league.l,
+          t: recs.league.t,
+          pts: recs.league.pts,
+          gf: recs.league.gf,
+          ga: recs.league.ga,
+          diff: recs.league.diff,
+          isUs: true
+        }
+      ].sort((a, b) => b.pts - a.pts || b.w - a.w || b.diff - a.diff);
+
       return `
-        <section class="card">
+        <section class="card" style="border-left:5px solid var(--accent);">
           <div class="card-header">
             <div>
-              <h2 class="card-title">Season Player Statistics</h2>
-              <p class="card-sub">Live goals, assists, points, shots on goal, and positional shift distribution</p>
+              <span class="badge badge-win">&#128275; UNLOCKED &bull; MASTER ROSTER SOURCE DATA</span>
+              <h2 class="card-title" style="margin-top:4px;">Roster Management &amp; Hockey Canada A/B Splits</h2>
+              <p class="card-sub">Add, edit, delete, and rank players (#1&ndash;#${state.players.length}) &bull; Drives Balanced A/B and Modified A/B Game 1 &amp; Game 2 sets</p>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+              <button type="button" class="btn btn-primary btn-sm" data-action="toggle-add-player">+ Add Player</button>
+              <button type="button" class="btn btn-sm" data-action="toggle-change-pin">Change PIN</button>
+              <button type="button" class="btn btn-danger btn-sm" data-action="lock-rankings-now">&#128274; Lock Tab</button>
             </div>
           </div>
+
+          ${sec.showChangePinForm ? `
+            <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:12px;margin-bottom:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+              <input type="password" inputmode="numeric" maxlength="8" id="newCoachPinInput" class="input" placeholder="New PIN (4-8 digits)" style="width:165px;">
+              <input type="password" inputmode="numeric" maxlength="8" id="confirmCoachPinInput" class="input" placeholder="Confirm PIN" style="width:165px;">
+              <button type="button" class="btn btn-success btn-sm" data-action="save-new-coach-pin">Save PIN</button>
+              <label style="font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:5px;margin-left:8px;">
+                <input type="checkbox" id="chkAutoLockTab" ${sec.autoLockOnTabSwitch ? "checked" : ""}> Auto-lock on tab switch
+              </label>
+            </div>
+          ` : ""}
+
+          ${sec.showAddPlayerForm ? `
+            <div style="background:#fefce8;border:1px solid #fde047;border-radius:12px;padding:12px;margin-bottom:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+              <input type="number" id="newPlNum" class="input" placeholder="#" style="width:68px;" value="${state.players.length + 2}">
+              <input type="text" id="newPlName" class="input" placeholder="Player Full Name" style="min-width:190px;flex:1;">
+              <select id="newPlPos" class="select" style="width:82px;"><option value="F">F</option><option value="D">D</option><option value="G">G</option></select>
+              <select id="newPlHand" class="select" style="width:82px;"><option value="R">R</option><option value="L">L</option></select>
+              <input type="number" id="newPlRank" class="input" placeholder="Rank" style="width:78px;" value="${state.players.length + 1}">
+              <select id="newPlBal" class="select" style="width:110px;"><option value="A">Bal: A</option><option value="B">Bal: B</option></select>
+              <button type="button" class="btn btn-success btn-sm" data-action="save-new-player">Save Player</button>
+            </div>
+          ` : ""}
+
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;background:#0f172a;color:#ffffff;padding:12px 14px;border-radius:12px;margin-bottom:12px;">
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+              <span style="font-size:12px;font-weight:800;color:#94a3b8;">SPLIT FORMAT:</span>
+              <button type="button" class="btn btn-sm ${state.splitMode === "Modified A/B" ? "btn-primary" : ""}" data-action="set-split-mode" data-mode="Modified A/B">Modified A/B (Grp 1/2/3)</button>
+              <button type="button" class="btn btn-sm ${state.splitMode === "Balanced A/B" ? "btn-primary" : ""}" data-action="set-split-mode" data-mode="Balanced A/B">Balanced A/B</button>
+              <button type="button" class="btn btn-sm" data-action="auto-snake-balanced">Auto 1-2-2-1 Snake</button>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button type="button" class="btn btn-success btn-sm" data-action="apply-ab-game" data-ab-game="1">Set Game 1 Lineups</button>
+              <button type="button" class="btn btn-info btn-sm" data-action="apply-ab-game" data-ab-game="2">Set Game 2 Lineups</button>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px;background:#f8fafc;padding:10px;border-radius:10px;border:1px solid #e2e8f0;">
+            <input type="text" id="fltRosterSearch" class="input" placeholder="Filter name or #..." style="min-width:160px;flex:1;" value="${esc(flt.search)}">
+            <select id="fltRosterPos" class="select"><option value="ALL">Pos: All</option><option value="F" ${flt.pos === "F" ? "selected" : ""}>F</option><option value="D" ${flt.pos === "D" ? "selected" : ""}>D</option><option value="G" ${flt.pos === "G" ? "selected" : ""}>G</option></select>
+            <select id="fltRosterHand" class="select"><option value="ALL">Shoots: All</option><option value="L" ${flt.hand === "L" ? "selected" : ""}>Left (L)</option><option value="R" ${flt.hand === "R" ? "selected" : ""}>Right (R)</option></select>
+            <select id="fltRosterGroup" class="select"><option value="ALL">Group: All</option><option value="Group 1" ${flt.group === "Group 1" ? "selected" : ""}>Group 1 (Core A)</option><option value="Group 2" ${flt.group === "Group 2" ? "selected" : ""}>Group 2 (Mid)</option><option value="Group 3" ${flt.group === "Group 3" ? "selected" : ""}>Group 3 (Core B)</option></select>
+            <select id="fltRosterBalanced" class="select"><option value="ALL">Balanced: All</option><option value="A" ${flt.balanced === "A" ? "selected" : ""}>Bal: A</option><option value="B" ${flt.balanced === "B" ? "selected" : ""}>Bal: B</option></select>
+            <select id="fltRosterGame1" class="select"><option value="ALL">Game 1: All</option><option value="A" ${flt.game1 === "A" ? "selected" : ""}>G1: A</option><option value="B" ${flt.game1 === "B" ? "selected" : ""}>G1: B</option></select>
+            <select id="fltRosterGame2" class="select"><option value="ALL">Game 2: All</option><option value="A" ${flt.game2 === "A" ? "selected" : ""}>G2: A</option><option value="B" ${flt.game2 === "B" ? "selected" : ""}>G2: B</option></select>
+            <select id="fltRosterSort" class="select"><option value="rank" ${flt.sortBy === "rank" ? "selected" : ""}>Sort: Rank</option><option value="num" ${flt.sortBy === "num" ? "selected" : ""}>Sort: Jersey #</option><option value="name" ${flt.sortBy === "name" ? "selected" : ""}>Sort: Name</option></select>
+            <button type="button" class="btn btn-sm" data-action="reset-roster-filters">Reset</button>
+          </div>
+
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
+                  <th>Rank</th>
+                  <th>Balanced</th>
                   <th>#</th>
                   <th>Player</th>
                   <th>Pos</th>
+                  <th>Shoots</th>
+                  <th>Group</th>
+                  <th>A/B Game 1</th>
+                  <th>A/B Game 2</th>
+                  <th>Dressed</th>
+                  <th>Manage</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${filtered.map(p => {
+                  if (sec.editingPlayerId === p.id) {
+                    return `
+                      <tr style="background:#fefce8;">
+                        <td><input type="number" id="edPlRank-${p.id}" class="input" style="width:62px;min-height:32px;padding:4px;" value="${p.ab.effectiveRank}"></td>
+                        <td><select id="edPlBal-${p.id}" class="select" style="min-height:32px;padding:4px;"><option value="A" ${p.ab.balanced === "A" ? "selected" : ""}>A</option><option value="B" ${p.ab.balanced === "B" ? "selected" : ""}>B</option></select></td>
+                        <td><input type="number" id="edPlNum-${p.id}" class="input" style="width:60px;min-height:32px;padding:4px;" value="${p.num}"></td>
+                        <td><input type="text" id="edPlName-${p.id}" class="input" style="min-width:150px;min-height:32px;padding:4px;" value="${esc(p.name)}"></td>
+                        <td><select id="edPlPos-${p.id}" class="select" style="min-height:32px;padding:4px;"><option value="F" ${p.pos === "F" ? "selected" : ""}>F</option><option value="D" ${p.pos === "D" ? "selected" : ""}>D</option><option value="G" ${p.pos === "G" ? "selected" : ""}>G</option></select></td>
+                        <td><select id="edPlHand-${p.id}" class="select" style="min-height:32px;padding:4px;"><option value="R" ${p.hand === "R" ? "selected" : ""}>R</option><option value="L" ${p.hand === "L" ? "selected" : ""}>L</option></select></td>
+                        <td>${esc(p.ab.group)}</td>
+                        <td><strong>${p.ab.modGame1}</strong></td>
+                        <td><strong>${p.ab.modGame2}</strong></td>
+                        <td>${p.present ? "Yes" : "Out"}</td>
+                        <td style="white-space:nowrap;">
+                          <button type="button" class="btn btn-success btn-sm" data-action="save-roster-player" data-id="${p.id}">Save</button>
+                          <button type="button" class="btn btn-sm" data-action="cancel-edit-player">Cancel</button>
+                        </td>
+                      </tr>
+                    `;
+                  }
+                  return `
+                    <tr>
+                      <td style="white-space:nowrap;">
+                        <strong>#${p.ab.effectiveRank}</strong>
+                        <button type="button" class="btn btn-sm" style="min-height:24px;padding:1px 5px;font-size:10px;" data-action="move-player-rank" data-id="${p.id}" data-dir="-1">&#9650;</button>
+                        <button type="button" class="btn btn-sm" style="min-height:24px;padding:1px 5px;font-size:10px;" data-action="move-player-rank" data-id="${p.id}" data-dir="1">&#9660;</button>
+                      </td>
+                      <td>
+                        <button type="button" class="badge ${p.ab.balanced === "A" ? "badge-api" : "badge-tie"}" style="border:none;cursor:pointer;" data-action="toggle-player-balanced" data-id="${p.id}">${p.ab.balanced}</button>
+                      </td>
+                      <td><strong>#${p.num}</strong></td>
+                      <td><strong>${esc(p.name)}</strong></td>
+                      <td><span class="badge badge-sched">${esc(p.pos)}</span></td>
+                      <td>${esc(p.hand)}</td>
+                      <td><span style="font-size:12px;font-weight:700;">${esc(p.ab.group)}</span></td>
+                      <td><span class="badge ${p.ab.modGame1 === "A" ? "badge-api" : "badge-tie"}">${p.ab.modGame1}</span></td>
+                      <td><span class="badge ${p.ab.modGame2 === "A" ? "badge-api" : "badge-tie"}">${p.ab.modGame2}</span></td>
+                      <td>
+                        <button type="button" class="btn btn-sm ${p.present ? "btn-success" : "btn-danger"}" style="min-height:28px;padding:2px 8px;font-size:11px;" data-action="toggle-roster-present" data-id="${p.id}">${p.present ? "In" : "Out"}</button>
+                      </td>
+                      <td style="white-space:nowrap;">
+                        <button type="button" class="btn btn-sm" data-action="edit-roster-player" data-id="${p.id}">Edit</button>
+                        <button type="button" class="btn btn-danger btn-sm" data-action="delete-roster-player" data-id="${p.id}">Delete</button>
+                      </td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">
+                <a href="${HOCKEY_CALGARY_STANDINGS_URL}" target="_blank" rel="noopener noreferrer" style="color:var(--info);text-decoration:underline;">
+                  Hockey Calgary U9 Division 1 Standings &#8599;
+                </a>
+              </h2>
+              <p class="card-sub">Cumulative league GF &amp; GA calculated across all completed and live league games</p>
+            </div>
+            <a href="${HOCKEY_CALGARY_STANDINGS_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-info btn-sm" style="text-decoration:none;">
+              Open Official Hockey Calgary Table &#8599;
+            </a>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Team</th>
                   <th>GP</th>
-                  <th>G</th>
-                  <th>A</th>
+                  <th>W</th>
+                  <th>L</th>
+                  <th>T</th>
                   <th>PTS</th>
-                  <th>SOG</th>
-                  <th>F Shifts</th>
-                  <th>D Shifts</th>
+                  <th>GF</th>
+                  <th>GA</th>
+                  <th>DIFF</th>
                 </tr>
               </thead>
               <tbody class="tabular-nums">
-                ${sorted.map(p => `
-                  <tr>
-                    <td><strong>#${p.num}</strong></td>
-                    <td><strong>${esc(p.name)}</strong> (${esc(p.hand)})</td>
-                    <td><span class="badge badge-sched">${esc(p.pos)}</span></td>
-                    <td>${p.gp}</td>
-                    <td><strong>${p.goals}</strong></td>
-                    <td>${p.assists}</td>
-                    <td><strong>${p.goals + p.assists}</strong></td>
-                    <td>${p.shots}</td>
-                    <td>${p.fShifts}</td>
-                    <td>${p.dShifts}</td>
+                ${totalStandings.map((row, idx) => `
+                  <tr style="${row.isUs ? "background:var(--accent-soft);font-weight:800;" : ""}">
+                    <td><strong>#${idx + 1}</strong></td>
+                    <td>${esc(row.team)} ${row.isUs ? `<span class="badge badge-win">OUR TEAM</span>` : ""}</td>
+                    <td>${row.gp}</td>
+                    <td>${row.w}</td>
+                    <td>${row.l}</td>
+                    <td>${row.t}</td>
+                    <td><strong>${row.pts}</strong></td>
+                    <td><strong>${row.gf}</strong></td>
+                    <td>${row.ga}</td>
+                    <td style="color:${row.diff >= 0 ? "#166534" : "#991b1b"};font-weight:800;">${row.diff >= 0 ? "+" + row.diff : row.diff}</td>
                   </tr>
                 `).join("")}
               </tbody>
@@ -2533,6 +2847,24 @@
         state.shifts.secondsRemaining = 120;
         persistState();
         renderApp();
+        return;
+      }
+
+      if (action === "select-shift-set") {
+        state.shifts.activeSet = actBtn.getAttribute("data-set") || "G1_A";
+        persistState();
+        renderApp();
+        return;
+      }
+
+      if (action === "flip-shift-side") {
+        const cur = state.shifts.activeSet || "G1_A";
+        const prefix = cur.startsWith("G2") ? "G2" : "G1";
+        const nextSide = cur.endsWith("_B") ? "A" : "B";
+        state.shifts.activeSet = `${prefix}_${nextSide}`;
+        persistState();
+        renderApp();
+        showToast(`Switched to ${prefix === "G1" ? "Game 1" : "Game 2"} • Side ${nextSide}`);
         return;
       }
 
