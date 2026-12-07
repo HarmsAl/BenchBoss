@@ -275,10 +275,10 @@
     cursor: default;
   }
 
-  /* 8-Tab Navigation */
+  /* 7-Tab Navigation */
   .nav-tabs {
     display: grid;
-    grid-template-columns: repeat(8, minmax(96px, 1fr));
+    grid-template-columns: repeat(7, minmax(96px, 1fr));
     gap: 8px;
     margin-top: 14px;
     overflow-x: auto;
@@ -644,6 +644,65 @@
     display: flex;
   }
 
+  /* Confidential Rankings PIN Gate */
+  .pin-gate-wrap {
+    max-width: 440px;
+    margin: 12px auto;
+    background: var(--bg-card);
+    border: 2px solid var(--border);
+    border-radius: 18px;
+    padding: 24px 20px;
+    text-align: center;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+  }
+
+  .pin-dots {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 16px 0;
+  }
+
+  .pin-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid #94a3b8;
+    background: transparent;
+    transition: all 0.12s ease;
+  }
+
+  .pin-dot.filled {
+    background: var(--accent);
+    border-color: var(--accent);
+    transform: scale(1.12);
+  }
+
+  .pin-keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    max-width: 290px;
+    margin: 0 auto 14px;
+  }
+
+  .pin-key {
+    min-height: 52px;
+    border-radius: 12px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #0f172a;
+    font-size: 19px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.08s ease, background-color 0.12s ease;
+  }
+
+  .pin-key:hover { background: #e2e8f0; }
+  .pin-key:active { transform: scale(0.95); }
+  .pin-key.key-action { font-size: 13px; background: #f1f5f9; }
+  .pin-key.key-unlock { background: var(--accent); color: var(--accent-text); border-color: var(--accent); font-size: 14px; }
+
   @media print {
     .no-print { display: none !important; }
     body { background: #ffffff; }
@@ -684,12 +743,12 @@
       </div>
 
       <!-- 8 MAIN NAVIGATION TABS -->
+      <!-- 7 MAIN NAVIGATION TABS -->
       <nav class="nav-tabs" id="navTabs" role="tablist">
         <button type="button" class="nav-tab active" data-tab="gameday">Game Day</button>
         <button type="button" class="nav-tab" data-tab="shifts">Shifts</button>
-        <button type="button" class="nav-tab" data-tab="practices">Practices</button>
         <button type="button" class="nav-tab" data-tab="shotscore">Shot/Score</button>
-        <button type="button" class="nav-tab" data-tab="rankings">Rankings</button>
+        <button type="button" class="nav-tab" data-tab="rankings" id="navTabRankings">Rankings &#128274;</button>
         <button type="button" class="nav-tab" data-tab="stats">Stats</button>
         <button type="button" class="nav-tab" data-tab="schedule">Schedule</button>
         <button type="button" class="nav-tab" data-tab="print">Print/PDF</button>
@@ -808,6 +867,20 @@
     "use strict";
 
     const STORAGE_KEY = "benchboss_v3_state";
+    const PIN_STORAGE_KEY = "benchboss_rankings_pin";
+
+    function encodeCoachPin(raw) {
+      const clean = String(raw || "").trim();
+      let hash = 2166136261;
+      for (let i = 0; i < clean.length; i++) {
+        hash ^= clean.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+      return "bb_v1_" + (hash >>> 0).toString(16);
+    }
+
+    const DEFAULT_PIN_ENCODED = encodeCoachPin("2018");
+    const ALT_DEMO_PIN_ENCODED = encodeCoachPin("1234");
 
     const COLOR_THEMES = {
       bruins: {
@@ -961,12 +1034,26 @@
       { id: 108, date: "2026-12-13", time: "1:00 PM",  type: "League",     title: "League #3",  opponent: "NWW Warriors 1 Blue",       arena: "Rosebud Arena",         brbScore: 0, oppScore: 0, brbSog: 0,  oppSog: 0,  status: "Scheduled", manualOverride: false }
     ];
 
-    const INITIAL_DRILLS = [
-      { id: 1, station: "Station 1 (15 min)", name: "1v1 Mirror Angling & Stick-on-Puck", focus: "Gap control, inside shoulder positioning, quick transitions", coach: "Coach Alex" },
-      { id: 2, station: "Station 2 (15 min)", name: "Punch Turn Escapes & Mohawks", focus: "Edge control under pressure, head up before passing", coach: "Coach Kent" },
-      { id: 3, station: "Station 3 (15 min)", name: "Dog-Fox-Hawk Forecheck Race", focus: "F1 puck pressure, F2 support angle, F3 high slot coverage", coach: "Coach Andrew" },
-      { id: 4, station: "Full/Half Ice (15 min)", name: "4v4 Buzzer Shift Scrimmage (2-Min Horn)", focus: "Fast line changes on buzzer, defense activating in O-zone", coach: "All Coaches" }
-    ];
+    const INITIAL_EVALUATIONS = {
+      1:  { tier: "G1", skate: 4.5, puck: 4.0, iq: 4.6, projLine: "Starting Goalie (1st Half)", notes: "Quick butterfly recovery, tracks rebounds well through screens." },
+      2:  { tier: "G1", skate: 4.4, puck: 4.1, iq: 4.4, projLine: "Starting Goalie (2nd Half)", notes: "Strong post-to-post push, communicates loud with D-pair." },
+      3:  { tier: "Tier 1", skate: 4.9, puck: 4.8, iq: 4.8, projLine: "Line 1 Center", notes: "High-motor forechecker, strong backcheck support in slot." },
+      4:  { tier: "Tier 1", skate: 4.7, puck: 4.6, iq: 4.7, projLine: "Line 1 Wing", notes: "Heads-up playmaker off the half-wall, quick release." },
+      5:  { tier: "Tier 1", skate: 4.8, puck: 4.9, iq: 4.6, projLine: "Line 1 Wing", notes: "Explosive first 3 strides, drives net hard on rush." },
+      6:  { tier: "Tier 1", skate: 4.5, puck: 4.4, iq: 4.5, projLine: "Line 2 Center", notes: "Reliable two-way center, wins puck battles along boards." },
+      7:  { tier: "Tier 1", skate: 4.6, puck: 4.6, iq: 4.4, projLine: "Line 2 Wing", notes: "Accurate wrist shot in stride, finds soft ice in slot." },
+      8:  { tier: "Tier 2", skate: 4.3, puck: 4.3, iq: 4.4, projLine: "Line 2 Wing", notes: "Great passing vision on 2-on-1s, disciplined positioning." },
+      9:  { tier: "Tier 2", skate: 4.2, puck: 4.1, iq: 4.3, projLine: "Line 3 Center", notes: "Relentless F1 pressure, improving weak-side coverage." },
+      10: { tier: "Tier 2", skate: 4.2, puck: 4.0, iq: 4.2, projLine: "Line 3 Wing", notes: "Smooth outside edge turns, strong puck protection." },
+      11: { tier: "Tier 2", skate: 4.1, puck: 4.1, iq: 4.2, projLine: "Line 3 Wing", notes: "Good net-front presence, battles for loose rebounds." },
+      12: { tier: "Tier 1", skate: 4.7, puck: 4.5, iq: 4.8, projLine: "Top D-Pair (1st H) / L1 F (2nd H)", notes: "Calm breakout passer, tight gap control at blue line." },
+      13: { tier: "Tier 1", skate: 4.5, puck: 4.3, iq: 4.6, projLine: "Top D-Pair (1st H) / L1 F (2nd H)", notes: "Strong backward crossovers, clears front of crease." },
+      14: { tier: "Tier 2", skate: 4.3, puck: 4.2, iq: 4.4, projLine: "2nd D-Pair (1st H) / L2 F (2nd H)", notes: "Good stick-on-puck angling, active point shot." },
+      15: { tier: "Tier 2", skate: 4.2, puck: 4.1, iq: 4.3, projLine: "2nd D-Pair (1st H) / L2 F (2nd H)", notes: "Patient with puck under forecheck pressure." },
+      16: { tier: "Tier 2", skate: 4.1, puck: 4.0, iq: 4.2, projLine: "2nd D-Pair (1st H) / L3 F (2nd H)", notes: "Steady defensive zone box-out, improving pivot speed." },
+      17: { tier: "Tier 2", skate: 4.0, puck: 3.9, iq: 4.1, projLine: "Line 3 Wing", notes: "Hard worker in corners, developing backhand pass." },
+      18: { tier: "Tier 1", skate: 4.5, puck: 4.5, iq: 4.4, projLine: "Line 1/2 Swing F", notes: "Quick transition speed through neutral zone." }
+    };
 
     const PEER_STANDINGS = [
       { team: "Bow River Bruins U9-1 Gold", gp: 6, w: 5, l: 1, t: 0, gf: 34, ga: 21 },
@@ -988,34 +1075,41 @@
 
       players: JSON.parse(JSON.stringify(INITIAL_PLAYERS)),
       games: JSON.parse(JSON.stringify(INITIAL_GAMES)),
-      drills: JSON.parse(JSON.stringify(INITIAL_DRILLS)),
+      evaluations: JSON.parse(JSON.stringify(INITIAL_EVALUATIONS)),
+
+      // Confidential Rankings Security State (Never persisted as unlocked)
+      security: {
+        rankingsUnlocked: false,
+        pinBuffer: "",
+        pinError: "",
+        autoLockOnTabSwitch: false,
+        lastUnlockActivityMs: 0,
+        showChangePinForm: false,
+        editingEvalPlayerId: null,
+        includeRankingsInPrint: false
+      },
 
       // API Sync state
       sync: {
-        lastSynced: new Date(Date.now() - 3 * 60000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
-        secondsUntilNext: 12 * 60, // 15-min standard interval, 2-min during live games
-        isSyncing: false
+        isSyncing: false,
+        lastSynced: "11:15 AM",
+        secondsUntilNext: 15 * 60
       },
 
-      // Schedule UI state
+      // Practice & Shot chart UI state
       showAddGame: false,
       editingGameId: null,
-      deletedGameBackup: null,
 
-      // 32-Shift & Live Bench state
+      // Shifts & Live Bench state
       shifts: {
-        rinkMode: "Rink A (Half-Ice)", // Rink A (Half-Ice) | Rink B (Half-Ice) | Full-Ice
-        currentShift: 1, // 1..32 (1-16 = 1st Half, 17-32 = 2nd Half where D rotate to F)
-        secondsRemaining: 120, // 2:00 U9 buzzer shift
+        rinkMode: "Rink A (Half-Ice)",
+        currentShift: 1,
+        secondsRemaining: 120,
         timerRunning: false,
-        events: [
-          { id: 1, shift: 1, time: "1st Half • S1", team: "BRB", type: "Goal", scorerId: 5, assistId: 3, zone: "Slot", text: "GOAL! Wesley Harms #20 (Ast: Oscar Paquin #10)" },
-          { id: 2, shift: 2, time: "1st Half • S2", team: "BRB", type: "Shot", scorerId: 7, assistId: null, zone: "Left Circle", text: "Shot on Goal — Cyrus Wang #11" }
-        ],
+        events: [],
         shotPoints: [
-          { x: 155, y: 120, goal: true, label: "#20 Harms" },
-          { x: 110, y: 155, goal: false, label: "#11 Wang" },
-          { x: 190, y: 140, goal: true, label: "#10 Paquin" }
+          { x: 152, y: 84, goal: true, label: "#20 Wesley" },
+          { x: 96, y: 112, goal: false, label: "#10 Oscar" }
         ]
       }
     };
@@ -1046,13 +1140,18 @@
             themeKey: "whalers"
           };
         }
-        if (saved.activeTab) state.activeTab = saved.activeTab;
+        if (saved.activeTab) state.activeTab = saved.activeTab === "practices" ? "gameday" : saved.activeTab;
         if (saved.activeGameId) state.activeGameId = saved.activeGameId;
         if (saved.coachName) state.coachName = saved.coachName;
         if (Array.isArray(saved.simulatedCoaches)) state.simulatedCoaches = saved.simulatedCoaches;
         if (Array.isArray(saved.players) && saved.players.length) state.players = saved.players;
         if (Array.isArray(saved.games) && saved.games.length) state.games = saved.games;
-        if (Array.isArray(saved.drills) && saved.drills.length) state.drills = saved.drills;
+        if (saved.evaluations && typeof saved.evaluations === "object") {
+          state.evaluations = { ...INITIAL_EVALUATIONS, ...saved.evaluations };
+        }
+        if (saved.security && typeof saved.security.autoLockOnTabSwitch === "boolean") {
+          state.security.autoLockOnTabSwitch = saved.security.autoLockOnTabSwitch;
+        }
         if (saved.shifts) state.shifts = { ...state.shifts, ...saved.shifts, timerRunning: false };
       } catch (err) {
         console.warn("Local load skipped:", err);
@@ -1069,7 +1168,10 @@
           simulatedCoaches: state.simulatedCoaches,
           players: state.players,
           games: state.games,
-          drills: state.drills,
+          evaluations: state.evaluations,
+          security: {
+            autoLockOnTabSwitch: state.security.autoLockOnTabSwitch
+          },
           shifts: {
             rinkMode: state.shifts.rinkMode,
             currentShift: state.shifts.currentShift,
@@ -1080,13 +1182,42 @@
         };
         localStorage.setItem(STORAGE_KEY, JSON.stringify(snapshot));
         window.__benchCoachName = state.coachName;
-        window.__benchActiveTab = state.activeTab;
+        window.__benchActiveTab = state.activeTab === "rankings" ? "RANKINGS (CONFIDENTIAL)" : state.activeTab;
         if (pushCloud && typeof window.__pushBenchCloudState === "function") {
           window.__pushBenchCloudState(snapshot);
         }
       } catch (err) {
         console.warn("Persist warning:", err);
       }
+    }
+
+    function getStoredRankingsPinHash() {
+      try {
+        return localStorage.getItem(PIN_STORAGE_KEY) || "";
+      } catch (e) {
+        return "";
+      }
+    }
+
+    function verifyCoachPin(candidatePin) {
+      const clean = String(candidatePin || "").trim();
+      if (clean.length < 4 || clean.length > 8) return false;
+      const hashed = encodeCoachPin(clean);
+      const stored = getStoredRankingsPinHash();
+      if (stored) {
+        return hashed === stored;
+      }
+      return hashed === DEFAULT_PIN_ENCODED || hashed === ALT_DEMO_PIN_ENCODED;
+    }
+
+    function lockRankingsNow(reasonMsg = "") {
+      state.security.rankingsUnlocked = false;
+      state.security.pinBuffer = "";
+      state.security.pinError = "";
+      state.security.showChangePinForm = false;
+      state.security.editingEvalPlayerId = null;
+      state.security.includeRankingsInPrint = false;
+      if (reasonMsg) showToast(reasonMsg);
     }
 
     function getTeamBrand() {
@@ -1122,37 +1253,6 @@
       rootStyle.setProperty("--accent-text", b.customAccent ? "#0f172a" : baseTheme.accentText);
       rootStyle.setProperty("--accent-soft", baseTheme.accentSoft);
       rootStyle.setProperty("--accent-border", baseTheme.accentBorder);
-    }
-    }
-
-    function persistState(pushCloud = true) {
-      try {
-        const snapshot = {
-          teamKey: state.teamKey,
-          activeTab: state.activeTab,
-          activeGameId: state.activeGameId,
-          coachName: state.coachName,
-          simulatedCoaches: state.simulatedCoaches,
-          players: state.players,
-          games: state.games,
-          drills: state.drills,
-          shifts: {
-            rinkMode: state.shifts.rinkMode,
-            currentShift: state.shifts.currentShift,
-            secondsRemaining: state.shifts.secondsRemaining,
-            events: state.shifts.events,
-            shotPoints: state.shifts.shotPoints
-          }
-        };
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(snapshot));
-        window.__benchCoachName = state.coachName;
-        window.__benchActiveTab = state.activeTab;
-        if (pushCloud && typeof window.__pushBenchCloudState === "function") {
-          window.__pushBenchCloudState(snapshot);
-        }
-      } catch (err) {
-        console.warn("Persist warning:", err);
-      }
     }
 
     // -------------------------------------------------------------------------
@@ -1737,9 +1837,60 @@
     }
 
     function renderRankingsTab() {
+      // STRICT DOM ISOLATION: Confidential evaluation scores, tiers & notes are NEVER rendered while locked
+      if (!state.security.rankingsUnlocked) {
+        const hasCustomPin = Boolean(getStoredRankingsPinHash());
+        const len = state.security.pinBuffer.length;
+        return `
+          <section class="pin-gate-wrap">
+            <div style="width:54px;height:54px;border-radius:14px;background:#fef3c7;color:#92400e;display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 10px;border:1px solid #fcd34d;">
+              &#128274;
+            </div>
+            <span class="badge badge-lock" style="margin-bottom:8px;">CONFIDENTIAL COACHING DATA &bull; LOCKED</span>
+            <h2 style="margin:6px 0 4px;font-size:20px;font-weight:900;">Coach Evaluation &amp; Depth Chart Gate</h2>
+            <p style="margin:0 0 10px;font-size:13px;color:#475569;">
+              Player tier rankings, skill assessments, and internal line projections are encrypted from view. Enter your 4&ndash;8 digit Coach PIN to unlock.
+            </p>
+
+            <div class="pin-dots" aria-label="Entered PIN length: ${len} digits">
+              ${[0, 1, 2, 3, 4, 5].map(i => `<span class="pin-dot ${i < len ? "filled" : ""}"></span>`).join("")}
+            </div>
+
+            ${state.security.pinError ? `
+              <div style="background:#fee2e2;color:#991b1b;border:1px solid #fecaca;border-radius:9px;padding:7px 10px;font-size:12.5px;font-weight:800;margin-bottom:12px;">
+                ${esc(state.security.pinError)}
+              </div>
+            ` : ""}
+
+            <div class="pin-keypad">
+              ${["1", "2", "3", "4", "5", "6", "7", "8", "9"].map(d => `
+                <button type="button" class="pin-key" data-action="pin-digit" data-digit="${d}">${d}</button>
+              `).join("")}
+              <button type="button" class="pin-key key-action" data-action="pin-clear">Clear</button>
+              <button type="button" class="pin-key" data-action="pin-digit" data-digit="0">0</button>
+              <button type="button" class="pin-key key-unlock" data-action="pin-submit">Unlock</button>
+            </div>
+
+            <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;font-size:12px;color:#475569;text-align:left;">
+              <strong>First-Time / Demo Setup Hint:</strong>
+              ${hasCustomPin
+                ? `Custom Coach PIN is active in browser storage. (Need a reset? <button type="button" class="btn btn-sm" style="min-height:24px;padding:2px 8px;font-size:11px;margin-left:4px;" data-action="pin-reset-default">Reset to Default 2018</button>)`
+                : `Default Coach PIN is <strong>2018</strong> (or <strong>1234</strong>). Once unlocked, click <em>Set/Change Coach PIN</em> to set your private coaching passcode.`}
+            </div>
+          </section>
+        `;
+      }
+
       const team = getTeamBrand();
       const recs = computeRecords();
-      const rows = [
+      const tierOrder = { "Tier 1": 1, "G1": 2, "Tier 2": 3, "Tier 3": 4 };
+      const rankedPlayers = state.players.map(p => {
+        const ev = state.evaluations[p.id] || { tier: "Tier 2", skate: 4.0, puck: 4.0, iq: 4.0, projLine: "Balanced Rotation", notes: "" };
+        const overallScore = ((Number(ev.skate) + Number(ev.puck) + Number(ev.iq)) / 3).toFixed(2);
+        return { ...p, ev, overallScore: Number(overallScore) };
+      }).sort((a, b) => (tierOrder[a.ev.tier] || 9) - (tierOrder[b.ev.tier] || 9) || b.overallScore - a.overallScore || a.num - b.num);
+
+      const standingsRows = [
         {
           team: team.teamName,
           isUs: true,
@@ -1758,6 +1909,113 @@
       })).sort((a, b) => b.pts - a.pts || b.diff - a.diff || b.gf - a.gf);
 
       return `
+        <!-- CONFIDENTIAL RANKINGS SECURITY BAR -->
+        <section class="card" style="border-left:5px solid #10b981;background:#f0fdf4;">
+          <div class="card-header" style="margin-bottom:0;">
+            <div>
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+                <span class="badge badge-win">&#128275; UNLOCKED &bull; COACHES EYES ONLY</span>
+                <span style="font-size:12px;color:#166534;font-weight:700;">Auto-locks after 10 min inactivity</span>
+              </div>
+              <h2 class="card-title" style="margin-top:4px;">Confidential Player Evaluations, Depth Chart &amp; Division Standings</h2>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+              <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;background:#ffffff;border:1px solid #cbd5e1;border-radius:9px;padding:7px 10px;cursor:pointer;">
+                <input type="checkbox" id="chkAutoLockTab" ${state.security.autoLockOnTabSwitch ? "checked" : ""}>
+                Auto-lock on tab switch
+              </label>
+              <button type="button" class="btn btn-sm" data-action="toggle-change-pin">Set / Change Coach PIN</button>
+              <button type="button" class="btn btn-solid-danger btn-sm" data-action="lock-rankings-now">&#128274; Lock Rankings Now</button>
+            </div>
+          </div>
+
+          ${state.security.showChangePinForm ? `
+            <div style="margin-top:12px;padding-top:12px;border-top:1px solid #bbf7d0;display:flex;flex-wrap:wrap;align-items:end;gap:10px;">
+              <div>
+                <label style="display:block;font-size:11px;font-weight:800;margin-bottom:3px;">New Coach PIN (4&ndash;8 Digits)</label>
+                <input id="newCoachPinInput" type="password" inputmode="numeric" maxlength="8" class="input" placeholder="e.g. 4829">
+              </div>
+              <div>
+                <label style="display:block;font-size:11px;font-weight:800;margin-bottom:3px;">Confirm New PIN</label>
+                <input id="confirmCoachPinInput" type="password" inputmode="numeric" maxlength="8" class="input" placeholder="Re-enter PIN">
+              </div>
+              <button type="button" class="btn btn-success btn-sm" data-action="save-new-coach-pin">Save Private PIN</button>
+              <button type="button" class="btn btn-sm" data-action="toggle-change-pin">Cancel</button>
+            </div>
+          ` : ""}
+        </section>
+
+        <!-- CONFIDENTIAL INTERNAL PLAYER EVALUATIONS & LINE PROJECTIONS -->
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Internal Depth Chart &amp; Skill Assessments (${rankedPlayers.length} Players)</h2>
+              <p class="card-sub">Skating, Puck Handling &amp; Hockey IQ ratings (1.0&ndash;5.0 scale) &bull; Click Edit to update coaching notes</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Player</th>
+                  <th>Tier</th>
+                  <th>Skating</th>
+                  <th>Puck</th>
+                  <th>Hockey IQ</th>
+                  <th>Overall</th>
+                  <th>Line Projection</th>
+                  <th>Confidential Coach Notes</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody class="tabular-nums">
+                ${rankedPlayers.map((p, idx) => {
+                  const isEditing = state.security.editingEvalPlayerId === p.id;
+                  const tierBadge = p.ev.tier === "Tier 1" ? "badge-win" : p.ev.tier === "G1" ? "badge-api" : "badge-tie";
+                  if (isEditing) {
+                    return `
+                      <tr style="background:#fffbeb;">
+                        <td><strong>#${idx + 1}</strong></td>
+                        <td><strong>#${p.num} ${esc(p.name)}</strong></td>
+                        <td>
+                          <select id="evTier-${p.id}" class="select" style="min-height:34px;padding:4px 6px;">
+                            ${["Tier 1", "Tier 2", "Tier 3", "G1"].map(t => `<option value="${t}" ${p.ev.tier === t ? "selected" : ""}>${t}</option>`).join("")}
+                          </select>
+                        </td>
+                        <td><input id="evSkate-${p.id}" type="number" step="0.1" min="1" max="5" class="input" style="width:66px;min-height:34px;" value="${p.ev.skate}"></td>
+                        <td><input id="evPuck-${p.id}" type="number" step="0.1" min="1" max="5" class="input" style="width:66px;min-height:34px;" value="${p.ev.puck}"></td>
+                        <td><input id="evIq-${p.id}" type="number" step="0.1" min="1" max="5" class="input" style="width:66px;min-height:34px;" value="${p.ev.iq}"></td>
+                        <td><strong>${p.overallScore.toFixed(2)}</strong></td>
+                        <td><input id="evLine-${p.id}" type="text" class="input" style="min-width:150px;min-height:34px;" value="${esc(p.ev.projLine)}"></td>
+                        <td><input id="evNotes-${p.id}" type="text" class="input" style="min-width:210px;min-height:34px;" value="${esc(p.ev.notes)}"></td>
+                        <td>
+                          <button type="button" class="btn btn-success btn-sm" data-action="save-player-eval" data-id="${p.id}">Save</button>
+                        </td>
+                      </tr>
+                    `;
+                  }
+                  return `
+                    <tr>
+                      <td><strong>#${idx + 1}</strong></td>
+                      <td><strong>#${p.num} ${esc(p.name)}</strong> <small style="color:#64748b;">(${esc(p.pos)})</small></td>
+                      <td><span class="badge ${tierBadge}">${esc(p.ev.tier)}</span></td>
+                      <td>${Number(p.ev.skate).toFixed(1)}</td>
+                      <td>${Number(p.ev.puck).toFixed(1)}</td>
+                      <td>${Number(p.ev.iq).toFixed(1)}</td>
+                      <td><strong style="color:#b45309;">${p.overallScore.toFixed(2)}</strong></td>
+                      <td><strong>${esc(p.ev.projLine)}</strong></td>
+                      <td style="font-size:12.5px;color:#334155;max-width:280px;">${esc(p.ev.notes)}</td>
+                      <td><button type="button" class="btn btn-sm" data-action="edit-player-eval" data-id="${p.id}">Edit</button></td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- DIVISION STANDINGS -->
         <section class="card">
           <div class="card-header">
             <div>
@@ -1783,7 +2041,7 @@
                 </tr>
               </thead>
               <tbody class="tabular-nums">
-                ${rows.map((r, idx) => `
+                ${standingsRows.map((r, idx) => `
                   <tr style="${r.isUs ? "background:#fef3c7;font-weight:800;" : ""}">
                     <td><strong>#${idx + 1}</strong></td>
                     <td>${esc(r.team)} ${r.isUs ? `<span class="badge badge-tie">OUR TEAM</span>` : ""}</td>
@@ -2032,6 +2290,18 @@
     function renderPrintTab() {
       const team = getTeamBrand();
       const recs = computeRecords();
+      const canExportRankings = state.security.rankingsUnlocked;
+      const includeRankings = canExportRankings && state.security.includeRankingsInPrint;
+
+      const tierOrder = { "Tier 1": 1, "G1": 2, "Tier 2": 3, "Tier 3": 4 };
+      const rankedPlayers = includeRankings
+        ? state.players.map(p => {
+            const ev = state.evaluations[p.id] || { tier: "Tier 2", skate: 4.0, puck: 4.0, iq: 4.0, projLine: "Balanced Rotation", notes: "" };
+            const overallScore = ((Number(ev.skate) + Number(ev.puck) + Number(ev.iq)) / 3).toFixed(2);
+            return { ...p, ev, overallScore: Number(overallScore) };
+          }).sort((a, b) => (tierOrder[a.ev.tier] || 9) - (tierOrder[b.ev.tier] || 9) || b.overallScore - a.overallScore || a.num - b.num)
+        : [];
+
       return `
         <section class="card">
           <div class="card-header">
@@ -2039,7 +2309,17 @@
               <h2 class="card-title">Rink-Side Bench Card &amp; 32-Shift Sheet</h2>
               <p class="card-sub">${esc(team.teamName)} &bull; Record: ${recs.overall.w}-${recs.overall.l}-${recs.overall.t} &bull; Ready for clipboard printing</p>
             </div>
-            <button type="button" class="btn btn-info no-print" onclick="window.print()">Print / Save as PDF</button>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;" class="no-print">
+              ${canExportRankings ? `
+                <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;background:#fef3c7;border:1px solid #fcd34d;border-radius:9px;padding:7px 10px;cursor:pointer;">
+                  <input type="checkbox" id="chkPrintIncludeRankings" ${includeRankings ? "checked" : ""}>
+                  Include Confidential Rankings Sheet
+                </label>
+              ` : `
+                <span class="badge badge-lock" title="Unlock the Rankings tab first to include confidential evaluations in print">&#128274; Confidential Rankings Excluded</span>
+              `}
+              <button type="button" class="btn btn-info" onclick="window.print()">Print / Save as PDF</button>
+            </div>
           </div>
           <div class="table-wrap">
             <table>
@@ -2068,6 +2348,38 @@
               </tbody>
             </table>
           </div>
+
+          ${includeRankings ? `
+            <div style="margin-top:22px;padding-top:16px;border-top:2px dashed #94a3b8;">
+              <h3 style="margin:0 0 6px;font-size:15px;font-weight:900;">CONFIDENTIAL &mdash; Coach Evaluation &amp; Depth Chart</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Rank</th>
+                      <th>Player</th>
+                      <th>Tier</th>
+                      <th>Overall</th>
+                      <th>Line Projection</th>
+                      <th>Notes</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${rankedPlayers.map((p, idx) => `
+                      <tr>
+                        <td><strong>#${idx + 1}</strong></td>
+                        <td>#${p.num} ${esc(p.name)}</td>
+                        <td>${esc(p.ev.tier)}</td>
+                        <td>${p.overallScore.toFixed(2)}</td>
+                        <td>${esc(p.ev.projLine)}</td>
+                        <td>${esc(p.ev.notes)}</td>
+                      </tr>
+                    `).join("")}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          ` : ""}
         </section>
       `;
     }
@@ -2365,12 +2677,18 @@
           btn.classList.toggle("active", btn.getAttribute("data-tab") === state.activeTab);
         });
 
+        const rankTabBtn = document.getElementById("navTabRankings");
+        if (rankTabBtn) {
+          rankTabBtn.innerHTML = state.security.rankingsUnlocked
+            ? "Rankings &#128275;"
+            : "Rankings &#128274;";
+        }
+
         const root = document.getElementById("appRoot");
         if (!root) return;
 
         if (state.activeTab === "gameday") root.innerHTML = renderGameDayTab();
         else if (state.activeTab === "shifts") root.innerHTML = renderShiftsTab();
-        else if (state.activeTab === "practices") root.innerHTML = renderPracticesTab();
         else if (state.activeTab === "shotscore") root.innerHTML = renderShotScoreTab();
         else if (state.activeTab === "rankings") root.innerHTML = renderRankingsTab();
         else if (state.activeTab === "stats") root.innerHTML = renderStatsTab();
@@ -2395,9 +2713,17 @@
     // EVENT DELEGATION
     // -------------------------------------------------------------------------
     document.addEventListener("click", (e) => {
+      if (state.security.rankingsUnlocked) {
+        state.security.lastUnlockActivityMs = Date.now();
+      }
+
       const navBtn = e.target.closest("[data-tab], [data-nav]");
       if (navBtn) {
-        state.activeTab = navBtn.getAttribute("data-tab") || navBtn.getAttribute("data-nav");
+        const nextTab = navBtn.getAttribute("data-tab") || navBtn.getAttribute("data-nav");
+        if (state.activeTab === "rankings" && nextTab !== "rankings" && state.security.rankingsUnlocked && state.security.autoLockOnTabSwitch) {
+          lockRankingsNow("Confidential Rankings auto-locked on tab switch");
+        }
+        state.activeTab = nextTab;
         persistState();
         renderApp();
         if (window.__pushBenchPresence) window.__pushBenchPresence();
@@ -2460,6 +2786,102 @@
 
       if (action === "close-modal") { closeModal(); return; }
       if (action === "open-branding-modal") { openBrandingModal(); return; }
+
+      // Rankings PIN Gate & Security Actions
+      if (action === "pin-digit") {
+        if (state.security.pinBuffer.length < 8) {
+          state.security.pinBuffer += actBtn.getAttribute("data-digit") || "";
+          state.security.pinError = "";
+          renderApp();
+        }
+        return;
+      }
+
+      if (action === "pin-clear") {
+        state.security.pinBuffer = "";
+        state.security.pinError = "";
+        renderApp();
+        return;
+      }
+
+      if (action === "pin-submit") {
+        if (verifyCoachPin(state.security.pinBuffer)) {
+          state.security.rankingsUnlocked = true;
+          state.security.pinBuffer = "";
+          state.security.pinError = "";
+          state.security.lastUnlockActivityMs = Date.now();
+          renderApp();
+          showToast("Confidential Rankings Unlocked");
+        } else {
+          state.security.pinError = "Incorrect Coach PIN. Try default 2018 (or 1234) if not yet customized.";
+          state.security.pinBuffer = "";
+          renderApp();
+        }
+        return;
+      }
+
+      if (action === "pin-reset-default") {
+        try { localStorage.removeItem(PIN_STORAGE_KEY); } catch (err) {}
+        state.security.pinBuffer = "";
+        state.security.pinError = "";
+        renderApp();
+        showToast("Coach PIN reset to default (2018)");
+        return;
+      }
+
+      if (action === "lock-rankings-now") {
+        lockRankingsNow("Rankings tab locked");
+        renderApp();
+        return;
+      }
+
+      if (action === "toggle-change-pin") {
+        state.security.showChangePinForm = !state.security.showChangePinForm;
+        renderApp();
+        return;
+      }
+
+      if (action === "save-new-coach-pin") {
+        const p1 = (document.getElementById("newCoachPinInput")?.value || "").trim();
+        const p2 = (document.getElementById("confirmCoachPinInput")?.value || "").trim();
+        if (!/^\d{4,8}$/.test(p1)) {
+          showToast("PIN must be 4 to 8 numeric digits");
+          return;
+        }
+        if (p1 !== p2) {
+          showToast("PIN entries do not match");
+          return;
+        }
+        try { localStorage.setItem(PIN_STORAGE_KEY, encodeCoachPin(p1)); } catch (err) {}
+        state.security.showChangePinForm = false;
+        renderApp();
+        showToast("Updated private Coach PIN");
+        return;
+      }
+
+      if (action === "edit-player-eval") {
+        state.security.editingEvalPlayerId = Number(actBtn.getAttribute("data-id"));
+        renderApp();
+        return;
+      }
+
+      if (action === "save-player-eval") {
+        const pid = Number(actBtn.getAttribute("data-id"));
+        const clamp = (v) => Math.min(5, Math.max(1, parseFloat(v) || 4.0));
+        state.evaluations[pid] = {
+          tier: document.getElementById(`evTier-${pid}`)?.value || "Tier 2",
+          skate: clamp(document.getElementById(`evSkate-${pid}`)?.value),
+          puck: clamp(document.getElementById(`evPuck-${pid}`)?.value),
+          iq: clamp(document.getElementById(`evIq-${pid}`)?.value),
+          projLine: (document.getElementById(`evLine-${pid}`)?.value || "Balanced Rotation").trim(),
+          notes: (document.getElementById(`evNotes-${pid}`)?.value || "").trim()
+        };
+        state.security.editingEvalPlayerId = null;
+        persistState();
+        renderApp();
+        showToast("Saved confidential player evaluation");
+        return;
+      }
 
       // Branding Modal Actions
       if (action === "brand-pick-logo" && activeModal && activeModal.type === "branding") {
@@ -2769,14 +3191,15 @@
         const ev = state.shifts.events.find(x => x.id === activeModal.eventId);
         if (ev) {
           applyEventStats(ev, activeModal.scorerId, activeModal.assistId);
+          persistState();
+          renderApp();
+          showToast(ev.text);
         }
         closeModal();
-        persistState();
-        renderApp();
         return;
       }
 
-      // Roster & Practice actions
+      // Roster actions
       if (action === "toggle-roster-present") {
         const p = getPlayerById(actBtn.getAttribute("data-id"));
         if (p) {
@@ -2784,28 +3207,6 @@
           persistState();
           renderApp();
         }
-        return;
-      }
-
-      if (action === "toggle-add-drill") {
-        const box = document.getElementById("addDrillBox");
-        if (box) box.style.display = box.style.display === "none" ? "block" : "none";
-        return;
-      }
-
-      if (action === "save-new-drill") {
-        const name = (document.getElementById("newDrillName")?.value || "").trim();
-        if (!name) { showToast("Enter a drill name"); return; }
-        state.drills.push({
-          id: Date.now(),
-          station: document.getElementById("newDrillStation")?.value || "Station 4 (15 min)",
-          name,
-          focus: document.getElementById("newDrillFocus")?.value || "Puck control & support",
-          coach: document.getElementById("newDrillCoach")?.value || "Coach Alex"
-        });
-        persistState();
-        renderApp();
-        showToast("Added practice station drill");
         return;
       }
 
@@ -2817,8 +3218,46 @@
       }
     });
 
+    // Keyboard support for Rankings PIN Gate (0-9, Backspace, Enter)
+    document.addEventListener("keydown", (e) => {
+      if (state.activeTab !== "rankings" || state.security.rankingsUnlocked) return;
+      if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+
+      if (/^[0-9]$/.test(e.key)) {
+        if (state.security.pinBuffer.length < 8) {
+          state.security.pinBuffer += e.key;
+          state.security.pinError = "";
+          renderApp();
+        }
+      } else if (e.key === "Backspace") {
+        state.security.pinBuffer = state.security.pinBuffer.slice(0, -1);
+        state.security.pinError = "";
+        renderApp();
+      } else if (e.key === "Enter") {
+        if (verifyCoachPin(state.security.pinBuffer)) {
+          state.security.rankingsUnlocked = true;
+          state.security.pinBuffer = "";
+          state.security.pinError = "";
+          state.security.lastUnlockActivityMs = Date.now();
+          renderApp();
+          showToast("Confidential Rankings Unlocked");
+        } else {
+          state.security.pinError = "Incorrect Coach PIN. Try default 2018 (or 1234) if not yet customized.";
+          state.security.pinBuffer = "";
+          renderApp();
+        }
+      }
+    });
+
     document.addEventListener("change", (e) => {
-      if (e.target.id === "shiftGameSelector") {
+      if (e.target.id === "chkAutoLockTab") {
+        state.security.autoLockOnTabSwitch = Boolean(e.target.checked);
+        persistState(false);
+        renderApp();
+      } else if (e.target.id === "chkPrintIncludeRankings") {
+        state.security.includeRankingsInPrint = Boolean(e.target.checked);
+        renderApp();
+      } else if (e.target.id === "shiftGameSelector") {
         state.activeGameId = Number(e.target.value);
         persistState();
         renderApp();
@@ -2845,12 +3284,17 @@
     document.addEventListener("input", (e) => {
       if (!activeModal || activeModal.type !== "branding") return;
       if (e.target.id === "brandTitleInput") activeModal.draft.headerTitle = e.target.value;
-      if (e.target.id === "brandSubInput") activeModal.draft.headerSubtitle = e.target.value;
-      if (e.target.id === "brandCodeInput") activeModal.draft.shortCode = e.target.value.toUpperCase();
+      else if (e.target.id === "brandSubInput") activeModal.draft.headerSubtitle = e.target.value;
+      else if (e.target.id === "brandCodeInput") activeModal.draft.shortCode = e.target.value.toUpperCase();
     });
 
-    // 1-Second Clock & API Sync Countdown
+    // 1-Second Clock, Inactivity Auto-Lock & API Sync Countdown
     setInterval(() => {
+      if (state.security.rankingsUnlocked && (Date.now() - state.security.lastUnlockActivityMs) > 10 * 60 * 1000) {
+        lockRankingsNow("Confidential Rankings auto-locked after 10 minutes of inactivity");
+        renderApp();
+      }
+
       if (state.shifts.timerRunning) {
         if (state.shifts.secondsRemaining > 0) {
           state.shifts.secondsRemaining -= 1;
@@ -2892,7 +3336,7 @@
               if (remoteState.branding) state.branding = { ...DEFAULT_BRANDING, ...remoteState.branding };
               if (remoteState.players) state.players = remoteState.players;
               if (remoteState.games) state.games = remoteState.games;
-              if (remoteState.drills) state.drills = remoteState.drills;
+              if (remoteState.evaluations) state.evaluations = { ...INITIAL_EVALUATIONS, ...remoteState.evaluations };
               if (remoteState.shifts) state.shifts = { ...state.shifts, ...remoteState.shifts };
               persistState(false);
               renderApp();
