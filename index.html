@@ -1389,7 +1389,8 @@
       html += '    </div>';
       html += '    <div class="toolbar">';
       html += '      <button type="button" class="btn btn-primary btn-sm" data-action="toggle-timer">' + (state.shifts.timerRunning ? "Pause" : "Start") + '</button>';
-      html += '      <button type="button" class="btn btn-sm" data-action="reset-timer">Reset</button>';
+      html += '      <button type="button" class="btn btn-sm" data-action="reset-timer" title="Reset current shift clock only">Clock</button>';
+      html += '      <button type="button" class="btn btn-warn btn-sm" data-action="restart-game-shifts" title="Reset lines back to Shift #1 and clear completed shifts">Restart Game</button>';
       html += '      <button type="button" class="btn btn-success" data-action="next-shift" style="font-weight:900;">Next Shift &rarr;</button>';
       html += '    </div>';
       html += '  </div>';
@@ -1918,8 +1919,24 @@
       if (action === "reset-timer") {
         var c1 = getShiftConfig();
         state.shifts.secondsRemaining = c1.shiftDurationSec;
+        state.shifts.timerRunning = false;
         saveState();
         render();
+        showToast("Shift clock reset to " + formatClock(c1.shiftDurationSec));
+        return;
+      }
+      if (action === "restart-game-shifts") {
+        var cRestart = getShiftConfig();
+        state.shifts.currentShift = 1;
+        state.shifts.secondsRemaining = cRestart.shiftDurationSec;
+        state.shifts.timerRunning = false;
+        state.shifts.doneShifts = {};
+        for (var rIdx = 0; rIdx < state.players.length; rIdx++) {
+          state.players[rIdx].injured = false;
+        }
+        saveState();
+        render();
+        showToast("Game restarted — lines reset to Shift #1!");
         return;
       }
       if (action === "preset-clock") {
