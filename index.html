@@ -1003,24 +1003,24 @@
     };
 
     const INITIAL_PLAYERS = [
-      { id: 1,  num: 17, name: "Luka Murphy",        pos: "G", hand: "L", unit: "G",  present: true,  gp: 6, goals: 0, assists: 0, shots: 0, fShifts: 0,  dShifts: 0 },
-      { id: 2,  num: 5,  name: "Josh Paquin",        pos: "G", hand: "R", unit: "G",  present: true,  gp: 6, goals: 0, assists: 0, shots: 0, fShifts: 0,  dShifts: 0 },
-      { id: 3,  num: 10, name: "Oscar Paquin",       pos: "F", hand: "L", unit: "L1", present: true,  gp: 6, goals: 5, assists: 3, shots: 14, fShifts: 24, dShifts: 6 },
-      { id: 4,  num: 12, name: "Liam Vlodarchyk",    pos: "F", hand: "R", unit: "L1", present: true,  gp: 6, goals: 3, assists: 5, shots: 11, fShifts: 23, dShifts: 7 },
-      { id: 5,  num: 20, name: "Wesley Harms",       pos: "F", hand: "R", unit: "L1", present: true,  gp: 6, goals: 6, assists: 2, shots: 16, fShifts: 25, dShifts: 5 },
-      { id: 6,  num: 15, name: "Lennon Williams",    pos: "F", hand: "R", unit: "L2", present: true,  gp: 6, goals: 3, assists: 3, shots: 10, fShifts: 22, dShifts: 8 },
-      { id: 7,  num: 11, name: "Cyrus Wang",         pos: "F", hand: "R", unit: "L2", present: true,  gp: 6, goals: 4, assists: 2, shots: 12, fShifts: 21, dShifts: 8 },
-      { id: 8,  num: 14, name: "Brett Warren",       pos: "F", hand: "R", unit: "L2", present: true,  gp: 6, goals: 2, assists: 4, shots: 9,  fShifts: 22, dShifts: 7 },
-      { id: 9,  num: 9,  name: "Brady Hawryluk",     pos: "F", hand: "R", unit: "L3", present: true,  gp: 6, goals: 2, assists: 2, shots: 8,  fShifts: 20, dShifts: 9 },
-      { id: 10, num: 19, name: "Emile Methot",       pos: "F", hand: "L", unit: "L3", present: true,  gp: 6, goals: 1, assists: 3, shots: 7,  fShifts: 20, dShifts: 9 },
-      { id: 11, num: 18, name: "Logan Hart",         pos: "F", hand: "R", unit: "L3", present: true,  gp: 6, goals: 2, assists: 1, shots: 7,  fShifts: 21, dShifts: 8 },
-      { id: 12, num: 2,  name: "Logan Walton",       pos: "D", hand: "R", unit: "D1", present: true,  gp: 6, goals: 1, assists: 4, shots: 9,  fShifts: 15, dShifts: 15 },
-      { id: 13, num: 6,  name: "Barrett Brading",    pos: "D", hand: "R", unit: "D1", present: true,  gp: 6, goals: 1, assists: 2, shots: 6,  fShifts: 14, dShifts: 16 },
-      { id: 14, num: 4,  name: "Greg Terentev",      pos: "D", hand: "L", unit: "D2", present: true,  gp: 6, goals: 1, assists: 2, shots: 6,  fShifts: 15, dShifts: 15 },
-      { id: 15, num: 7,  name: "Theo Liu",           pos: "D", hand: "R", unit: "D2", present: true,  gp: 6, goals: 0, assists: 3, shots: 5,  fShifts: 14, dShifts: 16 },
-      { id: 16, num: 8,  name: "Sebastian Szumilas", pos: "D", hand: "R", unit: "D2", present: true,  gp: 6, goals: 1, assists: 1, shots: 5,  fShifts: 15, dShifts: 14 },
-      { id: 17, num: 13, name: "Cameron Nickle",     pos: "F", hand: "L", unit: "L3", present: true,  gp: 5, goals: 1, assists: 1, shots: 4,  fShifts: 18, dShifts: 7 },
-      { id: 18, num: 16, name: "Evan Sabean",        pos: "F", hand: "R", unit: "L1", present: false, gp: 5, goals: 2, assists: 2, shots: 8,  fShifts: 17, dShifts: 6 }
+      { id: 1,  num: 17, name: "Luka Murphy",        pos: "G", hand: "L", rank: 1,  balancedSide: "A", present: true,  gp: 6, goals: 0, assists: 0, shots: 0, fShifts: 0,  dShifts: 0 },
+      { id: 2,  num: 10, name: "Oscar Paquin",       pos: "F", hand: "L", rank: 2,  balancedSide: "B", present: true,  gp: 6, goals: 5, assists: 3, shots: 14, fShifts: 24, dShifts: 6 },
+      { id: 3,  num: 12, name: "Liam Vlodarchyk",    pos: "F", hand: "R", rank: 3,  balancedSide: "A", present: true,  gp: 6, goals: 3, assists: 5, shots: 11, fShifts: 23, dShifts: 7 },
+      { id: 4,  num: 16, name: "Evan Sabean",        pos: "F", hand: "R", rank: 4,  balancedSide: "B", present: false, gp: 5, goals: 2, assists: 2, shots: 8,  fShifts: 17, dShifts: 6 },
+      { id: 5,  num: 20, name: "Wesley Harms",       pos: "F", hand: "R", rank: 5,  balancedSide: "A", present: true,  gp: 6, goals: 6, assists: 2, shots: 16, fShifts: 25, dShifts: 5 },
+      { id: 6,  num: 15, name: "Lennon Williams",    pos: "F", hand: "R", rank: 6,  balancedSide: "B", present: true,  gp: 6, goals: 3, assists: 3, shots: 10, fShifts: 22, dShifts: 8 },
+      { id: 7,  num: 11, name: "Cyrus Wang",         pos: "F", hand: "R", rank: 7,  balancedSide: "A", present: true,  gp: 6, goals: 4, assists: 2, shots: 12, fShifts: 21, dShifts: 8 },
+      { id: 8,  num: 14, name: "Brett Warren",       pos: "F", hand: "R", rank: 8,  balancedSide: "B", present: true,  gp: 6, goals: 2, assists: 4, shots: 9,  fShifts: 22, dShifts: 7 },
+      { id: 9,  num: 9,  name: "Brady Hawryluk",     pos: "F", hand: "R", rank: 9,  balancedSide: "A", present: true,  gp: 6, goals: 2, assists: 2, shots: 8,  fShifts: 20, dShifts: 9 },
+      { id: 10, num: 6,  name: "Barrett Brading",    pos: "D", hand: "R", rank: 10, balancedSide: "A", present: true,  gp: 6, goals: 1, assists: 2, shots: 6,  fShifts: 14, dShifts: 16 },
+      { id: 11, num: 18, name: "Logan Hart",         pos: "F", hand: "R", rank: 11, balancedSide: "A", present: true,  gp: 6, goals: 2, assists: 1, shots: 7,  fShifts: 21, dShifts: 8 },
+      { id: 12, num: 2,  name: "Logan Walton",       pos: "D", hand: "R", rank: 12, balancedSide: "B", present: true,  gp: 6, goals: 1, assists: 4, shots: 9,  fShifts: 15, dShifts: 15 },
+      { id: 13, num: 5,  name: "Josh Paquin",        pos: "G", hand: "R", rank: 13, balancedSide: "A", present: true,  gp: 6, goals: 0, assists: 0, shots: 0, fShifts: 0,  dShifts: 0 },
+      { id: 14, num: 19, name: "Emile Methot",       pos: "F", hand: "L", rank: 14, balancedSide: "B", present: true,  gp: 6, goals: 1, assists: 3, shots: 7,  fShifts: 20, dShifts: 9 },
+      { id: 15, num: 4,  name: "Greg Terentev",      pos: "D", hand: "L", rank: 15, balancedSide: "A", present: true,  gp: 6, goals: 1, assists: 2, shots: 6,  fShifts: 15, dShifts: 15 },
+      { id: 16, num: 7,  name: "Theo Liu",           pos: "D", hand: "R", rank: 16, balancedSide: "B", present: true,  gp: 6, goals: 0, assists: 3, shots: 5,  fShifts: 14, dShifts: 16 },
+      { id: 17, num: 8,  name: "Sebastian Szumilas", pos: "D", hand: "R", rank: 17, balancedSide: "B", present: true,  gp: 6, goals: 1, assists: 1, shots: 5,  fShifts: 15, dShifts: 14 },
+      { id: 18, num: 13, name: "Cameron Nickle",     pos: "F", hand: "L", rank: 18, balancedSide: "B", present: true,  gp: 5, goals: 1, assists: 1, shots: 4,  fShifts: 18, dShifts: 7 }
     ];
 
     const INITIAL_GAMES = [
@@ -1034,26 +1034,7 @@
       { id: 108, date: "2026-12-13", time: "1:00 PM",  type: "League",     title: "League #3",  opponent: "NWW Warriors 1 Blue",       arena: "Rosebud Arena",         brbScore: 0, oppScore: 0, brbSog: 0,  oppSog: 0,  status: "Scheduled", manualOverride: false }
     ];
 
-    const INITIAL_EVALUATIONS = {
-      1:  { tier: "G1", skate: 4.5, puck: 4.0, iq: 4.6, projLine: "Starting Goalie (1st Half)", notes: "Quick butterfly recovery, tracks rebounds well through screens." },
-      2:  { tier: "G1", skate: 4.4, puck: 4.1, iq: 4.4, projLine: "Starting Goalie (2nd Half)", notes: "Strong post-to-post push, communicates loud with D-pair." },
-      3:  { tier: "Tier 1", skate: 4.9, puck: 4.8, iq: 4.8, projLine: "Line 1 Center", notes: "High-motor forechecker, strong backcheck support in slot." },
-      4:  { tier: "Tier 1", skate: 4.7, puck: 4.6, iq: 4.7, projLine: "Line 1 Wing", notes: "Heads-up playmaker off the half-wall, quick release." },
-      5:  { tier: "Tier 1", skate: 4.8, puck: 4.9, iq: 4.6, projLine: "Line 1 Wing", notes: "Explosive first 3 strides, drives net hard on rush." },
-      6:  { tier: "Tier 1", skate: 4.5, puck: 4.4, iq: 4.5, projLine: "Line 2 Center", notes: "Reliable two-way center, wins puck battles along boards." },
-      7:  { tier: "Tier 1", skate: 4.6, puck: 4.6, iq: 4.4, projLine: "Line 2 Wing", notes: "Accurate wrist shot in stride, finds soft ice in slot." },
-      8:  { tier: "Tier 2", skate: 4.3, puck: 4.3, iq: 4.4, projLine: "Line 2 Wing", notes: "Great passing vision on 2-on-1s, disciplined positioning." },
-      9:  { tier: "Tier 2", skate: 4.2, puck: 4.1, iq: 4.3, projLine: "Line 3 Center", notes: "Relentless F1 pressure, improving weak-side coverage." },
-      10: { tier: "Tier 2", skate: 4.2, puck: 4.0, iq: 4.2, projLine: "Line 3 Wing", notes: "Smooth outside edge turns, strong puck protection." },
-      11: { tier: "Tier 2", skate: 4.1, puck: 4.1, iq: 4.2, projLine: "Line 3 Wing", notes: "Good net-front presence, battles for loose rebounds." },
-      12: { tier: "Tier 1", skate: 4.7, puck: 4.5, iq: 4.8, projLine: "Top D-Pair (1st H) / L1 F (2nd H)", notes: "Calm breakout passer, tight gap control at blue line." },
-      13: { tier: "Tier 1", skate: 4.5, puck: 4.3, iq: 4.6, projLine: "Top D-Pair (1st H) / L1 F (2nd H)", notes: "Strong backward crossovers, clears front of crease." },
-      14: { tier: "Tier 2", skate: 4.3, puck: 4.2, iq: 4.4, projLine: "2nd D-Pair (1st H) / L2 F (2nd H)", notes: "Good stick-on-puck angling, active point shot." },
-      15: { tier: "Tier 2", skate: 4.2, puck: 4.1, iq: 4.3, projLine: "2nd D-Pair (1st H) / L2 F (2nd H)", notes: "Patient with puck under forecheck pressure." },
-      16: { tier: "Tier 2", skate: 4.1, puck: 4.0, iq: 4.2, projLine: "2nd D-Pair (1st H) / L3 F (2nd H)", notes: "Steady defensive zone box-out, improving pivot speed." },
-      17: { tier: "Tier 2", skate: 4.0, puck: 3.9, iq: 4.1, projLine: "Line 3 Wing", notes: "Hard worker in corners, developing backhand pass." },
-      18: { tier: "Tier 1", skate: 4.5, puck: 4.5, iq: 4.4, projLine: "Line 1/2 Swing F", notes: "Quick transition speed through neutral zone." }
-    };
+    const HOCKEY_CALGARY_STANDINGS_URL = "https://www.hockeycalgary.ca/league/view/stream/community-council/league/u9-tier-1-north";
 
     const PEER_STANDINGS = [
       { team: "Bow River Bruins U9-1 Gold", gp: 6, w: 5, l: 1, t: 0, gf: 34, ga: 21 },
@@ -1075,9 +1056,8 @@
 
       players: JSON.parse(JSON.stringify(INITIAL_PLAYERS)),
       games: JSON.parse(JSON.stringify(INITIAL_GAMES)),
-      evaluations: JSON.parse(JSON.stringify(INITIAL_EVALUATIONS)),
 
-      // Confidential Rankings Security State (Never persisted as unlocked)
+      // Roster & Hockey Canada A/B Management Filter & Security State
       security: {
         rankingsUnlocked: false,
         pinBuffer: "",
@@ -1085,70 +1065,146 @@
         autoLockOnTabSwitch: false,
         lastUnlockActivityMs: 0,
         showChangePinForm: false,
-        editingEvalPlayerId: null,
+        editingPlayerId: null,
+        showAddPlayerForm: false,
         includeRankingsInPrint: false
       },
-
-      // API Sync state
+      rosterFilter: {
+        search: "",
+        pos: "ALL",
+        hand: "ALL",
+        group: "ALL",
+        balanced: "ALL",
+        game1: "ALL",
+        game2: "ALL",
+        status: "ALL",
+        sortBy: "rank"
+      },
+      splitMode: "Modified A/B",
+      activeAbGame: 1,
       sync: {
         isSyncing: false,
-        lastSynced: "11:15 AM",
-        secondsUntilNext: 15 * 60
+        lastSynced: "Just now",
+        secondsUntilNext: 900
       },
-
-      // Practice & Shot chart UI state
-      showAddGame: false,
-      editingGameId: null,
-
-      // Shifts & Live Bench state
       shifts: {
-        rinkMode: "Rink A (Half-Ice)",
+        rinkMode: "Rink A (Single Bench)",
         currentShift: 1,
         secondsRemaining: 120,
         timerRunning: false,
-        events: [],
-        shotPoints: [
-          { x: 152, y: 84, goal: true, label: "#20 Wesley" },
-          { x: 96, y: 112, goal: false, label: "#10 Oscar" }
-        ]
+        events: [
+          { id: 1, shift: 1, type: "GOAL", team: "BRB", scorerId: 5, assistId: 3, time: "1:42" },
+          { id: 2, shift: 2, type: "SHOT", team: "BRB", scorerId: 2, assistId: null, time: "1:15" }
+        ],
+        shotPoints: []
       }
     };
 
     let activeModal = null;
-    let toastTimeout = null;
-    let pendingUndoFn = null;
+    let toastTimer = null;
+    let undoCallback = null;
+    let timerInterval = null;
 
-    // -------------------------------------------------------------------------
-    // PERSISTENCE & CLOUD SYNC
-    // -------------------------------------------------------------------------
-    function loadFromLocal() {
+    function esc(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function getTeamBrand() {
+      const b = state.branding || DEFAULT_BRANDING;
+      const theme = COLOR_THEMES[b.themeKey] || COLOR_THEMES.bruins;
+      return {
+        ...DEFAULT_BRANDING,
+        ...b,
+        theme,
+        accentColor: b.customAccent || theme.accent
+      };
+    }
+
+    function getLogoHtml(brand, sizePx = 44) {
+      const b = brand || getTeamBrand();
+      if (b.logoId === "custom" && b.customLogoDataUrl) {
+        return `<img src="${esc(b.customLogoDataUrl)}" alt="Team Logo" style="width:${sizePx}px;height:${sizePx}px;object-fit:contain;border-radius:8px;">`;
+      }
+      const preset = LOGO_PRESETS.find(l => l.id === b.logoId) || LOGO_PRESETS[0];
+      return `<div style="width:${Math.round(sizePx * 1.25)}px;height:${sizePx}px;display:flex;align-items:center;justify-content:center;">${preset.svg}</div>`;
+    }
+
+    function applyBrandingThemeVariables() {
+      const b = getTeamBrand();
+      const root = document.documentElement;
+      root.style.setProperty("--bg-header", b.theme.headerBg);
+      root.style.setProperty("--accent", b.accentColor);
+      root.style.setProperty("--accent-hover", b.theme.accentHover);
+      root.style.setProperty("--accent-text", b.theme.accentText);
+      root.style.setProperty("--accent-soft", b.theme.accentSoft);
+      root.style.setProperty("--accent-border", b.theme.accentBorder);
+    }
+
+    function getStoredRankingsPinHash() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("BENCHBOSS_COMMAND_V5");
+        return localStorage.getItem(PIN_STORAGE_KEY) || "";
+      } catch (e) {
+        return "";
+      }
+    }
+
+    function verifyRankingsPin(candidate) {
+      const hashed = encodeCoachPin(candidate);
+      const custom = getStoredRankingsPinHash();
+      if (custom) return hashed === custom;
+      return hashed === DEFAULT_PIN_ENCODED || hashed === ALT_DEMO_PIN_ENCODED;
+    }
+
+    function showToast(msg, onUndo = null) {
+      const bar = document.getElementById("toastBar");
+      const txt = document.getElementById("toastText");
+      const undoBtn = document.getElementById("toastUndoBtn");
+      if (!bar || !txt) return;
+      txt.textContent = msg;
+      undoCallback = typeof onUndo === "function" ? onUndo : null;
+      if (undoBtn) undoBtn.style.display = undoCallback ? "inline-flex" : "none";
+      bar.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        bar.classList.remove("show");
+        undoCallback = null;
+      }, 4500);
+    }
+
+    function getPlayerById(id) {
+      const numId = Number(id);
+      return state.players.find(p => p.id === numId) || null;
+    }
+
+    function getActiveGame() {
+      return state.games.find(g => g.id === state.activeGameId) || state.games[0] || null;
+    }
+
+    function loadSavedState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return;
         const saved = JSON.parse(raw);
         if (!saved || typeof saved !== "object") return;
-        if (saved.branding && typeof saved.branding === "object") {
-          state.branding = { ...DEFAULT_BRANDING, ...saved.branding };
-        } else if (saved.teamKey === "whalers") {
-          state.branding = {
-            ...DEFAULT_BRANDING,
-            headerTitle: "BenchBoss • 2018 Bowness Whalers",
-            headerSubtitle: "Spring Hockey Coach Command",
-            shortCode: "WHL",
-            teamName: "2018 Bowness Whalers",
-            logoId: "whalers-crest",
-            themeKey: "whalers"
-          };
-        }
-        if (saved.activeTab) state.activeTab = saved.activeTab === "practices" ? "gameday" : saved.activeTab;
+        if (saved.branding) state.branding = { ...DEFAULT_BRANDING, ...saved.branding };
+        if (saved.activeTab) state.activeTab = saved.activeTab;
         if (saved.activeGameId) state.activeGameId = saved.activeGameId;
         if (saved.coachName) state.coachName = saved.coachName;
         if (Array.isArray(saved.simulatedCoaches)) state.simulatedCoaches = saved.simulatedCoaches;
-        if (Array.isArray(saved.players) && saved.players.length) state.players = saved.players;
-        if (Array.isArray(saved.games) && saved.games.length) state.games = saved.games;
-        if (saved.evaluations && typeof saved.evaluations === "object") {
-          state.evaluations = { ...INITIAL_EVALUATIONS, ...saved.evaluations };
+        if (Array.isArray(saved.players) && saved.players.length) {
+          state.players = saved.players.map((p, i) => ({
+            ...p,
+            rank: typeof p.rank === "number" ? p.rank : (i + 1),
+            balancedSide: p.balancedSide === "B" ? "B" : (p.balancedSide === "A" ? "A" : (i % 2 === 0 ? "A" : "B"))
+          }));
         }
+        if (Array.isArray(saved.games) && saved.games.length) state.games = saved.games;
+        if (saved.splitMode) state.splitMode = saved.splitMode;
+        if (saved.activeAbGame) state.activeAbGame = saved.activeAbGame;
         if (saved.security && typeof saved.security.autoLockOnTabSwitch === "boolean") {
           state.security.autoLockOnTabSwitch = saved.security.autoLockOnTabSwitch;
         }
@@ -1168,7 +1224,8 @@
           simulatedCoaches: state.simulatedCoaches,
           players: state.players,
           games: state.games,
-          evaluations: state.evaluations,
+          splitMode: state.splitMode,
+          activeAbGame: state.activeAbGame,
           security: {
             autoLockOnTabSwitch: state.security.autoLockOnTabSwitch
           },
@@ -1191,23 +1248,35 @@
       }
     }
 
-    function getStoredRankingsPinHash() {
-      try {
-        return localStorage.getItem(PIN_STORAGE_KEY) || "";
-      } catch (e) {
-        return "";
-      }
-    }
-
-    function verifyCoachPin(candidatePin) {
-      const clean = String(candidatePin || "").trim();
-      if (clean.length < 4 || clean.length > 8) return false;
-      const hashed = encodeCoachPin(clean);
-      const stored = getStoredRankingsPinHash();
-      if (stored) {
-        return hashed === stored;
-      }
-      return hashed === DEFAULT_PIN_ENCODED || hashed === ALT_DEMO_PIN_ENCODED;
+    function getAllOnlineCoaches() {
+      const list = [
+        {
+          sessionId: window.__benchSessionId || "local_self",
+          coachName: state.coachName,
+          activeTab: state.activeTab === "rankings" ? "RANKINGS (CONFIDENTIAL)" : state.activeTab.toUpperCase(),
+          isSelf: true
+        }
+      ];
+      state.livePresence.forEach(p => {
+        if (p.sessionId !== (window.__benchSessionId || "local_self")) {
+          list.push({
+            sessionId: p.sessionId,
+            coachName: p.coachName || "Assistant Coach",
+            activeTab: (p.activeTab || "GAMEDAY").toUpperCase(),
+            isSelf: false
+          });
+        }
+      });
+      state.simulatedCoaches.forEach(sc => {
+        list.push({
+          sessionId: sc.id,
+          coachName: sc.name,
+          activeTab: sc.tab || "SHIFTS",
+          isSelf: false,
+          isSimulated: true
+        });
+      });
+      return list;
     }
 
     function lockRankingsNow(reasonMsg = "") {
@@ -1215,105 +1284,54 @@
       state.security.pinBuffer = "";
       state.security.pinError = "";
       state.security.showChangePinForm = false;
-      state.security.editingEvalPlayerId = null;
+      state.security.editingPlayerId = null;
+      state.security.showAddPlayerForm = false;
       state.security.includeRankingsInPrint = false;
       if (reasonMsg) showToast(reasonMsg);
     }
 
-    function getTeamBrand() {
-      const b = state.branding || DEFAULT_BRANDING;
-      const code = (b.shortCode || "BRB").trim().toUpperCase();
+    // Compute Hockey Canada Modified A/B & Balanced A/B Assignments from Rank (#1-#18)
+    function computePlayerAbMeta(player, allPlayersSortedByRank) {
+      const rankIdx = allPlayersSortedByRank.findIndex(p => p.id === player.id);
+      const effectiveRank = rankIdx >= 0 ? rankIdx + 1 : (Number(player.rank) || 18);
+      const balanced = player.balancedSide === "B" ? "B" : "A";
+
+      let group = "Group 3";
+      let groupDesc = "Core B";
+      let modGame1 = "B";
+      let modGame2 = "B";
+
+      if (effectiveRank <= 4) {
+        group = "Group 1";
+        groupDesc = "Core A (1-4)";
+        modGame1 = "A";
+        modGame2 = "A";
+      } else if (effectiveRank <= 14) {
+        group = "Group 2";
+        groupDesc = "Rotating Mid (5-14)";
+        const midPos = effectiveRank - 5;
+        modGame1 = (midPos % 2 === 0) ? "A" : "B";
+        modGame2 = modGame1 === "A" ? "B" : "A";
+      } else {
+        group = "Group 3";
+        groupDesc = "Core B (15+)";
+        modGame1 = "B";
+        modGame2 = "B";
+      }
+
       return {
-        headerTitle: b.headerTitle || DEFAULT_BRANDING.headerTitle,
-        headerSubtitle: b.headerSubtitle || DEFAULT_BRANDING.headerSubtitle,
-        shortCode: code,
-        teamName: b.teamName || DEFAULT_BRANDING.teamName,
-        logoId: b.logoId || "bruins-crest",
-        customLogoDataUrl: b.customLogoDataUrl || "",
-        themeKey: b.themeKey || "bruins",
-        customAccent: b.customAccent || ""
+        effectiveRank,
+        balanced,
+        group,
+        groupDesc,
+        modGame1,
+        modGame2
       };
     }
 
-    function renderLogoMarkup(logoId, customDataUrl, maxHeightPx = 44) {
-      if (logoId === "custom" && customDataUrl) {
-        return `<img src="${esc(customDataUrl)}" alt="Team Logo" style="max-height:${maxHeightPx}px;max-width:96px;object-fit:contain;border-radius:6px;display:block;" onerror="this.style.display='none'">`;
-      }
-      const preset = LOGO_PRESETS.find(p => p.id === logoId) || LOGO_PRESETS[0];
-      return `<div style="height:${maxHeightPx}px;width:${Math.round(maxHeightPx * 1.85)}px;display:flex;align-items:center;justify-content:center;">${preset.svg}</div>`;
-    }
-
-    function applyBrandingThemeVariables() {
-      const b = getTeamBrand();
-      const baseTheme = COLOR_THEMES[b.themeKey] || COLOR_THEMES.bruins;
-      const rootStyle = document.documentElement.style;
-      rootStyle.setProperty("--bg-header", baseTheme.headerBg);
-      rootStyle.setProperty("--accent", b.customAccent || baseTheme.accent);
-      rootStyle.setProperty("--accent-hover", b.customAccent || baseTheme.accentHover);
-      rootStyle.setProperty("--accent-text", b.customAccent ? "#0f172a" : baseTheme.accentText);
-      rootStyle.setProperty("--accent-soft", baseTheme.accentSoft);
-      rootStyle.setProperty("--accent-border", baseTheme.accentBorder);
-    }
-
-    // -------------------------------------------------------------------------
-    // UTILITIES & DOMAIN LOGIC
-    // -------------------------------------------------------------------------
-    function esc(str) {
-      return String(str ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function fmtClock(sec) {
-      const s = Math.max(0, Math.floor(sec));
-      const m = Math.floor(s / 60);
-      const r = s % 60;
-      return `${m}:${r < 10 ? "0" : ""}${r}`;
-    }
-
-    function playHorn() {
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        const ctx = new AudioCtx();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = "sawtooth";
-        osc.frequency.setValueAtTime(145, ctx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(110, ctx.currentTime + 0.65);
-        gain.gain.setValueAtTime(0.18, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.7);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.72);
-      } catch (e) {}
-    }
-
-    function showToast(msg, undoCallback = null) {
-      const bar = document.getElementById("toastBar");
-      const txt = document.getElementById("toastText");
-      const btn = document.getElementById("toastUndoBtn");
-      if (!bar || !txt || !btn) return;
-      txt.textContent = msg;
-      pendingUndoFn = undoCallback;
-      btn.style.display = undoCallback ? "inline-flex" : "none";
-      bar.classList.add("show");
-      if (toastTimeout) clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
-        bar.classList.remove("show");
-        pendingUndoFn = null;
-      }, 5500);
-    }
-
-    function getActiveGame() {
-      return state.games.find(g => g.id === state.activeGameId) || state.games[0] || null;
-    }
-
-    function getPlayerById(id) {
-      return state.players.find(p => p.id === Number(id)) || null;
+    function normalizePlayerRanks() {
+      const sorted = [...state.players].sort((a, b) => (Number(a.rank) || 99) - (Number(b.rank) || 99) || a.id - b.id);
+      sorted.forEach((p, idx) => { p.rank = idx + 1; });
     }
 
     // Calculate Overall, League, and Tournament/Exhibition records dynamically
@@ -1354,659 +1372,288 @@
       };
     }
 
-    // Build 32-shift rotation honoring Hockey Calgary U9 rule:
-    // Shifts 1-16 (1st Half): Forwards play Forward, Defense play Defense.
-    // Shifts 17-32 (2nd Half): ALL Defense rotate to Forward, Forwards rotate through Defense & Forward.
+    // Compute 32-Shift Equal Ice Rotation (with Hockey Calgary U9 2nd-half D->F rule in Shifts 17-32)
     function getShiftLineup(shiftNum) {
-      const dressedSkaters = state.players.filter(p => p.present && p.pos !== "G");
-      const forwards = dressedSkaters.filter(p => p.pos === "F");
-      const defense = dressedSkaters.filter(p => p.pos === "D");
-      const goalies = state.players.filter(p => p.present && p.pos === "G");
+      const dressedSkaters = state.players
+        .filter(p => p.present && p.pos !== "G")
+        .sort((a, b) => (Number(a.rank) || 99) - (Number(b.rank) || 99));
+      const dressedGoalies = state.players.filter(p => p.present && p.pos === "G");
+      const goalie = dressedGoalies.length
+        ? dressedGoalies[(shiftNum <= 16 ? 0 : (dressedGoalies.length > 1 ? 1 : 0))]
+        : null;
 
-      const isSecondHalf = shiftNum >= 17;
-      const idx = shiftNum - 1;
-
-      if (!isSecondHalf) {
-        // 1st Half: 3 Forwards + 2 Defense
-        const fUnit = [0, 1, 2].map(offset => forwards[(idx * 3 + offset) % Math.max(1, forwards.length)]).filter(Boolean);
-        const dUnit = [0, 1].map(offset => defense[(idx * 2 + offset) % Math.max(1, defense.length)]).filter(Boolean);
-        return {
-          halfLabel: "1st Half (Standard Positions)",
-          forwards: fUnit,
-          defense: dUnit,
-          goalie: goalies[0] || null,
-          allOnIce: [...fUnit, ...dUnit]
-        };
-      } else {
-        // 2nd Half (Shifts 17-32): Hockey Calgary U9 Equal Development Rule — Defensemen play Forward!
-        const dAsF = [0, 1].map(offset => defense[(idx * 2 + offset) % Math.max(1, defense.length)]).filter(Boolean);
-        const extraF = forwards[idx % Math.max(1, forwards.length)];
-        const fUnit = [...dAsF, extraF].filter(Boolean);
-        const fAsD = [1, 2].map(offset => forwards[(idx * 3 + offset) % Math.max(1, forwards.length)]).filter(Boolean);
-        return {
-          halfLabel: "2nd Half (U9 Rule: Defense -> Forward)",
-          forwards: fUnit,
-          defense: fAsD,
-          goalie: goalies[1] || goalies[0] || null,
-          allOnIce: [...fUnit, ...fAsD]
-        };
+      if (!dressedSkaters.length) {
+        return { onIce: [], goalie, half: shiftNum <= 16 ? 1 : 2 };
       }
+
+      const n = dressedSkaters.length;
+      const offset = ((shiftNum - 1) * 4) % n;
+      const selected = [];
+      for (let i = 0; i < Math.min(4, n); i++) {
+        const pl = dressedSkaters[(offset + i) % n];
+        let role = i < 2 ? "F" : "D";
+        if (shiftNum > 16 && pl.pos === "D") role = "F (U9 Rotated)";
+        selected.push({ ...pl, shiftRole: role });
+      }
+      return { onIce: selected, goalie, half: shiftNum <= 16 ? 1 : 2 };
     }
 
-    function getOnlineCoachesList() {
-      const base = [{
-        coachName: state.coachName,
-        activeTab: state.activeTab.toUpperCase(),
-        isYou: true
-      }];
-      const remote = state.livePresence
-        .filter(p => p.sessionId !== window.__benchSessionId)
-        .map(p => ({
-          coachName: p.coachName || "Assistant Coach",
-          activeTab: (p.activeTab || "gameday").toUpperCase(),
-          isYou: false
-        }));
-      const sim = state.simulatedCoaches.map(name => ({
-        coachName: name,
-        activeTab: "SHIFTS (Bench)",
-        isYou: false
-      }));
-      return [...base, ...remote, ...sim];
+    function formatClock(sec) {
+      const s = Math.max(0, Number(sec) || 0);
+      const m = Math.floor(s / 60);
+      const rem = s % 60;
+      return `${m}:${rem < 10 ? "0" + rem : rem}`;
     }
 
-    function syncScoresFromApi(manual = true) {
-      if (state.sync.isSyncing) return;
-      state.sync.isSyncing = true;
-      renderApp();
-
-      setTimeout(() => {
-        let lockedPreserved = 0;
-        state.games.forEach(g => {
-          if (g.manualOverride) {
-            lockedPreserved++;
-            return;
-          }
-          if (g.status === "Live") {
-            const addUs = Math.random() > 0.6 ? 1 : 0;
-            const addOpp = Math.random() > 0.7 ? 1 : 0;
-            g.brbScore += addUs;
-            g.oppScore += addOpp;
-            g.brbSog += addUs + 1;
-            g.oppSog += addOpp + 1;
-          }
-        });
-        const hasLive = state.games.some(g => g.status === "Live");
-        state.sync.isSyncing = false;
-        state.sync.lastSynced = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-        state.sync.secondsUntilNext = hasLive ? 2 * 60 : 15 * 60;
-        persistState();
-        renderApp();
-        if (manual) {
-          showToast(`API Sync Complete${lockedPreserved ? ` (${lockedPreserved} manual override lock${lockedPreserved > 1 ? "s" : ""} preserved)` : ""}`);
-        }
-      }, 450);
+    function playBuzzerTone() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(220, ctx.currentTime);
+        gain.gain.setValueAtTime(0.12, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.65);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.65);
+      } catch (e) {}
     }
 
-    // -------------------------------------------------------------------------
-    // TAB RENDERERS
-    // -------------------------------------------------------------------------
     function renderGameDayTab() {
       const team = getTeamBrand();
       const recs = computeRecords();
-      const game = getActiveGame();
-      const online = getOnlineCoachesList();
+      const activeGame = getActiveGame();
+      const online = getAllOnlineCoaches();
+      const dressedCount = state.players.filter(p => p.present).length;
 
       return `
-        <div class="grid-4" style="margin-bottom:16px;">
-          <div class="stat-tile highlight tabular-nums">
-            <div class="stat-label">Overall Record (W-L-T)</div>
-            <div class="stat-value">${recs.overall.w}-${recs.overall.l}-${recs.overall.t}</div>
-            <div class="stat-foot">${recs.overall.gp} GP &bull; ${recs.overall.pts} PTS &bull; Streak: <strong>${esc(recs.overall.streak)}</strong></div>
+        <div class="grid-4">
+          <div class="stat-tile highlight">
+            <div class="stat-label">Overall Record</div>
+            <div class="stat-value tabular-nums">${recs.overall.w}-${recs.overall.l}-${recs.overall.t}</div>
+            <div class="stat-foot">${recs.overall.pts} PTS &bull; Streak: <strong>${recs.overall.streak}</strong></div>
           </div>
-          <div class="stat-tile tabular-nums">
-            <div class="stat-label">Hockey Calgary League</div>
-            <div class="stat-value">${recs.league.w}-${recs.league.l}-${recs.league.t}</div>
-            <div class="stat-foot">${recs.league.gp} League Games Played</div>
+          <div class="stat-tile">
+            <div class="stat-label">League Record</div>
+            <div class="stat-value tabular-nums">${recs.league.w}-${recs.league.l}-${recs.league.t}</div>
+            <div class="stat-foot">${recs.league.gf} GF / ${recs.league.ga} GA (${recs.league.diff >= 0 ? "+" + recs.league.diff : recs.league.diff})</div>
           </div>
-          <div class="stat-tile tabular-nums">
-            <div class="stat-label">Tournament / Exhibition</div>
-            <div class="stat-value">${recs.tourney.w}-${recs.tourney.l}-${recs.tourney.t}</div>
-            <div class="stat-foot">${recs.tourney.gp} Non-League Games</div>
+          <div class="stat-tile">
+            <div class="stat-label">Dressed Roster</div>
+            <div class="stat-value tabular-nums">${dressedCount} / ${state.players.length}</div>
+            <div class="stat-foot">Split Mode: <strong>${esc(state.splitMode)}</strong></div>
           </div>
-          <div class="stat-tile tabular-nums">
-            <div class="stat-label">Goals For / Against</div>
-            <div class="stat-value">${recs.overall.gf} - ${recs.overall.ga}</div>
-            <div class="stat-foot">Goal Diff: <strong>${recs.overall.diff >= 0 ? "+" + recs.overall.diff : recs.overall.diff}</strong></div>
+          <div class="stat-tile">
+            <div class="stat-label">Coaching Staff Online</div>
+            <div class="stat-value tabular-nums">${online.length}</div>
+            <div class="stat-foot"><button type="button" class="btn btn-sm" style="margin-top:4px;" data-action="open-presence-modal">${online.length} Online &bull; View</button></div>
           </div>
         </div>
 
-        <div class="grid-2">
-          <section class="card">
-            <div class="card-header">
-              <div>
-                <h2 class="card-title">Active Game Day Command</h2>
-                <p class="card-sub">Dual half-ice &amp; full-ice readiness for ${esc(team.teamName)}</p>
-              </div>
-              <span class="badge ${game && game.status === "Live" ? "badge-live" : "badge-sched"}">${esc(game ? game.status : "Ready")}</span>
+        <section class="card" style="margin-top:16px;border-left:5px solid var(--accent);">
+          <div class="card-header">
+            <div>
+              <span class="badge badge-live">ACTIVE BENCH COMMAND</span>
+              <h2 class="card-title" style="margin-top:4px;">${activeGame ? `${esc(activeGame.title)} vs ${esc(activeGame.opponent)}` : "No Game Selected"}</h2>
+              <p class="card-sub">${activeGame ? `${esc(activeGame.date)} &bull; ${esc(activeGame.time)} &bull; ${esc(activeGame.arena)}` : ""}</p>
             </div>
-
-            ${game ? `
-              <div style="background:#0f172a;color:#fff;border-radius:12px;padding:16px;margin-bottom:14px;">
-                <div style="font-size:12px;color:#94a3b8;font-weight:700;">${esc(game.date)} &bull; ${esc(game.time)} &bull; ${esc(game.arena)}</div>
-                <div style="font-size:18px;font-weight:900;margin:6px 0;">${esc(team.shortCode)} vs ${esc(game.opponent)}</div>
-                <div style="display:flex;align-items:center;gap:18px;margin-top:10px;" class="tabular-nums">
-                  <div>
-                    <div style="font-size:11px;color:#fbbf24;font-weight:800;">${esc(team.shortCode)}</div>
-                    <div style="font-size:32px;font-weight:900;">${game.brbScore} <small style="font-size:13px;color:#94a3b8;">(${game.brbSog} SOG)</small></div>
-                  </div>
-                  <div style="font-size:20px;font-weight:900;color:#64748b;">-</div>
-                  <div>
-                    <div style="font-size:11px;color:#94a3b8;font-weight:800;">${esc(game.opponent)}</div>
-                    <div style="font-size:32px;font-weight:900;">${game.oppScore} <small style="font-size:13px;color:#94a3b8;">(${game.oppSog} SOG)</small></div>
-                  </div>
-                </div>
-              </div>
-            ` : ""}
-
             <div style="display:flex;flex-wrap:wrap;gap:8px;">
-              <button type="button" class="btn btn-primary" data-nav="shifts">Launch Live Shifts &amp; Bench</button>
-              <button type="button" class="btn" data-nav="schedule">Manage Schedule &amp; Scores</button>
-              <button type="button" class="btn" data-action="open-branding-modal">Customize Logo &amp; Title</button>
+              <button type="button" class="btn btn-primary" data-jump-tab="shifts">Launch Live Shift Timer &rarr;</button>
+              <button type="button" class="btn" data-jump-tab="rankings">Manage Roster &amp; A/B Splits</button>
             </div>
-          </section>
-
-          <section class="card">
-            <div class="card-header">
+          </div>
+          ${activeGame ? `
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;background:#0f172a;color:#ffffff;padding:14px;border-radius:12px;">
               <div>
-                <h2 class="card-title">Hockey Calgary U9 Rules &amp; Staff Online</h2>
-                <p class="card-sub">Live multi-coach synchronization &amp; U9 development compliance</p>
+                <div style="font-size:11px;color:#94a3b8;font-weight:800;">${esc(team.shortCode)} SCOREBOARD</div>
+                <div style="font-size:30px;font-weight:900;color:var(--accent);" class="tabular-nums">${activeGame.brbScore} <span style="font-size:14px;color:#cbd5e1;">(SOG: ${activeGame.brbSog})</span></div>
               </div>
-              <button type="button" class="btn btn-sm" id="btnOpenPresenceCard">${online.length} Online</button>
+              <div>
+                <div style="font-size:11px;color:#94a3b8;font-weight:800;">${esc(activeGame.opponent.toUpperCase())}</div>
+                <div style="font-size:30px;font-weight:900;" class="tabular-nums">${activeGame.oppScore} <span style="font-size:14px;color:#cbd5e1;">(SOG: ${activeGame.oppSog})</span></div>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:flex-end;gap:8px;">
+                <span class="badge badge-tie">${esc(activeGame.status)}</span>
+                <span class="badge badge-api">Shift #${state.shifts.currentShift} / 32</span>
+              </div>
             </div>
-            <ul style="margin:0 0 14px;padding-left:18px;font-size:13px;color:#334155;line-height:1.65;">
-              <li><strong>2-Minute Buzzer Shifts:</strong> 32 total shifts (Shifts 1&ndash;16 in 1st Half, Shifts 17&ndash;32 in 2nd Half).</li>
-              <li><strong>2nd Half Position Flip:</strong> All defensemen automatically rotate to Forward in Shifts 17&ndash;32 for equal skill development.</li>
-              <li><strong>Dual Half-Ice Support:</strong> Switch between Rink A and Rink B in the <em>Shifts</em> tab while assistant coaches track shots simultaneously.</li>
-            </ul>
-            <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;font-size:12.5px;">
-              <strong>Active Bench Staff:</strong> ${online.map(c => esc(c.coachName)).join(", ")}
+          ` : ""}
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Hockey Calgary U9 Rules &amp; Quick Game Day Checklist</h2>
+              <p class="card-sub">Automated 2-minute buzzer shifts, equal ice-time rotation, and 2nd-half positional rotation</p>
             </div>
-          </section>
-        </div>
+          </div>
+          <div class="grid-2">
+            <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px;">
+              <strong>1. 32-Shift Equal Rotation</strong>
+              <p style="margin:4px 0 0;font-size:13px;color:#475569;">Two 24-minute run-time halves (32 &times; 90s/120s shifts). Shifts 17&ndash;32 automatically rotate defensemen into forward spots per Hockey Calgary U9 development guidelines.</p>
+            </div>
+            <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px;">
+              <strong>2. Gloved-Hand Live Attribution</strong>
+              <p style="margin:4px 0 0;font-size:13px;color:#475569;">Use the oversized <strong>+1 GOAL</strong> and <strong>+1 SHOT</strong> buttons on the <strong>Shifts</strong> tab to attribute goals and shots to the 4 skaters currently on the ice.</p>
+            </div>
+          </div>
+        </section>
       `;
     }
 
     function renderShiftsTab() {
       const team = getTeamBrand();
-      const game = getActiveGame();
-      const sNum = state.shifts.currentShift;
-      const lineup = getShiftLineup(sNum);
-      const isUrgent = state.shifts.secondsRemaining <= 15;
+      const activeGame = getActiveGame();
+      const sh = state.shifts;
+      const lineup = getShiftLineup(sh.currentShift);
 
       return `
-        <!-- GLOVED-HAND LIVE SCORE, SHOT & 2-MINUTE SHIFT BUZZER -->
-        <section class="bench-hero">
-          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-bottom:12px;border-bottom:1px solid #1e293b;">
-            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
-              <select id="shiftGameSelector" class="select" style="background:#1e293b;color:#fff;border-color:#334155;">
-                ${state.games.map(g => `<option value="${g.id}" ${game && g.id === game.id ? "selected" : ""}>${esc(g.date)} vs ${esc(g.opponent)}</option>`).join("")}
-              </select>
-              <select id="rinkModeSelector" class="select" style="background:#1e293b;color:#fbbf24;border-color:#334155;">
-                ${["Rink A (Half-Ice)", "Rink B (Half-Ice)", "Full-Ice Game"].map(m => `<option value="${m}" ${state.shifts.rinkMode === m ? "selected" : ""}>${m}</option>`).join("")}
-              </select>
+        <div class="bench-hero">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+            <div>
+              <span class="badge badge-live">LIVE BENCH TIMER &bull; HALF ${lineup.half} OF 2</span>
+              <h2 style="margin:4px 0 0;font-size:20px;font-weight:900;">Shift #${sh.currentShift} of 32 &bull; <span class="tabular-nums" style="color:var(--accent);">${formatClock(sh.secondsRemaining)}</span></h2>
             </div>
-
-            <!-- 2-Min Shift Buzzer Clock -->
-            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;" class="tabular-nums">
-              <div style="background:${isUrgent ? "#991b1b" : "#020617"};border:2px solid ${isUrgent ? "#f87171" : "#f59e0b"};border-radius:12px;padding:6px 14px;text-align:center;">
-                <div style="font-size:10px;font-weight:800;color:#fbbf24;text-transform:uppercase;">Shift ${sNum}/32 &bull; Buzzer</div>
-                <div id="liveShiftTimerDisplay" style="font-size:24px;font-weight:900;line-height:1.1;">${fmtClock(state.shifts.secondsRemaining)}</div>
-              </div>
-              <button type="button" class="btn btn-primary btn-sm" data-action="toggle-timer">${state.shifts.timerRunning ? "Pause" : "Start"}</button>
-              <button type="button" class="btn btn-success btn-sm" data-action="advance-shift">Next Shift &rarr;</button>
-              <button type="button" class="btn btn-sm" data-action="reset-shift-clock">Reset 2:00</button>
-              <button type="button" class="btn btn-sm" data-action="sound-horn" title="Test Buzzer Horn">Horn</button>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+              <select id="shiftGameSelector" class="select" style="background:#1e293b;color:#ffffff;border-color:#475569;">
+                ${state.games.map(g => `<option value="${g.id}" ${g.id === state.activeGameId ? "selected" : ""}>${esc(g.date)} &bull; vs ${esc(g.opponent)}</option>`).join("")}
+              </select>
+              <button type="button" class="btn btn-primary btn-sm" data-action="toggle-timer">${sh.timerRunning ? "Pause Clock" : "Start Clock"}</button>
+              <button type="button" class="btn btn-sm" data-action="reset-timer">Reset 2:00</button>
+              <button type="button" class="btn btn-success btn-sm" data-action="next-shift">Next Shift &rarr;</button>
             </div>
           </div>
 
-          <!-- GLOVED-HAND 1-TAP GOAL & SHOT TRACKER -->
-          ${game ? `
+          ${activeGame ? `
             <div class="score-box-grid">
               <div class="team-bench-panel">
                 <div style="display:flex;justify-content:space-between;align-items:center;">
-                  <div>
-                    <span style="font-size:11px;font-weight:800;color:#fbbf24;">OUR BENCH</span>
-                    <div style="font-size:16px;font-weight:900;">${esc(team.shortCode)}</div>
-                  </div>
-                  <div style="text-align:right;" class="tabular-nums">
-                    <span style="font-size:32px;font-weight:900;color:#fbbf24;">${game.brbScore}</span>
-                    <div style="font-size:12px;color:#cbd5e1;font-weight:700;">SOG: ${game.brbSog}</div>
-                  </div>
+                  <span style="font-size:12px;font-weight:800;color:#94a3b8;">${esc(team.teamName.toUpperCase())}</span>
+                  <span style="font-size:24px;font-weight:900;color:var(--accent);" class="tabular-nums">${activeGame.brbScore} <small style="font-size:12px;color:#cbd5e1;">(${activeGame.brbSog} SOG)</small></span>
                 </div>
                 <div class="big-action-grid">
-                  <button type="button" class="glove-btn" style="background:#10b981;color:#022c22;" data-action="log-brb-goal">
+                  <button type="button" class="glove-btn" style="background:var(--accent);color:var(--accent-text);" data-action="open-attr" data-team="BRB" data-type="GOAL">
                     +1 ${esc(team.shortCode)} GOAL
-                    <small>1-Tap On-Ice Scorer &amp; +1 SOG</small>
+                    <small>Tap to credit on-ice skater</small>
                   </button>
-                  <button type="button" class="glove-btn" style="background:#38bdf8;color:#082f49;" data-action="log-brb-shot">
+                  <button type="button" class="glove-btn" style="background:#334155;color:#ffffff;" data-action="open-attr" data-team="BRB" data-type="SHOT">
                     +1 ${esc(team.shortCode)} SHOT
-                    <small>1-Tap On-Ice Shooter (+1 SOG)</small>
+                    <small>Log shot on goal</small>
                   </button>
                 </div>
               </div>
 
               <div class="team-bench-panel">
                 <div style="display:flex;justify-content:space-between;align-items:center;">
-                  <div>
-                    <span style="font-size:11px;font-weight:800;color:#f87171;">OPPONENT</span>
-                    <div style="font-size:16px;font-weight:900;">${esc(game.opponent)}</div>
-                  </div>
-                  <div style="text-align:right;" class="tabular-nums">
-                    <span style="font-size:32px;font-weight:900;color:#ffffff;">${game.oppScore}</span>
-                    <div style="font-size:12px;color:#cbd5e1;font-weight:700;">SOG: ${game.oppSog}</div>
-                  </div>
+                  <span style="font-size:12px;font-weight:800;color:#94a3b8;">${esc(activeGame.opponent.toUpperCase())}</span>
+                  <span style="font-size:24px;font-weight:900;" class="tabular-nums">${activeGame.oppScore} <small style="font-size:12px;color:#cbd5e1;">(${activeGame.oppSog} SOG)</small></span>
                 </div>
                 <div class="big-action-grid">
-                  <button type="button" class="glove-btn" style="background:#ef4444;color:#ffffff;" data-action="log-opp-goal">
+                  <button type="button" class="glove-btn" style="background:#dc2626;color:#ffffff;" data-action="opp-plus" data-type="GOAL">
                     +1 OPP GOAL
-                    <small>Updates Score &amp; Opp SOG</small>
+                    <small>Updates score &amp; SOG</small>
                   </button>
-                  <button type="button" class="glove-btn" style="background:#475569;color:#ffffff;" data-action="log-opp-shot">
+                  <button type="button" class="glove-btn" style="background:#334155;color:#ffffff;" data-action="opp-plus" data-type="SHOT">
                     +1 OPP SHOT
-                    <small>Updates Opponent SOG</small>
+                    <small>Updates Goalie Saves</small>
                   </button>
                 </div>
               </div>
             </div>
           ` : ""}
-
-          <!-- ON THE ICE NOW STRIP -->
-          <div style="margin-top:12px;background:#020617;border:1px solid #334155;border-radius:12px;padding:12px;">
-            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;">
-              <span style="font-size:12px;font-weight:800;color:#34d399;text-transform:uppercase;">
-                On Ice Now &mdash; Shift #${sNum} (${esc(lineup.halfLabel)})
-              </span>
-              <span style="font-size:12px;color:#94a3b8;">Goalie: <strong>${lineup.goalie ? "#" + lineup.goalie.num + " " + esc(lineup.goalie.name) : "TBD"}</strong></span>
-            </div>
-            <div style="display:flex;flex-wrap:wrap;gap:8px;">
-              ${lineup.forwards.map(p => `
-                <span style="background:#1e293b;border:1px solid #f59e0b;border-radius:8px;padding:6px 10px;font-size:13px;font-weight:800;">
-                  <span style="color:#fbbf24;">F</span> #${p.num} ${esc(p.name)}
-                </span>
-              `).join("")}
-              ${lineup.defense.map(p => `
-                <span style="background:#1e293b;border:1px solid #38bdf8;border-radius:8px;padding:6px 10px;font-size:13px;font-weight:800;">
-                  <span style="color:#38bdf8;">D</span> #${p.num} ${esc(p.name)}
-                </span>
-              `).join("")}
-            </div>
-          </div>
-        </section>
-
-        <!-- RECENT GAME EVENTS LOG & 32-SHIFT ROTATION MATRIX -->
-        <div class="grid-2">
-          <section class="card">
-            <div class="card-header">
-              <div>
-                <h2 class="card-title">Live Shift Events (Goals &amp; Shots)</h2>
-                <p class="card-sub">Tap any event to edit scorer/assist or undo last action</p>
-              </div>
-              ${state.shifts.events.length ? `<button type="button" class="btn btn-danger btn-sm" data-action="undo-last-shift-event">Undo Last</button>` : ""}
-            </div>
-            ${state.shifts.events.length === 0
-              ? `<p class="card-sub">No goals or shots logged yet in this session.</p>`
-              : `<div style="display:flex;flex-direction:column;gap:8px;max-height:280px;overflow-y:auto;">
-                  ${state.shifts.events.map(ev => `
-                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;">
-                      <div>
-                        <span class="badge ${ev.type === "Goal" ? "badge-win" : "badge-api"}">${esc(ev.time)}</span>
-                        <strong style="font-size:13px;margin-left:6px;">${esc(ev.text)}</strong>
-                      </div>
-                      ${ev.team === "BRB" ? `<button type="button" class="btn btn-sm" data-action="edit-shift-event" data-ev-id="${ev.id}">Edit</button>` : ""}
-                    </div>
-                  `).join("")}
-                </div>`}
-          </section>
-
-          <section class="card">
-            <div class="card-header">
-              <div>
-                <h2 class="card-title">32-Shift U9 Rotation Board</h2>
-                <p class="card-sub">Tap any shift (1&ndash;16 = 1st Half, 17&ndash;32 = 2nd Half Defense&rarr;Forward)</p>
-              </div>
-            </div>
-            <div class="shift-matrix">
-              ${Array.from({ length: 32 }, (_, i) => i + 1).map(n => {
-                const l = getShiftLineup(n);
-                const cls = n === sNum ? "shift-cell current" : n < sNum ? "shift-cell done" : "shift-cell";
-                return `
-                  <div class="${cls}" data-action="jump-shift" data-shift="${n}">
-                    <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:800;">
-                      <span>Shift #${n}</span>
-                      <span>${n <= 16 ? "1st H" : "2nd H"}</span>
-                    </div>
-                    <div style="font-size:11.5px;font-weight:700;margin-top:4px;color:#0f172a;">
-                      F: ${l.forwards.map(p => "#" + p.num).join(", ")}
-                    </div>
-                    <div style="font-size:11px;color:#475569;">
-                      D: ${l.defense.map(p => "#" + p.num).join(", ")}
-                    </div>
-                  </div>
-                `;
-              }).join("")}
-            </div>
-          </section>
         </div>
-      `;
-    }
 
-    function renderPracticesTab() {
-      return `
         <section class="card">
           <div class="card-header">
             <div>
-              <h2 class="card-title">Half-Ice &amp; Full-Ice U9 Practice Plan</h2>
-              <p class="card-sub">Hockey Calgary U9 Station Format &bull; 60-Minute Ice Slot (Bow River Arena)</p>
+              <h2 class="card-title">On Ice Now &mdash; Shift #${sh.currentShift}</h2>
+              <p class="card-sub">Goalie in Net: <strong>${lineup.goalie ? `#${lineup.goalie.num} ${esc(lineup.goalie.name)}` : "Unassigned"}</strong> &bull; ${sh.currentShift > 16 ? "2nd Half: Defensemen rotated to Forward" : "1st Half: Standard Positions"}</p>
             </div>
-            <button type="button" class="btn btn-primary btn-sm" data-action="toggle-add-drill">+ Add Station Drill</button>
           </div>
-
-          <div id="addDrillBox" style="display:none;background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:12px;margin-bottom:14px;">
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-bottom:8px;">
-              <input id="newDrillStation" class="input" placeholder="Station (e.g. Station 4 - 15m)">
-              <input id="newDrillName" class="input" placeholder="Drill Name">
-              <input id="newDrillFocus" class="input" placeholder="Key Teaching Cues">
-              <input id="newDrillCoach" class="input" placeholder="Lead Coach" value="Coach Alex">
-            </div>
-            <button type="button" class="btn btn-success btn-sm" data-action="save-new-drill">Save Drill</button>
-          </div>
-
-          <div class="grid-2">
-            ${state.drills.map(d => `
-              <div class="stat-tile" style="border-left:4px solid var(--accent);">
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-                  <span class="badge badge-tie">${esc(d.station)}</span>
-                  <span style="font-size:12px;font-weight:700;color:#475569;">${esc(d.coach)}</span>
-                </div>
-                <h3 style="margin:8px 0 4px;font-size:15px;font-weight:800;">${esc(d.name)}</h3>
-                <p style="margin:0;font-size:13px;color:#475569;">${esc(d.focus)}</p>
+          <div class="grid-4">
+            ${lineup.onIce.map(p => `
+              <div class="stat-tile highlight">
+                <div class="stat-label">${esc(p.shiftRole)}</div>
+                <div style="font-size:18px;font-weight:900;margin-top:4px;">#${p.num} ${esc(p.name)}</div>
+                <div class="stat-foot">G: ${p.goals} &bull; A: ${p.assists} &bull; SOG: ${p.shots}</div>
               </div>
             `).join("")}
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">32-Shift Rotation Matrix</h2>
+              <p class="card-sub">Tap any shift cell to jump directly to that shift</p>
+            </div>
+          </div>
+          <div class="shift-matrix">
+            ${Array.from({ length: 32 }, (_, idx) => {
+              const sNum = idx + 1;
+              const info = getShiftLineup(sNum);
+              const cls = sNum === sh.currentShift ? "current" : (sNum < sh.currentShift ? "done" : "");
+              return `
+                <div class="shift-cell ${cls}" data-action="jump-shift" data-shift="${sNum}">
+                  <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:900;">
+                    <span>Shift #${sNum}</span>
+                    <span>H${info.half}</span>
+                  </div>
+                  <div style="font-size:11.5px;margin-top:4px;font-weight:700;">
+                    ${info.onIce.map(x => `#${x.num}`).join(", ") || "-"}
+                  </div>
+                </div>
+              `;
+            }).join("")}
           </div>
         </section>
       `;
     }
 
     function renderShotScoreTab() {
-      const game = getActiveGame();
       const team = getTeamBrand();
-      const brbSog = game ? game.brbSog : 0;
-      const brbGoals = game ? game.brbScore : 0;
-      const shPct = brbSog > 0 ? ((brbGoals / brbSog) * 100).toFixed(1) : "0.0";
-
+      const activeGame = getActiveGame();
       return `
-        <div class="grid-2">
-          <section class="card">
-            <div class="card-header">
-              <div>
-                <h2 class="card-title">Interactive Rink Shot Chart</h2>
-                <p class="card-sub">Tap anywhere on the attacking half-ice rink to plot a shot location</p>
-              </div>
-              <button type="button" class="btn btn-sm" data-action="clear-shot-map">Clear Map</button>
-            </div>
-            <div style="display:flex;justify-content:center;background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:12px;">
-              <svg id="rinkSvgMap" viewBox="0 0 320 260" style="width:100%;max-width:400px;cursor:crosshair;background:#ffffff;border:2px solid #0f172a;border-radius:24px;">
-                <!-- Goal line & crease -->
-                <line x1="20" y1="35" x2="300" y2="35" stroke="#dc2626" stroke-width="2" />
-                <path d="M 135 35 A 25 25 0 0 0 185 35 Z" fill="#bae6fd" stroke="#2563eb" stroke-width="2" />
-                <rect x="144" y="25" width="32" height="10" fill="none" stroke="#0f172a" stroke-width="2" />
-                <!-- Faceoff circles -->
-                <circle cx="85" cy="115" r="36" fill="none" stroke="#dc2626" stroke-width="2" />
-                <circle cx="85" cy="115" r="3" fill="#dc2626" />
-                <circle cx="235" cy="115" r="36" fill="none" stroke="#dc2626" stroke-width="2" />
-                <circle cx="235" cy="115" r="3" fill="#dc2626" />
-                <!-- High Danger Slot -->
-                <polygon points="130,35 190,35 205,135 115,135" fill="rgba(245,158,11,0.12)" stroke="#f59e0b" stroke-dasharray="4" />
-                <!-- Blue line -->
-                <line x1="0" y1="225" x2="320" y2="225" stroke="#2563eb" stroke-width="4" />
-                ${state.shifts.shotPoints.map(pt => `
-                  <g>
-                    <circle cx="${pt.x}" cy="${pt.y}" r="7" fill="${pt.goal ? "#10b981" : "#2563eb"}" stroke="#ffffff" stroke-width="2" />
-                    <text x="${pt.x + 9}" y="${pt.y + 4}" font-size="10" font-weight="700" fill="#0f172a">${esc(pt.label)}</text>
-                  </g>
-                `).join("")}
-              </svg>
-            </div>
-            <div style="display:flex;gap:16px;justify-content:center;margin-top:10px;font-size:12px;font-weight:700;">
-              <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#10b981;"></span> Goal Scored</span>
-              <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#2563eb;"></span> Shot Saved</span>
-            </div>
-          </section>
-
-          <section class="card">
-            <div class="card-header">
-              <div>
-                <h2 class="card-title">Live Box Score &amp; Efficiency</h2>
-                <p class="card-sub">${game ? esc(team.shortCode) + " vs " + esc(game.opponent) : "Active Game"}</p>
-              </div>
-            </div>
-            <div class="grid-2" style="margin-bottom:14px;">
-              <div class="stat-tile highlight tabular-nums">
-                <div class="stat-label">${esc(team.shortCode)} Shooting %</div>
-                <div class="stat-value">${shPct}%</div>
-                <div class="stat-foot">${brbGoals} Goals on ${brbSog} Shots</div>
-              </div>
-              <div class="stat-tile tabular-nums">
-                <div class="stat-label">Goalie Save %</div>
-                <div class="stat-value">${game && game.oppSog > 0 ? (((game.oppSog - game.oppScore) / game.oppSog) * 100).toFixed(1) : "100.0"}%</div>
-                <div class="stat-foot">${game ? Math.max(0, game.oppSog - game.oppScore) + "/" + game.oppSog + " Saves" : ""}</div>
-              </div>
-            </div>
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Team</th>
-                    <th>1st Half</th>
-                    <th>2nd Half</th>
-                    <th>Total G</th>
-                    <th>SOG</th>
-                  </tr>
-                </thead>
-                <tbody class="tabular-nums">
-                  <tr>
-                    <td><strong>${esc(team.teamName)}</strong></td>
-                    <td>${game ? Math.ceil(game.brbScore / 2) : 0}</td>
-                    <td>${game ? Math.floor(game.brbScore / 2) : 0}</td>
-                    <td><strong>${game ? game.brbScore : 0}</strong></td>
-                    <td>${game ? game.brbSog : 0}</td>
-                  </tr>
-                  <tr>
-                    <td>${game ? esc(game.opponent) : "Opponent"}</td>
-                    <td>${game ? Math.ceil(game.oppScore / 2) : 0}</td>
-                    <td>${game ? Math.floor(game.oppScore / 2) : 0}</td>
-                    <td><strong>${game ? game.oppScore : 0}</strong></td>
-                    <td>${game ? game.oppSog : 0}</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </section>
-        </div>
-      `;
-    }
-
-    function renderRankingsTab() {
-      // STRICT DOM ISOLATION: Confidential evaluation scores, tiers & notes are NEVER rendered while locked
-      if (!state.security.rankingsUnlocked) {
-        const hasCustomPin = Boolean(getStoredRankingsPinHash());
-        const len = state.security.pinBuffer.length;
-        return `
-          <section class="pin-gate-wrap">
-            <div style="width:54px;height:54px;border-radius:14px;background:#fef3c7;color:#92400e;display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 10px;border:1px solid #fcd34d;">
-              &#128274;
-            </div>
-            <span class="badge badge-lock" style="margin-bottom:8px;">CONFIDENTIAL COACHING DATA &bull; LOCKED</span>
-            <h2 style="margin:6px 0 4px;font-size:20px;font-weight:900;">Coach Evaluation &amp; Depth Chart Gate</h2>
-            <p style="margin:0 0 10px;font-size:13px;color:#475569;">
-              Player tier rankings, skill assessments, and internal line projections are encrypted from view. Enter your 4&ndash;8 digit Coach PIN to unlock.
-            </p>
-
-            <div class="pin-dots" aria-label="Entered PIN length: ${len} digits">
-              ${[0, 1, 2, 3, 4, 5].map(i => `<span class="pin-dot ${i < len ? "filled" : ""}"></span>`).join("")}
-            </div>
-
-            ${state.security.pinError ? `
-              <div style="background:#fee2e2;color:#991b1b;border:1px solid #fecaca;border-radius:9px;padding:7px 10px;font-size:12.5px;font-weight:800;margin-bottom:12px;">
-                ${esc(state.security.pinError)}
-              </div>
-            ` : ""}
-
-            <div class="pin-keypad">
-              ${["1", "2", "3", "4", "5", "6", "7", "8", "9"].map(d => `
-                <button type="button" class="pin-key" data-action="pin-digit" data-digit="${d}">${d}</button>
-              `).join("")}
-              <button type="button" class="pin-key key-action" data-action="pin-clear">Clear</button>
-              <button type="button" class="pin-key" data-action="pin-digit" data-digit="0">0</button>
-              <button type="button" class="pin-key key-unlock" data-action="pin-submit">Unlock</button>
-            </div>
-
-            <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;font-size:12px;color:#475569;text-align:left;">
-              <strong>First-Time / Demo Setup Hint:</strong>
-              ${hasCustomPin
-                ? `Custom Coach PIN is active in browser storage. (Need a reset? <button type="button" class="btn btn-sm" style="min-height:24px;padding:2px 8px;font-size:11px;margin-left:4px;" data-action="pin-reset-default">Reset to Default 2018</button>)`
-                : `Default Coach PIN is <strong>2018</strong> (or <strong>1234</strong>). Once unlocked, click <em>Set/Change Coach PIN</em> to set your private coaching passcode.`}
-            </div>
-          </section>
-        `;
-      }
-
-      const team = getTeamBrand();
-      const recs = computeRecords();
-      const tierOrder = { "Tier 1": 1, "G1": 2, "Tier 2": 3, "Tier 3": 4 };
-      const rankedPlayers = state.players.map(p => {
-        const ev = state.evaluations[p.id] || { tier: "Tier 2", skate: 4.0, puck: 4.0, iq: 4.0, projLine: "Balanced Rotation", notes: "" };
-        const overallScore = ((Number(ev.skate) + Number(ev.puck) + Number(ev.iq)) / 3).toFixed(2);
-        return { ...p, ev, overallScore: Number(overallScore) };
-      }).sort((a, b) => (tierOrder[a.ev.tier] || 9) - (tierOrder[b.ev.tier] || 9) || b.overallScore - a.overallScore || a.num - b.num);
-
-      const standingsRows = [
-        {
-          team: team.teamName,
-          isUs: true,
-          gp: recs.league.gp,
-          w: recs.league.w,
-          l: recs.league.l,
-          t: recs.league.t,
-          gf: recs.league.gf,
-          ga: recs.league.ga
-        },
-        ...PEER_STANDINGS.map(p => ({ ...p, isUs: false }))
-      ].map(r => ({
-        ...r,
-        pts: r.w * 2 + r.t,
-        diff: r.gf - r.ga
-      })).sort((a, b) => b.pts - a.pts || b.diff - a.diff || b.gf - a.gf);
-
-      return `
-        <!-- CONFIDENTIAL RANKINGS SECURITY BAR -->
-        <section class="card" style="border-left:5px solid #10b981;background:#f0fdf4;">
-          <div class="card-header" style="margin-bottom:0;">
-            <div>
-              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
-                <span class="badge badge-win">&#128275; UNLOCKED &bull; COACHES EYES ONLY</span>
-                <span style="font-size:12px;color:#166534;font-weight:700;">Auto-locks after 10 min inactivity</span>
-              </div>
-              <h2 class="card-title" style="margin-top:4px;">Confidential Player Evaluations, Depth Chart &amp; Division Standings</h2>
-            </div>
-            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
-              <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;background:#ffffff;border:1px solid #cbd5e1;border-radius:9px;padding:7px 10px;cursor:pointer;">
-                <input type="checkbox" id="chkAutoLockTab" ${state.security.autoLockOnTabSwitch ? "checked" : ""}>
-                Auto-lock on tab switch
-              </label>
-              <button type="button" class="btn btn-sm" data-action="toggle-change-pin">Set / Change Coach PIN</button>
-              <button type="button" class="btn btn-solid-danger btn-sm" data-action="lock-rankings-now">&#128274; Lock Rankings Now</button>
-            </div>
-          </div>
-
-          ${state.security.showChangePinForm ? `
-            <div style="margin-top:12px;padding-top:12px;border-top:1px solid #bbf7d0;display:flex;flex-wrap:wrap;align-items:end;gap:10px;">
-              <div>
-                <label style="display:block;font-size:11px;font-weight:800;margin-bottom:3px;">New Coach PIN (4&ndash;8 Digits)</label>
-                <input id="newCoachPinInput" type="password" inputmode="numeric" maxlength="8" class="input" placeholder="e.g. 4829">
-              </div>
-              <div>
-                <label style="display:block;font-size:11px;font-weight:800;margin-bottom:3px;">Confirm New PIN</label>
-                <input id="confirmCoachPinInput" type="password" inputmode="numeric" maxlength="8" class="input" placeholder="Re-enter PIN">
-              </div>
-              <button type="button" class="btn btn-success btn-sm" data-action="save-new-coach-pin">Save Private PIN</button>
-              <button type="button" class="btn btn-sm" data-action="toggle-change-pin">Cancel</button>
-            </div>
-          ` : ""}
-        </section>
-
-        <!-- CONFIDENTIAL INTERNAL PLAYER EVALUATIONS & LINE PROJECTIONS -->
         <section class="card">
           <div class="card-header">
             <div>
-              <h2 class="card-title">Internal Depth Chart &amp; Skill Assessments (${rankedPlayers.length} Players)</h2>
-              <p class="card-sub">Skating, Puck Handling &amp; Hockey IQ ratings (1.0&ndash;5.0 scale) &bull; Click Edit to update coaching notes</p>
+              <h2 class="card-title">Live Shot &amp; Goal Event Feed</h2>
+              <p class="card-sub">${activeGame ? `${esc(activeGame.title)} vs ${esc(activeGame.opponent)}` : "Season Events"} &bull; ${state.shifts.events.length} logged events</p>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button type="button" class="btn btn-primary btn-sm" data-action="open-attr" data-team="BRB" data-type="GOAL">+ Log ${esc(team.shortCode)} Goal</button>
+              <button type="button" class="btn btn-sm" data-action="open-attr" data-team="BRB" data-type="SHOT">+ Log ${esc(team.shortCode)} Shot</button>
             </div>
           </div>
+
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
-                  <th>Rank</th>
-                  <th>Player</th>
-                  <th>Tier</th>
-                  <th>Skating</th>
-                  <th>Puck</th>
-                  <th>Hockey IQ</th>
-                  <th>Overall</th>
-                  <th>Line Projection</th>
-                  <th>Confidential Coach Notes</th>
-                  <th>Action</th>
+                  <th>Shift</th>
+                  <th>Clock</th>
+                  <th>Team</th>
+                  <th>Event</th>
+                  <th>Scorer / Shooter</th>
+                  <th>Assist</th>
                 </tr>
               </thead>
-              <tbody class="tabular-nums">
-                ${rankedPlayers.map((p, idx) => {
-                  const isEditing = state.security.editingEvalPlayerId === p.id;
-                  const tierBadge = p.ev.tier === "Tier 1" ? "badge-win" : p.ev.tier === "G1" ? "badge-api" : "badge-tie";
-                  if (isEditing) {
-                    return `
-                      <tr style="background:#fffbeb;">
-                        <td><strong>#${idx + 1}</strong></td>
-                        <td><strong>#${p.num} ${esc(p.name)}</strong></td>
-                        <td>
-                          <select id="evTier-${p.id}" class="select" style="min-height:34px;padding:4px 6px;">
-                            ${["Tier 1", "Tier 2", "Tier 3", "G1"].map(t => `<option value="${t}" ${p.ev.tier === t ? "selected" : ""}>${t}</option>`).join("")}
-                          </select>
-                        </td>
-                        <td><input id="evSkate-${p.id}" type="number" step="0.1" min="1" max="5" class="input" style="width:66px;min-height:34px;" value="${p.ev.skate}"></td>
-                        <td><input id="evPuck-${p.id}" type="number" step="0.1" min="1" max="5" class="input" style="width:66px;min-height:34px;" value="${p.ev.puck}"></td>
-                        <td><input id="evIq-${p.id}" type="number" step="0.1" min="1" max="5" class="input" style="width:66px;min-height:34px;" value="${p.ev.iq}"></td>
-                        <td><strong>${p.overallScore.toFixed(2)}</strong></td>
-                        <td><input id="evLine-${p.id}" type="text" class="input" style="min-width:150px;min-height:34px;" value="${esc(p.ev.projLine)}"></td>
-                        <td><input id="evNotes-${p.id}" type="text" class="input" style="min-width:210px;min-height:34px;" value="${esc(p.ev.notes)}"></td>
-                        <td>
-                          <button type="button" class="btn btn-success btn-sm" data-action="save-player-eval" data-id="${p.id}">Save</button>
-                        </td>
-                      </tr>
-                    `;
-                  }
+              <tbody>
+                ${state.shifts.events.map(ev => {
+                  const sc = ev.scorerId ? getPlayerById(ev.scorerId) : null;
+                  const as = ev.assistId ? getPlayerById(ev.assistId) : null;
                   return `
                     <tr>
-                      <td><strong>#${idx + 1}</strong></td>
-                      <td><strong>#${p.num} ${esc(p.name)}</strong> <small style="color:#64748b;">(${esc(p.pos)})</small></td>
-                      <td><span class="badge ${tierBadge}">${esc(p.ev.tier)}</span></td>
-                      <td>${Number(p.ev.skate).toFixed(1)}</td>
-                      <td>${Number(p.ev.puck).toFixed(1)}</td>
-                      <td>${Number(p.ev.iq).toFixed(1)}</td>
-                      <td><strong style="color:#b45309;">${p.overallScore.toFixed(2)}</strong></td>
-                      <td><strong>${esc(p.ev.projLine)}</strong></td>
-                      <td style="font-size:12.5px;color:#334155;max-width:280px;">${esc(p.ev.notes)}</td>
-                      <td><button type="button" class="btn btn-sm" data-action="edit-player-eval" data-id="${p.id}">Edit</button></td>
+                      <td><strong>#${ev.shift}</strong></td>
+                      <td class="tabular-nums">${esc(ev.time || "-")}</td>
+                      <td>${esc(ev.team === "BRB" ? team.shortCode : (activeGame ? activeGame.opponent : "OPP"))}</td>
+                      <td><span class="badge ${ev.type === "GOAL" ? "badge-win" : "badge-api"}">${esc(ev.type)}</span></td>
+                      <td>${sc ? `#${sc.num} ${esc(sc.name)}` : "Team / Unassisted"}</td>
+                      <td>${as ? `#${as.num} ${esc(as.name)}` : "-"}</td>
                     </tr>
                   `;
                 }).join("")}
@@ -2014,62 +1661,19 @@
             </table>
           </div>
         </section>
-
-        <!-- DIVISION STANDINGS -->
-        <section class="card">
-          <div class="card-header">
-            <div>
-              <h2 class="card-title">Hockey Calgary U9 Division 1 Standings</h2>
-              <p class="card-sub">Live league table auto-recalculated from your Schedule results &amp; manual score overrides</p>
-            </div>
-            <span class="badge badge-api">Tier 1 Pool A</span>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Rank</th>
-                  <th>Team</th>
-                  <th>GP</th>
-                  <th>W</th>
-                  <th>L</th>
-                  <th>T</th>
-                  <th>PTS</th>
-                  <th>GF</th>
-                  <th>GA</th>
-                  <th>DIFF</th>
-                </tr>
-              </thead>
-              <tbody class="tabular-nums">
-                ${standingsRows.map((r, idx) => `
-                  <tr style="${r.isUs ? "background:#fef3c7;font-weight:800;" : ""}">
-                    <td><strong>#${idx + 1}</strong></td>
-                    <td>${esc(r.team)} ${r.isUs ? `<span class="badge badge-tie">OUR TEAM</span>` : ""}</td>
-                    <td>${r.gp}</td>
-                    <td>${r.w}</td>
-                    <td>${r.l}</td>
-                    <td>${r.t}</td>
-                    <td><strong>${r.pts}</strong></td>
-                    <td>${r.gf}</td>
-                    <td>${r.ga}</td>
-                    <td style="color:${r.diff >= 0 ? "#166534" : "#b91c1c"};font-weight:800;">${r.diff >= 0 ? "+" + r.diff : r.diff}</td>
-                  </tr>
-                `).join("")}
-              </tbody>
-            </table>
-          </div>
-        </section>
       `;
     }
 
+    function renderRankingsTab() {
+// ... existing code ... -->
     function renderStatsTab() {
-      const sorted = [...state.players].sort((a, b) => (b.goals + b.assists) - (a.goals + a.assists) || a.num - b.num);
+      const sorted = [...state.players].sort((a, b) => ((b.goals + b.assists) - (a.goals + a.assists)) || b.goals - a.goals || a.num - b.num);
       return `
         <section class="card">
           <div class="card-header">
             <div>
-              <h2 class="card-title">Season Player Statistics &amp; Ice-Time Balance</h2>
-              <p class="card-sub">Tracks Goals, Assists, Points, Shots, and U9 Forward vs. Defense shift balance</p>
+              <h2 class="card-title">Season Player Statistics</h2>
+              <p class="card-sub">Live goals, assists, points, shots on goal, and positional shift distribution</p>
             </div>
           </div>
           <div class="table-wrap">
@@ -2079,40 +1683,30 @@
                   <th>#</th>
                   <th>Player</th>
                   <th>Pos</th>
-                  <th>Dressed</th>
                   <th>GP</th>
                   <th>G</th>
                   <th>A</th>
                   <th>PTS</th>
                   <th>SOG</th>
-                  <th>SH%</th>
-                  <th>F / D Shifts</th>
+                  <th>F Shifts</th>
+                  <th>D Shifts</th>
                 </tr>
               </thead>
               <tbody class="tabular-nums">
-                ${sorted.map(p => {
-                  const pts = p.goals + p.assists;
-                  const shPct = p.shots > 0 ? Math.round((p.goals / p.shots) * 100) + "%" : "-";
-                  return `
-                    <tr style="${!p.present ? "opacity:0.55;" : ""}">
-                      <td><strong>#${p.num}</strong></td>
-                      <td><strong>${esc(p.name)}</strong> <small style="color:#64748b;">(${esc(p.hand)})</small></td>
-                      <td>${esc(p.pos)}</td>
-                      <td>
-                        <button type="button" class="btn btn-sm ${p.present ? "btn-success" : "btn-danger"}" data-action="toggle-roster-present" data-id="${p.id}">
-                          ${p.present ? "Dressed" : "Absent"}
-                        </button>
-                      </td>
-                      <td>${p.gp}</td>
-                      <td><strong>${p.goals}</strong></td>
-                      <td>${p.assists}</td>
-                      <td><strong style="color:#b45309;">${pts}</strong></td>
-                      <td>${p.shots}</td>
-                      <td>${shPct}</td>
-                      <td>${p.pos === "G" ? "Goalie" : `${p.fShifts} F / ${p.dShifts} D`}</td>
-                    </tr>
-                  `;
-                }).join("")}
+                ${sorted.map(p => `
+                  <tr>
+                    <td><strong>#${p.num}</strong></td>
+                    <td><strong>${esc(p.name)}</strong> (${esc(p.hand)})</td>
+                    <td><span class="badge badge-sched">${esc(p.pos)}</span></td>
+                    <td>${p.gp}</td>
+                    <td><strong>${p.goals}</strong></td>
+                    <td>${p.assists}</td>
+                    <td><strong>${p.goals + p.assists}</strong></td>
+                    <td>${p.shots}</td>
+                    <td>${p.fShifts}</td>
+                    <td>${p.dShifts}</td>
+                  </tr>
+                `).join("")}
               </tbody>
             </table>
           </div>
@@ -2123,165 +1717,103 @@
     function renderScheduleTab() {
       const team = getTeamBrand();
       const recs = computeRecords();
+      const minsLeft = Math.ceil((state.sync.secondsUntilNext || 900) / 60);
 
       return `
-        <!-- API SYNC FREQUENCY & MANUAL OVERRIDE EXPLANATION BANNER -->
-        <section class="card" style="border-left:5px solid #2563eb;">
-          <div class="card-header" style="margin-bottom:6px;">
-            <div>
-              <h2 class="card-title">Hockey Calgary API Score Sync &amp; Manual Override Controls</h2>
-              <p class="card-sub">
-                <strong>Fetch Schedule:</strong> Auto-syncs every <strong>15 minutes</strong> (and every <strong>2 minutes</strong> during active game windows).
-                Any game edited manually is automatically <strong>Locked (&#128274; Manual)</strong> so API refreshes never overwrite your score.
-              </p>
-            </div>
-            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;" class="tabular-nums">
-              <span style="font-size:12px;color:#475569;font-weight:700;">
-                Last Sync: <strong>${esc(state.sync.lastSynced)}</strong> &bull; Next in <strong>${fmtClock(state.sync.secondsUntilNext)}</strong>
-              </span>
-              <button type="button" class="btn btn-info btn-sm" data-action="sync-api-now">
-                ${state.sync.isSyncing ? "Syncing..." : "Sync Scores Now"}
-              </button>
-              <button type="button" class="btn btn-primary btn-sm" data-action="toggle-add-game">
-                + Add Game
-              </button>
-            </div>
+        <div class="grid-4">
+          <div class="stat-tile highlight">
+            <div class="stat-label">Overall Record</div>
+            <div class="stat-value tabular-nums">${recs.overall.w}-${recs.overall.l}-${recs.overall.t}</div>
+            <div class="stat-foot">${recs.overall.gp} GP &bull; Streak ${recs.overall.streak}</div>
           </div>
-        </section>
-
-        <!-- TEAM RECORD SUMMARY STRIP (Overall, League, Tournament, GF, GA, Diff, Streak) -->
-        <div class="grid-4" style="margin-bottom:16px;">
-          <div class="stat-tile highlight tabular-nums">
-            <div class="stat-label">Overall Record (W-L-T)</div>
-            <div class="stat-value">${recs.overall.w}-${recs.overall.l}-${recs.overall.t}</div>
-            <div class="stat-foot">${recs.overall.gp} GP &bull; ${recs.overall.pts} PTS</div>
-          </div>
-          <div class="stat-tile tabular-nums">
+          <div class="stat-tile">
             <div class="stat-label">League Record</div>
-            <div class="stat-value">${recs.league.w}-${recs.league.l}-${recs.league.t}</div>
-            <div class="stat-foot">Hockey Calgary Seeding/League</div>
+            <div class="stat-value tabular-nums">${recs.league.w}-${recs.league.l}-${recs.league.t}</div>
+            <div class="stat-foot">${recs.league.pts} PTS</div>
           </div>
-          <div class="stat-tile tabular-nums">
-            <div class="stat-label">Tournament / Exh.</div>
-            <div class="stat-value">${recs.tourney.w}-${recs.tourney.l}-${recs.tourney.t}</div>
-            <div class="stat-foot">Non-League Games</div>
+          <div class="stat-tile">
+            <div class="stat-label">Tournament / Exh</div>
+            <div class="stat-value tabular-nums">${recs.tourney.w}-${recs.tourney.l}-${recs.tourney.t}</div>
+            <div class="stat-foot">${recs.tourney.gf} GF / ${recs.tourney.ga} GA</div>
           </div>
-          <div class="stat-tile tabular-nums">
-            <div class="stat-label">GF / GA &bull; Diff &bull; Streak</div>
-            <div class="stat-value">${recs.overall.gf}-${recs.overall.ga}</div>
-            <div class="stat-foot">Diff: <strong>${recs.overall.diff >= 0 ? "+" + recs.overall.diff : recs.overall.diff}</strong> &bull; Streak: <strong>${esc(recs.overall.streak)}</strong></div>
+          <div class="stat-tile">
+            <div class="stat-label">Cumulative Goals</div>
+            <div class="stat-value tabular-nums">${recs.overall.gf} - ${recs.overall.ga}</div>
+            <div class="stat-foot">Diff: ${recs.overall.diff >= 0 ? "+" + recs.overall.diff : recs.overall.diff}</div>
           </div>
         </div>
 
-        <!-- ADD GAME FORM -->
-        ${state.showAddGame ? `
-          <section class="card" style="border:2px solid var(--accent);">
-            <div class="card-header">
-              <h3 class="card-title">Add New Game</h3>
-              <button type="button" class="btn btn-sm" data-action="toggle-add-game">Close</button>
-            </div>
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:10px;">
-              <input id="addGameDate" type="date" class="input" value="2026-12-20">
-              <input id="addGameTime" type="text" class="input" value="10:30 AM" placeholder="Time">
-              <select id="addGameType" class="select">
-                <option value="League">League</option>
-                <option value="Tournament">Tournament</option>
-                <option value="Exhibition">Exhibition</option>
-              </select>
-              <input id="addGameTitle" type="text" class="input" value="League #4" placeholder="Game Label">
-              <input id="addGameOpp" type="text" class="input" placeholder="Opponent Team Name">
-              <input id="addGameArena" type="text" class="input" value="Bow River Arena" placeholder="Arena">
-            </div>
-            <button type="button" class="btn btn-success" data-action="create-new-game">Save Game to Schedule</button>
-          </section>
-        ` : ""}
-
-        <!-- COMPLETE SCHEDULE LIST WITH OVERRIDE & DELETE -->
-        <section class="card">
+        <section class="card" style="margin-top:16px;">
           <div class="card-header">
             <div>
-              <h2 class="card-title">2026 Season Games Schedule (${state.games.length} Games)</h2>
-              <p class="card-sub">Edit/override any score, lock against API overwrite, open in Shifts bench, or delete games</p>
+              <h2 class="card-title">Games Schedule, Score Sync &amp; Manual Overrides</h2>
+              <p class="card-sub">
+                Auto-fetches Hockey Calgary scores every <strong>15 mins</strong> (<strong>2 mins</strong> during live games) &bull;
+                Last synced: <strong>${esc(state.sync.lastSynced)}</strong> (Next in ~${minsLeft}m)
+              </p>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button type="button" class="btn btn-info btn-sm" data-action="sync-scores-now">
+                ${state.sync.isSyncing ? "Syncing..." : "Sync Scores Now"}
+              </button>
+              <button type="button" class="btn btn-primary btn-sm" data-action="add-new-game">+ Add Game</button>
             </div>
           </div>
 
-          <div style="display:flex;flex-direction:column;gap:10px;">
-            ${state.games.map(g => {
-              const isEditing = state.editingGameId === g.id;
-              const isFinal = g.status === "Final";
-              const won = isFinal && g.brbScore > g.oppScore;
-              const lost = isFinal && g.brbScore < g.oppScore;
-              const tied = isFinal && g.brbScore === g.oppScore;
-
-              let statusBadge = `<span class="badge badge-sched">${esc(g.status)}</span>`;
-              if (g.status === "Live") statusBadge = `<span class="badge badge-live">LIVE</span>`;
-              else if (won) statusBadge = `<span class="badge badge-win">W &bull; Final</span>`;
-              else if (lost) statusBadge = `<span class="badge badge-loss">L &bull; Final</span>`;
-              else if (tied) statusBadge = `<span class="badge badge-tie">T &bull; Final</span>`;
-
-              return `
-                <div style="border:1px solid ${g.id === state.activeGameId ? "var(--accent)" : "#cbd5e1"};border-radius:12px;padding:12px 14px;background:${g.id === state.activeGameId ? "#fffbeb" : "#ffffff"};">
-                  <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
-                    <div>
-                      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:4px;">
-                        ${statusBadge}
-                        <span class="badge badge-api">${esc(g.type)}</span>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date &amp; Time</th>
+                  <th>Type</th>
+                  <th>Matchup</th>
+                  <th>Arena</th>
+                  <th>${esc(team.shortCode)}</th>
+                  <th>OPP</th>
+                  <th>Status / Lock</th>
+                  <th>Manage</th>
+                </tr>
+              </thead>
+              <tbody class="tabular-nums">
+                ${state.games.map(g => {
+                  const resBadge = g.status === "Scheduled"
+                    ? `<span class="badge badge-sched">Scheduled</span>`
+                    : g.status === "Live"
+                      ? `<span class="badge badge-live">Live</span>`
+                      : (g.brbScore > g.oppScore
+                          ? `<span class="badge badge-win">W ${g.brbScore}-${g.oppScore}</span>`
+                          : g.brbScore < g.oppScore
+                            ? `<span class="badge badge-loss">L ${g.brbScore}-${g.oppScore}</span>`
+                            : `<span class="badge badge-tie">T ${g.brbScore}-${g.oppScore}</span>`);
+                  return `
+                    <tr style="${g.id === state.activeGameId ? "background:#fffbeb;" : ""}">
+                      <td><strong>${esc(g.date)}</strong><br><span style="font-size:11.5px;color:#64748b;">${esc(g.time)}</span></td>
+                      <td><span class="badge badge-api">${esc(g.type)}</span></td>
+                      <td><strong>${esc(g.title)}</strong><br><span style="font-size:12px;color:#475569;">vs ${esc(g.opponent)}</span></td>
+                      <td>${esc(g.arena)}</td>
+                      <td>
+                        <input type="number" min="0" max="99" class="input" style="width:58px;min-height:34px;padding:4px 6px;" value="${g.brbScore}" data-score-game="${g.id}" data-score-side="brb">
+                      </td>
+                      <td>
+                        <input type="number" min="0" max="99" class="input" style="width:58px;min-height:34px;padding:4px 6px;" value="${g.oppScore}" data-score-game="${g.id}" data-score-side="opp">
+                      </td>
+                      <td>
+                        ${resBadge}
                         ${g.manualOverride
-                          ? `<span class="badge badge-lock" title="Locked from API overwrites">&#128274; Manual Override</span>`
-                          : `<span style="font-size:11px;color:#64748b;font-weight:700;">&#128260; API Auto</span>`}
-                        <span style="font-size:12px;color:#475569;font-weight:700;" class="tabular-nums">${esc(g.date)} &bull; ${esc(g.time)} &bull; ${esc(g.arena)}</span>
-                      </div>
-                      <div style="font-size:15px;font-weight:800;">
-                        ${esc(g.title)}: ${esc(team.shortCode)} vs <strong>${esc(g.opponent)}</strong>
-                      </div>
-                    </div>
-
-                    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
-                      <!-- Score Pill -->
-                      <div style="background:#0f172a;color:#fff;border-radius:10px;padding:6px 14px;font-size:18px;font-weight:900;" class="tabular-nums">
-                        ${g.status === "Scheduled" ? "- : -" : `${g.brbScore} : ${g.oppScore}`}
-                      </div>
-
-                      <button type="button" class="btn btn-sm btn-success" data-action="open-game-shifts" data-id="${g.id}">Bench</button>
-                      <button type="button" class="btn btn-sm ${isEditing ? "btn-primary" : ""}" data-action="toggle-edit-game" data-id="${g.id}">
-                        ${isEditing ? "Close" : "Override Score"}
-                      </button>
-                      ${g.manualOverride ? `
-                        <button type="button" class="btn btn-sm" data-action="unlock-game-override" data-id="${g.id}" title="Unlock to allow API updates">Unlock</button>
-                      ` : ""}
-                      <button type="button" class="btn btn-sm btn-danger" data-action="delete-game" data-id="${g.id}">Delete</button>
-                    </div>
-                  </div>
-
-                  ${isEditing ? `
-                    <div style="margin-top:12px;padding-top:12px;border-top:1px solid #e2e8f0;background:#f8fafc;border-radius:10px;padding:12px;">
-                      <div style="font-size:12px;font-weight:800;color:#92400e;margin-bottom:8px;">
-                        Manual Score Override &mdash; Saving locks this game so API auto-sync will not overwrite it.
-                      </div>
-                      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;align-items:end;">
-                        <div>
-                          <label style="display:block;font-size:11px;font-weight:800;margin-bottom:3px;">${esc(team.shortCode)} Score</label>
-                          <input id="ovBrb-${g.id}" type="number" min="0" class="input" style="width:100%;" value="${g.brbScore}">
-                        </div>
-                        <div>
-                          <label style="display:block;font-size:11px;font-weight:800;margin-bottom:3px;">Opponent Score</label>
-                          <input id="ovOpp-${g.id}" type="number" min="0" class="input" style="width:100%;" value="${g.oppScore}">
-                        </div>
-                        <div>
-                          <label style="display:block;font-size:11px;font-weight:800;margin-bottom:3px;">Game Status</label>
-                          <select id="ovStatus-${g.id}" class="select" style="width:100%;">
-                            <option value="Scheduled" ${g.status === "Scheduled" ? "selected" : ""}>Scheduled</option>
-                            <option value="Live" ${g.status === "Live" ? "selected" : ""}>Live</option>
-                            <option value="Final" ${g.status === "Final" ? "selected" : ""}>Final</option>
-                          </select>
-                        </div>
-                        <button type="button" class="btn btn-primary" data-action="save-game-override" data-id="${g.id}">Save &amp; Lock Score</button>
-                      </div>
-                    </div>
-                  ` : ""}
-                </div>
-              `;
-            }).join("")}
+                          ? `<div style="margin-top:4px;"><span class="badge badge-lock">&#128274; Manual Override</span> <button type="button" class="btn btn-sm" style="min-height:24px;padding:1px 6px;font-size:10px;" data-action="unlock-game-score" data-id="${g.id}">Unlock</button></div>`
+                          : `<div style="margin-top:4px;font-size:11px;color:#64748b;">Auto-Sync</div>`}
+                      </td>
+                      <td style="white-space:nowrap;">
+                        <button type="button" class="btn btn-sm ${g.id === state.activeGameId ? "btn-primary" : ""}" data-action="set-active-game" data-id="${g.id}">
+                          ${g.id === state.activeGameId ? "Active" : "Load"}
+                        </button>
+                        <button type="button" class="btn btn-sm btn-danger" data-action="delete-game" data-id="${g.id}">Delete</button>
+                      </td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
           </div>
         </section>
       `;
@@ -2293,86 +1825,93 @@
       const canExportRankings = state.security.rankingsUnlocked;
       const includeRankings = canExportRankings && state.security.includeRankingsInPrint;
 
-      const tierOrder = { "Tier 1": 1, "G1": 2, "Tier 2": 3, "Tier 3": 4 };
+      const byRank = [...state.players].sort((a, b) => (Number(a.rank) || 99) - (Number(b.rank) || 99) || a.id - b.id);
       const rankedPlayers = includeRankings
-        ? state.players.map(p => {
-            const ev = state.evaluations[p.id] || { tier: "Tier 2", skate: 4.0, puck: 4.0, iq: 4.0, projLine: "Balanced Rotation", notes: "" };
-            const overallScore = ((Number(ev.skate) + Number(ev.puck) + Number(ev.iq)) / 3).toFixed(2);
-            return { ...p, ev, overallScore: Number(overallScore) };
-          }).sort((a, b) => (tierOrder[a.ev.tier] || 9) - (tierOrder[b.ev.tier] || 9) || b.overallScore - a.overallScore || a.num - b.num)
+        ? byRank.map(p => ({ ...p, ab: computePlayerAbMeta(p, byRank) }))
         : [];
 
       return `
         <section class="card">
-          <div class="card-header">
+          <div class="card-header no-print">
             <div>
-              <h2 class="card-title">Rink-Side Bench Card &amp; 32-Shift Sheet</h2>
-              <p class="card-sub">${esc(team.teamName)} &bull; Record: ${recs.overall.w}-${recs.overall.l}-${recs.overall.t} &bull; Ready for clipboard printing</p>
+              <h2 class="card-title">Print / PDF Game Sheet &amp; Season Summary</h2>
+              <p class="card-sub">Ready for bench clipboard or parent handout</p>
             </div>
-            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;" class="no-print">
+            <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
               ${canExportRankings ? `
-                <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;background:#fef3c7;border:1px solid #fcd34d;border-radius:9px;padding:7px 10px;cursor:pointer;">
+                <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;cursor:pointer;">
                   <input type="checkbox" id="chkPrintIncludeRankings" ${includeRankings ? "checked" : ""}>
-                  Include Confidential Rankings Sheet
+                  Include Roster &amp; A/B Split Sheet
                 </label>
-              ` : `
-                <span class="badge badge-lock" title="Unlock the Rankings tab first to include confidential evaluations in print">&#128274; Confidential Rankings Excluded</span>
-              `}
-              <button type="button" class="btn btn-info" onclick="window.print()">Print / Save as PDF</button>
+              ` : `<span style="font-size:12px;color:#64748b;">Unlock Rankings tab to include A/B Split Sheet</span>`}
+              <button type="button" class="btn btn-info" onclick="window.print()">Print / Save PDF</button>
             </div>
           </div>
+
+          <div style="border-bottom:2px solid #0f172a;padding-bottom:10px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <h1 style="margin:0;font-size:20px;font-weight:900;">${esc(team.teamName)}</h1>
+              <div style="font-size:12.5px;color:#475569;">Season Record: ${recs.overall.w}-${recs.overall.l}-${recs.overall.t} (${recs.overall.gf} GF / ${recs.overall.ga} GA)</div>
+            </div>
+            <div style="font-size:12px;font-weight:800;">Hockey Calgary U9</div>
+          </div>
+
+          <h3 style="margin:0 0 8px;font-size:15px;font-weight:900;">DRESSED ROSTER</h3>
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
-                  <th>Shift</th>
-                  <th>Half</th>
-                  <th>Forwards (3)</th>
-                  <th>Defense (2)</th>
-                  <th>Goalie</th>
+                  <th>#</th>
+                  <th>Name</th>
+                  <th>Pos</th>
+                  <th>Hand</th>
+                  <th>G</th>
+                  <th>A</th>
+                  <th>PTS</th>
                 </tr>
               </thead>
               <tbody>
-                ${Array.from({ length: 16 }, (_, i) => i + 1).map(n => {
-                  const l = getShiftLineup(n);
-                  return `
-                    <tr>
-                      <td><strong>#${n}</strong></td>
-                      <td>1st Half</td>
-                      <td>${l.forwards.map(p => `#${p.num} ${esc(p.name)}`).join(", ")}</td>
-                      <td>${l.defense.map(p => `#${p.num} ${esc(p.name)}`).join(", ")}</td>
-                      <td>${l.goalie ? `#${l.goalie.num} ${esc(l.goalie.name)}` : ""}</td>
-                    </tr>
-                  `;
-                }).join("")}
+                ${state.players.filter(p => p.present).sort((a, b) => a.num - b.num).map(p => `
+                  <tr>
+                    <td><strong>#${p.num}</strong></td>
+                    <td>${esc(p.name)}</td>
+                    <td>${esc(p.pos)}</td>
+                    <td>${esc(p.hand)}</td>
+                    <td>${p.goals}</td>
+                    <td>${p.assists}</td>
+                    <td><strong>${p.goals + p.assists}</strong></td>
+                  </tr>
+                `).join("")}
               </tbody>
             </table>
           </div>
 
           ${includeRankings ? `
             <div style="margin-top:22px;padding-top:16px;border-top:2px dashed #94a3b8;">
-              <h3 style="margin:0 0 6px;font-size:15px;font-weight:900;">CONFIDENTIAL &mdash; Coach Evaluation &amp; Depth Chart</h3>
+              <h3 style="margin:0 0 6px;font-size:15px;font-weight:900;">ROSTER &amp; HOCKEY CANADA A/B SPLIT SHEET (${esc(state.splitMode)})</h3>
               <div class="table-wrap">
                 <table>
                   <thead>
                     <tr>
                       <th>Rank</th>
+                      <th>Balanced</th>
                       <th>Player</th>
-                      <th>Tier</th>
-                      <th>Overall</th>
-                      <th>Line Projection</th>
-                      <th>Notes</th>
+                      <th>Pos</th>
+                      <th>Group</th>
+                      <th>A/B Game 1</th>
+                      <th>A/B Game 2</th>
                     </tr>
                   </thead>
                   <tbody>
-                    ${rankedPlayers.map((p, idx) => `
+                    ${rankedPlayers.map(p => `
                       <tr>
-                        <td><strong>#${idx + 1}</strong></td>
-                        <td>#${p.num} ${esc(p.name)}</td>
-                        <td>${esc(p.ev.tier)}</td>
-                        <td>${p.overallScore.toFixed(2)}</td>
-                        <td>${esc(p.ev.projLine)}</td>
-                        <td>${esc(p.ev.notes)}</td>
+                        <td><strong>#${p.ab.effectiveRank}</strong></td>
+                        <td><strong>${esc(p.ab.balanced)}</strong></td>
+                        <td>${esc(p.name)} #${p.num} (${esc(p.hand)})</td>
+                        <td>${esc(p.pos)}</td>
+                        <td>${esc(p.ab.group)}</td>
+                        <td><strong>${esc(p.ab.modGame1)}</strong></td>
+                        <td><strong>${esc(p.ab.modGame2)}</strong></td>
                       </tr>
                     `).join("")}
                   </tbody>
@@ -2384,413 +1923,341 @@
       `;
     }
 
-    // -------------------------------------------------------------------------
-    // MODALS (1-Tap Scorer Attribution & Coaches Online Presence)
-    // -------------------------------------------------------------------------
-    function openModal(html) {
-      const bd = document.getElementById("modalBackdrop");
+    function openModal(modalObj) {
+      activeModal = modalObj;
+      const backdrop = document.getElementById("modalBackdrop");
       const body = document.getElementById("modalBody");
-      if (!bd || !body) return;
-      body.innerHTML = html;
-      bd.classList.add("open");
+      if (!backdrop || !body) return;
+      backdrop.classList.add("open");
+      if (modalObj.rerender) modalObj.rerender();
     }
 
     function closeModal() {
-      const bd = document.getElementById("modalBackdrop");
-      if (bd) bd.classList.remove("open");
       activeModal = null;
+      const backdrop = document.getElementById("modalBackdrop");
+      if (backdrop) backdrop.classList.remove("open");
     }
 
     function openBrandingModal() {
       const current = getTeamBrand();
-      activeModal = {
+      const draft = {
+        headerTitle: current.headerTitle,
+        headerSubtitle: current.headerSubtitle,
+        shortCode: current.shortCode,
+        teamName: current.teamName,
+        logoId: current.logoId,
+        customLogoDataUrl: current.customLogoDataUrl,
+        themeKey: current.themeKey,
+        customAccent: current.customAccent
+      };
+
+      const modal = {
         type: "branding",
-        draft: { ...current }
-      };
-
-      const renderBrandingBody = () => {
-        const d = activeModal.draft;
-        openModal(`
-          <div style="padding:18px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-              <div>
-                <h3 style="margin:0;font-size:18px;font-weight:900;">Team Branding, Logo &amp; Title</h3>
-                <p style="margin:2px 0 0;font-size:12px;color:#475569;">Pick a crest logo, upload your own PNG/SVG, and customize your header title</p>
+        draft,
+        rerender() {
+          const body = document.getElementById("modalBody");
+          if (!body) return;
+          body.innerHTML = `
+            <div style="padding:18px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                <h3 style="margin:0;font-size:18px;font-weight:900;">Team Branding, Logo &amp; Colors</h3>
+                <button type="button" class="btn btn-sm" data-action="close-modal">Close</button>
               </div>
-              <button type="button" class="btn btn-sm" data-action="close-modal">Close</button>
-            </div>
 
-            <!-- Live Preview Banner -->
-            <div style="background:${(COLOR_THEMES[d.themeKey] || COLOR_THEMES.bruins).headerBg};color:#ffffff;border-bottom:3px solid ${d.customAccent || (COLOR_THEMES[d.themeKey] || COLOR_THEMES.bruins).accent};border-radius:12px;padding:12px 14px;display:flex;align-items:center;gap:12px;margin-bottom:14px;">
-              <div>${renderLogoMarkup(d.logoId, d.customLogoDataUrl, 46)}</div>
-              <div>
-                <div style="font-size:15px;font-weight:800;">${esc(d.headerTitle)}</div>
-                <div style="font-size:11.5px;color:#cbd5e1;">${esc(d.headerSubtitle)} &bull; Tag: <strong>${esc(d.shortCode)}</strong></div>
+              <label style="display:block;font-size:12px;font-weight:800;margin-bottom:6px;">Select Team Logo Crest</label>
+              <div class="logo-grid">
+                ${LOGO_PRESETS.map(l => `
+                  <div class="logo-option ${draft.logoId === l.id ? "selected" : ""}" data-action="pick-logo" data-logo="${l.id}">
+                    <div style="width:68px;height:52px;">${l.svg}</div>
+                    <span style="font-size:11px;font-weight:800;">${esc(l.name)}</span>
+                  </div>
+                `).join("")}
               </div>
-            </div>
 
-            <!-- 1. Logo Pick List -->
-            <div style="font-size:11.5px;font-weight:800;text-transform:uppercase;color:#475569;margin-bottom:6px;">
-              1. Team Logo Pick List
-            </div>
-            <div class="logo-grid">
-              ${LOGO_PRESETS.map(p => `
-                <div class="logo-option ${d.logoId === p.id ? "selected" : ""}" data-action="brand-pick-logo" data-logo-id="${p.id}">
-                  <div style="height:44px;display:flex;align-items:center;justify-content:center;">${p.svg}</div>
-                  <span style="font-size:11px;font-weight:800;color:#0f172a;">${esc(p.name)}</span>
-                </div>
-              `).join("")}
-              ${d.customLogoDataUrl ? `
-                <div class="logo-option ${d.logoId === "custom" ? "selected" : ""}" data-action="brand-pick-logo" data-logo-id="custom">
-                  <img src="${esc(d.customLogoDataUrl)}" alt="Custom Logo" style="height:44px;max-width:96px;object-fit:contain;">
-                  <span style="font-size:11px;font-weight:800;color:#0f172a;">Custom Uploaded Logo</span>
-                </div>
-              ` : ""}
-            </div>
-
-            <!-- Custom Logo File Upload or Image URL -->
-            <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:10px;margin-bottom:14px;">
-              <div style="font-size:11.5px;font-weight:800;margin-bottom:6px;">Upload Custom Logo (PNG, JPG, SVG) or Paste Image URL</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-                <input type="file" id="brandLogoFileInput" accept="image/*" style="font-size:12px;max-width:210px;">
-                <input type="text" id="brandLogoUrlInput" class="input" style="flex:1;min-width:150px;min-height:36px;font-size:12px;" placeholder="https://... image URL">
-                <button type="button" class="btn btn-sm" data-action="brand-apply-url">Use URL</button>
+              <div style="margin-bottom:12px;">
+                <label style="display:block;font-size:12px;font-weight:800;margin-bottom:4px;">Or Upload Custom Logo (PNG / JPG / SVG)</label>
+                <input type="file" id="brandLogoFileInput" accept="image/*" class="input" style="width:100%;">
               </div>
-            </div>
 
-            <!-- 2. Editable Header Title, Subtitle & Team Tag -->
-            <div style="font-size:11.5px;font-weight:800;text-transform:uppercase;color:#475569;margin-bottom:6px;">
-              2. Header Title, Subtitle &amp; Scoreboard Code
-            </div>
-            <div style="display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:14px;">
-              <div>
-                <label style="display:block;font-size:11px;font-weight:800;margin-bottom:2px;">Main Header Title</label>
-                <input id="brandTitleInput" type="text" class="input" style="width:100%;" value="${esc(d.headerTitle)}">
-              </div>
-              <div style="display:grid;grid-template-columns:2fr 1fr;gap:8px;">
-                <div>
-                  <label style="display:block;font-size:11px;font-weight:800;margin-bottom:2px;">Header Subtitle</label>
-                  <input id="brandSubInput" type="text" class="input" style="width:100%;" value="${esc(d.headerSubtitle)}">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
+                <div style="grid-column:span 2;">
+                  <label style="display:block;font-size:11px;font-weight:800;margin-bottom:3px;">Header Title</label>
+                  <input type="text" id="brandTitleInput" class="input" style="width:100%;" value="${esc(draft.headerTitle)}">
                 </div>
                 <div>
-                  <label style="display:block;font-size:11px;font-weight:800;margin-bottom:2px;">Scoreboard Tag</label>
-                  <input id="brandCodeInput" type="text" maxlength="6" class="input" style="width:100%;text-transform:uppercase;" value="${esc(d.shortCode)}">
+                  <label style="display:block;font-size:11px;font-weight:800;margin-bottom:3px;">Header Subtitle</label>
+                  <input type="text" id="brandSubInput" class="input" style="width:100%;" value="${esc(draft.headerSubtitle)}">
+                </div>
+                <div>
+                  <label style="display:block;font-size:11px;font-weight:800;margin-bottom:3px;">Scoreboard Tag (e.g. BRB)</label>
+                  <input type="text" id="brandCodeInput" maxlength="6" class="input" style="width:100%;" value="${esc(draft.shortCode)}">
                 </div>
               </div>
-            </div>
 
-            <!-- 3. Team Color Theme Presets & Accent Picker -->
-            <div style="font-size:11.5px;font-weight:800;text-transform:uppercase;color:#475569;margin-bottom:6px;">
-              3. Team Color Theme
-            </div>
-            <div class="theme-swatch-grid">
-              ${Object.values(COLOR_THEMES).map(t => `
-                <button type="button" class="theme-swatch ${d.themeKey === t.key && !d.customAccent ? "selected" : ""}" data-action="brand-pick-theme" data-theme-key="${t.key}">
-                  <span style="width:16px;height:16px;border-radius:50%;background:${t.accent};border:2px solid ${t.headerBg};flex-shrink:0;"></span>
-                  <span>${esc(t.name)}</span>
-                </button>
-              `).join("")}
-            </div>
-            <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;font-size:12px;font-weight:700;">
-              <label for="brandCustomColorInput">Custom Accent Color:</label>
-              <input type="color" id="brandCustomColorInput" value="${esc(d.customAccent || (COLOR_THEMES[d.themeKey] || COLOR_THEMES.bruins).accent)}" style="width:42px;height:32px;border:none;background:none;cursor:pointer;">
-            </div>
+              <label style="display:block;font-size:12px;font-weight:800;margin-bottom:6px;">Color Theme</label>
+              <div class="theme-swatch-grid">
+                ${Object.values(COLOR_THEMES).map(t => `
+                  <div class="theme-swatch ${draft.themeKey === t.key ? "selected" : ""}" data-action="pick-theme" data-theme="${t.key}">
+                    <span style="width:16px;height:16px;border-radius:50%;background:${t.accent};border:1px solid #0f172a;"></span>
+                    <span>${esc(t.name)}</span>
+                  </div>
+                `).join("")}
+              </div>
 
-            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;border-top:1px solid #e2e8f0;padding-top:12px;">
-              <button type="button" class="btn btn-sm" data-action="brand-reset-default">Reset to Bruins Default</button>
-              <button type="button" class="btn btn-primary" data-action="brand-save-all">Save Team Branding</button>
+              <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px;">
+                <button type="button" class="btn" data-action="close-modal">Cancel</button>
+                <button type="button" class="btn btn-primary" data-action="save-branding">Save Branding</button>
+              </div>
             </div>
-          </div>
-        `);
+          `;
+        }
       };
-
-      activeModal.rerender = renderBrandingBody;
-      renderBrandingBody();
+      openModal(modal);
     }
 
     function openPresenceModal() {
-      const online = getOnlineCoachesList();
-      activeModal = { type: "presence" };
-      openModal(`
-        <div style="padding:18px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-            <h3 style="margin:0;font-size:17px;font-weight:900;">Coaches Online (${online.length} Active)</h3>
-            <button type="button" class="btn btn-sm" data-action="close-modal">Close</button>
-          </div>
-          <p style="margin:0 0 12px;font-size:13px;color:#475569;">
-            Live bench presence shows every coach currently viewing BenchBoss. Status:
-            <strong>${state.cloudConnected ? "Cloud Real-Time Sync Connected" : "Local Multi-Bench Mode Active"}</strong>
-          </p>
-
-          <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px;">
-            ${online.map(c => `
-              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;">
-                <div style="display:flex;align-items:center;gap:8px;">
-                  <span style="width:9px;height:9px;border-radius:50%;background:#10b981;"></span>
-                  <strong style="font-size:13.5px;">${esc(c.coachName)}</strong>
-                  ${c.isYou ? `<span class="badge badge-win">YOU</span>` : ""}
-                </div>
-                <span class="badge badge-api">${esc(c.activeTab)}</span>
+      const modal = {
+        type: "presence",
+        rerender() {
+          const body = document.getElementById("modalBody");
+          if (!body) return;
+          const online = getAllOnlineCoaches();
+          body.innerHTML = `
+            <div style="padding:18px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                <h3 style="margin:0;font-size:18px;font-weight:900;">Coaches Online (${online.length})</h3>
+                <button type="button" class="btn btn-sm" data-action="close-modal">Close</button>
               </div>
-            `).join("")}
-          </div>
 
-          <div style="border-top:1px solid #e2e8f0;padding-top:12px;">
-            <label style="display:block;font-size:12px;font-weight:800;margin-bottom:4px;">Your Coach Display Name</label>
-            <div style="display:flex;gap:8px;margin-bottom:10px;">
-              <input id="inputCoachName" class="input" style="flex:1;" value="${esc(state.coachName)}">
-              <button type="button" class="btn btn-primary btn-sm" data-action="save-coach-name">Update</button>
+              <div style="margin-bottom:12px;">
+                <label style="display:block;font-size:11px;font-weight:800;margin-bottom:4px;">Your Coach Display Name</label>
+                <div style="display:flex;gap:8px;">
+                  <input type="text" id="coachNameInput" class="input" style="flex:1;" value="${esc(state.coachName)}">
+                  <button type="button" class="btn btn-primary btn-sm" data-action="save-coach-name">Update</button>
+                </div>
+              </div>
+
+              <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px;">
+                ${online.map(c => `
+                  <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;">
+                    <div style="display:flex;align-items:center;gap:8px;">
+                      <span class="pulse-dot"></span>
+                      <strong>${esc(c.coachName)}</strong>
+                      ${c.isSelf ? `<span class="badge badge-win">YOU</span>` : ""}
+                    </div>
+                    <span class="badge badge-api">${esc(c.activeTab)}</span>
+                  </div>
+                `).join("")}
+              </div>
+
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid #e2e8f0;padding-top:12px;">
+                <button type="button" class="btn btn-sm" data-action="sim-coach">+ Simulate Assistant Coach (Rink B)</button>
+                ${state.simulatedCoaches.length ? `<button type="button" class="btn btn-sm btn-danger" data-action="clear-sim-coaches">Clear Simulated</button>` : ""}
+              </div>
             </div>
-            <div style="display:flex;flex-wrap:wrap;gap:8px;">
-              <button type="button" class="btn btn-sm" data-action="sim-add-coach">+ Simulate Assistant Coach (Rink B)</button>
-              ${state.simulatedCoaches.length ? `<button type="button" class="btn btn-sm btn-danger" data-action="sim-clear-coaches">Clear Simulated</button>` : ""}
-            </div>
-          </div>
-        </div>
-      `);
+          `;
+        }
+      };
+      openModal(modal);
     }
 
-    function openAttributionModal(eventObj) {
+    function openAttributionModal(eventType) {
       const lineup = getShiftLineup(state.shifts.currentShift);
-      const isGoal = eventObj.type === "Goal";
-      activeModal = {
-        type: "attr",
-        eventId: eventObj.id,
-        scorerId: eventObj.scorerId || null,
-        assistId: eventObj.assistId || null
+      const onIceIds = new Set(lineup.onIce.map(p => p.id));
+      const allSkaters = state.players.filter(p => p.present && p.pos !== "G");
+      const draft = {
+        type: eventType,
+        scorerId: lineup.onIce[0] ? lineup.onIce[0].id : (allSkaters[0] ? allSkaters[0].id : null),
+        assistId: null
       };
 
-      const renderAttrBody = () => {
-        openModal(`
-          <div style="padding:18px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-              <span class="badge ${isGoal ? "badge-win" : "badge-api"}">${isGoal ? "GOAL LOGGED (+1 G & +1 SOG)" : "SHOT LOGGED (+1 SOG)"}</span>
-              <button type="button" class="btn btn-sm" data-action="close-modal">Done</button>
-            </div>
-            <h3 style="margin:0 0 12px;font-size:17px;font-weight:900;">
-              ${isGoal ? "1-Tap Scorer & Optional Assist (On Ice Now)" : "1-Tap Shooter (On Ice Now)"}
-            </h3>
-
-            <div style="font-size:11px;font-weight:800;color:#475569;text-transform:uppercase;margin-bottom:6px;">
-              1. Tap ${isGoal ? "Goal Scorer" : "Shooter"} (Currently On Ice)
-            </div>
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;margin-bottom:14px;">
-              ${lineup.allOnIce.map(p => {
-                const sel = activeModal.scorerId === p.id;
-                return `
-                  <button type="button" class="btn ${sel ? "btn-success" : ""}" style="justify-content:flex-start;" data-action="attr-pick-scorer" data-id="${p.id}">
-                    <strong>#${p.num}</strong> ${esc(p.name)}
-                  </button>
-                `;
-              }).join("")}
-            </div>
-
-            ${isGoal ? `
-              <div style="font-size:11px;font-weight:800;color:#475569;text-transform:uppercase;margin-bottom:6px;">
-                2. Tap Assist (Optional)
+      const modal = {
+        type: "attr",
+        draft,
+        rerender() {
+          const body = document.getElementById("modalBody");
+          if (!body) return;
+          const team = getTeamBrand();
+          body.innerHTML = `
+            <div style="padding:18px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                <h3 style="margin:0;font-size:18px;font-weight:900;">Log ${esc(team.shortCode)} ${draft.type} (Shift #${state.shifts.currentShift})</h3>
+                <button type="button" class="btn btn-sm" data-action="close-modal">Cancel</button>
               </div>
-              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;margin-bottom:14px;">
-                ${lineup.allOnIce.filter(p => p.id !== activeModal.scorerId).map(p => {
-                  const sel = activeModal.assistId === p.id;
+              <p style="margin:0 0 10px;font-size:12.5px;color:#475569;">Tap the player who ${draft.type === "GOAL" ? "scored" : "took the shot"}:</p>
+
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;">
+                ${allSkaters.map(p => {
+                  const sel = draft.scorerId === p.id;
+                  const isOnIce = onIceIds.has(p.id);
                   return `
-                    <button type="button" class="btn ${sel ? "btn-info" : ""}" style="justify-content:flex-start;" data-action="attr-pick-assist" data-id="${p.id}">
-                      <strong>#${p.num}</strong> ${esc(p.name)}
+                    <button type="button" class="btn ${sel ? "btn-primary" : ""}" style="justify-content:flex-start;min-height:46px;" data-action="attr-pick-scorer" data-id="${p.id}">
+                      #${p.num} ${esc(p.name)} ${isOnIce ? `<span class="badge badge-win">ON ICE</span>` : ""}
                     </button>
                   `;
                 }).join("")}
               </div>
-            ` : ""}
 
-            <div style="display:flex;justify-content:space-between;gap:8px;border-top:1px solid #e2e8f0;padding-top:12px;">
-              <button type="button" class="btn btn-danger btn-sm" data-action="undo-last-shift-event">Undo Event</button>
-              <button type="button" class="btn btn-primary" data-action="save-attr">Save Credit</button>
+              ${draft.type === "GOAL" ? `
+                <p style="margin:0 0 8px;font-size:12.5px;font-weight:800;">Optional Primary Assist:</p>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;">
+                  <button type="button" class="btn ${draft.assistId === null ? "btn-primary" : ""}" data-action="attr-pick-assist" data-id="">Unassisted</button>
+                  ${allSkaters.filter(p => p.id !== draft.scorerId).map(p => `
+                    <button type="button" class="btn ${draft.assistId === p.id ? "btn-primary" : ""}" data-action="attr-pick-assist" data-id="${p.id}">
+                      #${p.num} ${esc(p.name)}
+                    </button>
+                  `).join("")}
+                </div>
+              ` : ""}
+
+              <button type="button" class="btn btn-success" style="width:100%;min-height:48px;font-size:15px;" data-action="save-attr">
+                Confirm ${draft.type}
+              </button>
             </div>
-          </div>
-        `);
-      };
-
-      activeModal.rerender = renderAttrBody;
-      renderAttrBody();
-    }
-
-    function applyEventStats(ev, newScorerId, newAssistId) {
-      // Revert previous credit if editing
-      if (ev.credited) {
-        const oldS = getPlayerById(ev.credited.scorerId);
-        if (oldS) {
-          if (ev.type === "Goal") oldS.goals = Math.max(0, oldS.goals - 1);
-          oldS.shots = Math.max(0, oldS.shots - 1);
+          `;
         }
-        const oldA = getPlayerById(ev.credited.assistId);
-        if (oldA && ev.type === "Goal") oldA.assists = Math.max(0, oldA.assists - 1);
-      }
-
-      ev.scorerId = newScorerId || null;
-      ev.assistId = newAssistId || null;
-      ev.credited = { scorerId: ev.scorerId, assistId: ev.assistId };
-
-      const sPl = getPlayerById(ev.scorerId);
-      const aPl = getPlayerById(ev.assistId);
-
-      if (sPl) {
-        if (ev.type === "Goal") sPl.goals += 1;
-        sPl.shots += 1;
-      }
-      if (aPl && ev.type === "Goal") aPl.assists += 1;
-      const teamShort = getTeamBrand().shortCode;
-      if (ev.type === "Goal") {
-        ev.text = sPl
-          ? `GOAL! ${sPl.name} #${sPl.num}${aPl ? ` (Ast: ${aPl.name} #${aPl.num})` : " (Unassisted)"}`
-          : `GOAL! ${teamShort}`;
-      } else {
-        ev.text = sPl ? `Shot on Goal — ${sPl.name} #${sPl.num}` : `Shot on Goal — ${teamShort}`;
-      }
+      };
+      openModal(modal);
     }
 
-    // -------------------------------------------------------------------------
-    // MAIN RENDER FUNCTION (WITH ERROR BOUNDARY)
-    // -------------------------------------------------------------------------
     function renderApp() {
       try {
         applyBrandingThemeVariables();
-        const team = getTeamBrand();
+        const b = getTeamBrand();
+        const badgeEl = document.getElementById("brandBadge");
+        const titleEl = document.getElementById("brandTitle");
+        const subEl = document.getElementById("brandSubtitle");
+        const presEl = document.getElementById("presenceLabel");
+        const rankTabBtn = document.getElementById("navTabRankings");
 
-        const badge = document.getElementById("brandBadge");
-        const title = document.getElementById("brandTitle");
-        const sub = document.getElementById("brandSubtitle");
-        if (badge) badge.innerHTML = renderLogoMarkup(team.logoId, team.customLogoDataUrl, 44);
-        if (title) title.innerHTML = `${esc(team.headerTitle)} <span class="edit-hint">&#9998;</span>`;
-        if (sub) sub.textContent = team.headerSubtitle;
+        if (badgeEl) badgeEl.innerHTML = getLogoHtml(b, 44);
+        if (titleEl) titleEl.innerHTML = `${esc(b.headerTitle)} <span class="edit-hint">&#9998;</span>`;
+        if (subEl) subEl.textContent = b.headerSubtitle;
 
-        const online = getOnlineCoachesList();
-        const presLbl = document.getElementById("presenceLabel");
-        if (presLbl) {
-          presLbl.textContent = `${online.length} Coach${online.length === 1 ? "" : "es"} Online`;
-        }
+        const onlineCount = getAllOnlineCoaches().length;
+        if (presEl) presEl.textContent = `${onlineCount} Coach${onlineCount === 1 ? "" : "es"} Online`;
 
-        const memBadge = document.getElementById("memoryBadge");
-        if (memBadge) {
-          memBadge.textContent = state.cloudConnected ? "Memory + Cloud: Active" : "Memory: Active";
+        if (rankTabBtn) {
+          rankTabBtn.innerHTML = state.security.rankingsUnlocked ? "Rankings &#128275;" : "Rankings &#128274;";
         }
 
         document.querySelectorAll(".nav-tab").forEach(btn => {
           btn.classList.toggle("active", btn.getAttribute("data-tab") === state.activeTab);
         });
 
-        const rankTabBtn = document.getElementById("navTabRankings");
-        if (rankTabBtn) {
-          rankTabBtn.innerHTML = state.security.rankingsUnlocked
-            ? "Rankings &#128275;"
-            : "Rankings &#128274;";
-        }
-
         const root = document.getElementById("appRoot");
         if (!root) return;
 
-        if (state.activeTab === "gameday") root.innerHTML = renderGameDayTab();
-        else if (state.activeTab === "shifts") root.innerHTML = renderShiftsTab();
-        else if (state.activeTab === "shotscore") root.innerHTML = renderShotScoreTab();
-        else if (state.activeTab === "rankings") root.innerHTML = renderRankingsTab();
-        else if (state.activeTab === "stats") root.innerHTML = renderStatsTab();
-        else if (state.activeTab === "schedule") root.innerHTML = renderScheduleTab();
-        else if (state.activeTab === "print") root.innerHTML = renderPrintTab();
+        let html = "";
+        if (state.activeTab === "gameday") html = renderGameDayTab();
+        else if (state.activeTab === "shifts") html = renderShiftsTab();
+        else if (state.activeTab === "shotscore") html = renderShotScoreTab();
+        else if (state.activeTab === "rankings") html = renderRankingsTab();
+        else if (state.activeTab === "stats") html = renderStatsTab();
+        else if (state.activeTab === "schedule") html = renderScheduleTab();
+        else if (state.activeTab === "print") html = renderPrintTab();
+        else html = renderGameDayTab();
+
+        root.innerHTML = html;
       } catch (err) {
-        console.error("Render error caught safely:", err);
+        console.error("Render error:", err);
         const root = document.getElementById("appRoot");
         if (root) {
-          root.innerHTML = `
-            <div class="card" style="border:2px solid #dc2626;">
-              <h2 class="card-title">Recovered from UI Exception</h2>
-              <p class="card-sub">${esc(err.message || String(err))}</p>
-              <button type="button" class="btn btn-primary" onclick="localStorage.removeItem('${STORAGE_KEY}');location.reload();">Reset State</button>
-            </div>
-          `;
+          root.innerHTML = `<div class="card" style="border-color:#dc2626;"><h2 class="card-title" style="color:#dc2626;">BenchBoss Recovery Notice</h2><p class="card-sub">${esc(err && err.message ? err.message : String(err))}</p></div>`;
         }
       }
     }
 
-    // -------------------------------------------------------------------------
-    // EVENT DELEGATION
-    // -------------------------------------------------------------------------
+    // Global Click Delegation
     document.addEventListener("click", (e) => {
-      if (state.security.rankingsUnlocked) {
-        state.security.lastUnlockActivityMs = Date.now();
-      }
-
-      const navBtn = e.target.closest("[data-tab], [data-nav]");
-      if (navBtn) {
-        const nextTab = navBtn.getAttribute("data-tab") || navBtn.getAttribute("data-nav");
-        if (state.activeTab === "rankings" && nextTab !== "rankings" && state.security.rankingsUnlocked && state.security.autoLockOnTabSwitch) {
-          lockRankingsNow("Confidential Rankings auto-locked on tab switch");
+      const tabBtn = e.target.closest("[data-tab]");
+      if (tabBtn) {
+        const nextTab = tabBtn.getAttribute("data-tab");
+        if (state.activeTab === "rankings" && nextTab !== "rankings" && state.security.autoLockOnTabSwitch && state.security.rankingsUnlocked) {
+          lockRankingsNow("Rankings tab auto-locked");
         }
         state.activeTab = nextTab;
         persistState();
         renderApp();
-        if (window.__pushBenchPresence) window.__pushBenchPresence();
         return;
       }
 
-      if (
-        e.target.id === "btnThemeSwitch" ||
-        e.target.closest("#brandBadge") ||
-        e.target.closest("#brandTitleWrap")
-      ) {
-        openBrandingModal();
-        return;
-      }
-
-      if (e.target.id === "btnHeaderPrint") {
-        window.print();
-        return;
-      }
-
-      if (e.target.closest("#btnPresence") || e.target.id === "btnOpenPresenceCard") {
-        openPresenceModal();
-        return;
-      }
-
-      if (e.target.id === "toastUndoBtn" && typeof pendingUndoFn === "function") {
-        const fn = pendingUndoFn;
-        pendingUndoFn = null;
-        document.getElementById("toastBar")?.classList.remove("show");
-        fn();
-        return;
-      }
-
-      // Rink SVG click to add shot marker
-      const svg = e.target.closest("#rinkSvgMap");
-      if (svg) {
-        const rect = svg.getBoundingClientRect();
-        const x = Math.round(((e.clientX - rect.left) / rect.width) * 320);
-        const y = Math.round(((e.clientY - rect.top) / rect.height) * 260);
-        const lineup = getShiftLineup(state.shifts.currentShift);
-        const shooter = lineup.forwards[0];
-        state.shifts.shotPoints.push({
-          x,
-          y,
-          goal: false,
-          label: shooter ? `#${shooter.num} ${shooter.name.split(" ")[0]}` : "Shot"
-        });
-        const g = getActiveGame();
-        if (g) g.brbSog += 1;
+      const jumpBtn = e.target.closest("[data-jump-tab]");
+      if (jumpBtn) {
+        state.activeTab = jumpBtn.getAttribute("data-jump-tab");
         persistState();
         renderApp();
-        showToast("Plotted Shot on Goal (+1 SOG)");
+        return;
+      }
+
+      if (e.target.id === "modalBackdrop") {
+        closeModal();
         return;
       }
 
       const actBtn = e.target.closest("[data-action]");
       if (!actBtn) return;
       const action = actBtn.getAttribute("data-action");
-      const game = getActiveGame();
 
       if (action === "close-modal") { closeModal(); return; }
-      if (action === "open-branding-modal") { openBrandingModal(); return; }
+      if (action === "open-presence-modal") { openPresenceModal(); return; }
 
-      // Rankings PIN Gate & Security Actions
+      if (action === "pick-logo" && activeModal && activeModal.type === "branding") {
+        activeModal.draft.logoId = actBtn.getAttribute("data-logo");
+        if (activeModal.rerender) activeModal.rerender();
+        return;
+      }
+
+      if (action === "pick-theme" && activeModal && activeModal.type === "branding") {
+        activeModal.draft.themeKey = actBtn.getAttribute("data-theme");
+        activeModal.draft.customAccent = "";
+        if (activeModal.rerender) activeModal.rerender();
+        return;
+      }
+
+      if (action === "save-branding" && activeModal && activeModal.type === "branding") {
+        state.branding = { ...state.branding, ...activeModal.draft };
+        closeModal();
+        persistState();
+        renderApp();
+        showToast("Updated team branding & logo");
+        return;
+      }
+
+      if (action === "save-coach-name") {
+        const val = (document.getElementById("coachNameInput")?.value || "").trim();
+        if (val) {
+          state.coachName = val;
+          persistState();
+          if (typeof window.__pushBenchPresence === "function") window.__pushBenchPresence();
+          if (activeModal && activeModal.rerender) activeModal.rerender();
+          renderApp();
+          showToast("Updated coach name");
+        }
+        return;
+      }
+
+      if (action === "sim-coach") {
+        const n = state.simulatedCoaches.length + 2;
+        state.simulatedCoaches.push({ id: "sim_" + Date.now(), name: `Assistant Coach #${n} (Rink B)`, tab: "SHIFTS" });
+        persistState(false);
+        if (activeModal && activeModal.rerender) activeModal.rerender();
+        renderApp();
+        return;
+      }
+
+      if (action === "clear-sim-coaches") {
+        state.simulatedCoaches = [];
+        persistState(false);
+        if (activeModal && activeModal.rerender) activeModal.rerender();
+        renderApp();
+        return;
+      }
+
+      // PIN Gate Actions
       if (action === "pin-digit") {
         if (state.security.pinBuffer.length < 8) {
-          state.security.pinBuffer += actBtn.getAttribute("data-digit") || "";
+          state.security.pinBuffer += actBtn.getAttribute("data-digit");
           state.security.pinError = "";
           renderApp();
         }
@@ -2805,32 +2272,32 @@
       }
 
       if (action === "pin-submit") {
-        if (verifyCoachPin(state.security.pinBuffer)) {
+        if (verifyRankingsPin(state.security.pinBuffer)) {
           state.security.rankingsUnlocked = true;
           state.security.pinBuffer = "";
           state.security.pinError = "";
           state.security.lastUnlockActivityMs = Date.now();
           renderApp();
-          showToast("Confidential Rankings Unlocked");
+          showToast("Roster & Hockey Canada A/B Unlocked");
         } else {
-          state.security.pinError = "Incorrect Coach PIN. Try default 2018 (or 1234) if not yet customized.";
           state.security.pinBuffer = "";
+          state.security.pinError = "Incorrect Coach PIN. Try again (Default: 2018).";
           renderApp();
         }
         return;
       }
 
       if (action === "pin-reset-default") {
-        try { localStorage.removeItem(PIN_STORAGE_KEY); } catch (err) {}
+        try { localStorage.removeItem(PIN_STORAGE_KEY); } catch (e) {}
         state.security.pinBuffer = "";
         state.security.pinError = "";
         renderApp();
-        showToast("Coach PIN reset to default (2018)");
+        showToast("Reset Coach PIN to default (2018)");
         return;
       }
 
       if (action === "lock-rankings-now") {
-        lockRankingsNow("Rankings tab locked");
+        lockRankingsNow("Roster & A/B tab locked");
         renderApp();
         return;
       }
@@ -2859,347 +2326,125 @@
         return;
       }
 
-      if (action === "edit-player-eval") {
-        state.security.editingEvalPlayerId = Number(actBtn.getAttribute("data-id"));
+      if (action === "toggle-add-player") {
+        state.security.showAddPlayerForm = !state.security.showAddPlayerForm;
         renderApp();
         return;
       }
 
-      if (action === "save-player-eval") {
-        const pid = Number(actBtn.getAttribute("data-id"));
-        const clamp = (v) => Math.min(5, Math.max(1, parseFloat(v) || 4.0));
-        state.evaluations[pid] = {
-          tier: document.getElementById(`evTier-${pid}`)?.value || "Tier 2",
-          skate: clamp(document.getElementById(`evSkate-${pid}`)?.value),
-          puck: clamp(document.getElementById(`evPuck-${pid}`)?.value),
-          iq: clamp(document.getElementById(`evIq-${pid}`)?.value),
-          projLine: (document.getElementById(`evLine-${pid}`)?.value || "Balanced Rotation").trim(),
-          notes: (document.getElementById(`evNotes-${pid}`)?.value || "").trim()
-        };
-        state.security.editingEvalPlayerId = null;
-        persistState();
-        renderApp();
-        showToast("Saved confidential player evaluation");
-        return;
-      }
+      if (action === "save-new-player") {
+        const name = (document.getElementById("newPlName")?.value || "").trim();
+        if (!name) { showToast("Please enter a player name"); return; }
+        const num = Math.max(0, parseInt(document.getElementById("newPlNum")?.value || "0", 10));
+        const pos = document.getElementById("newPlPos")?.value || "F";
+        const hand = document.getElementById("newPlHand")?.value || "R";
+        const rank = Math.max(1, parseInt(document.getElementById("newPlRank")?.value || String(state.players.length + 1), 10));
+        const balancedSide = document.getElementById("newPlBal")?.value === "B" ? "B" : "A";
+        const nextId = state.players.reduce((m, p) => Math.max(m, p.id), 0) + 1;
 
-      // Branding Modal Actions
-      if (action === "brand-pick-logo" && activeModal && activeModal.type === "branding") {
-        activeModal.draft.logoId = actBtn.getAttribute("data-logo-id");
-        if (activeModal.rerender) activeModal.rerender();
-        return;
-      }
-
-      if (action === "brand-pick-theme" && activeModal && activeModal.type === "branding") {
-        activeModal.draft.themeKey = actBtn.getAttribute("data-theme-key");
-        activeModal.draft.customAccent = "";
-        if (activeModal.rerender) activeModal.rerender();
-        return;
-      }
-
-      if (action === "brand-apply-url" && activeModal && activeModal.type === "branding") {
-        const url = (document.getElementById("brandLogoUrlInput")?.value || "").trim();
-        if (!url) { showToast("Please paste a valid image URL"); return; }
-        activeModal.draft.customLogoDataUrl = url;
-        activeModal.draft.logoId = "custom";
-        if (activeModal.rerender) activeModal.rerender();
-        return;
-      }
-
-      if (action === "brand-reset-default" && activeModal && activeModal.type === "branding") {
-        activeModal.draft = { ...DEFAULT_BRANDING };
-        if (activeModal.rerender) activeModal.rerender();
-        return;
-      }
-
-      if (action === "brand-save-all" && activeModal && activeModal.type === "branding") {
-        const titleVal = (document.getElementById("brandTitleInput")?.value || "").trim();
-        const subVal = (document.getElementById("brandSubInput")?.value || "").trim();
-        const codeVal = (document.getElementById("brandCodeInput")?.value || "").trim().toUpperCase();
-        if (titleVal) {
-          activeModal.draft.headerTitle = titleVal;
-          activeModal.draft.teamName = titleVal.replace(/^BenchBoss\s*[•\-–]\s*/i, "").trim() || titleVal;
-        }
-        if (subVal) activeModal.draft.headerSubtitle = subVal;
-        if (codeVal) activeModal.draft.shortCode = codeVal;
-
-        state.branding = { ...activeModal.draft };
-        closeModal();
-        persistState();
-        renderApp();
-        showToast(`Saved branding: ${state.branding.headerTitle}`);
-        return;
-      }
-
-      if (action === "sim-add-coach") {
-        const idx = state.simulatedCoaches.length + 1;
-        state.simulatedCoaches.push(`Coach Kent #${idx} (Rink B Bench)`);
-        persistState(false);
-        renderApp();
-        openPresenceModal();
-        return;
-      }
-
-      if (action === "sim-clear-coaches") {
-        state.simulatedCoaches = [];
-        persistState(false);
-        renderApp();
-        openPresenceModal();
-        return;
-      }
-
-      // Schedule Actions
-      if (action === "sync-api-now") { syncScoresFromApi(true); return; }
-
-      if (action === "toggle-add-game") {
-        state.showAddGame = !state.showAddGame;
-        renderApp();
-        return;
-      }
-
-      if (action === "create-new-game") {
-        const opp = (document.getElementById("addGameOpp")?.value || "").trim();
-        if (!opp) { showToast("Please enter an opponent name"); return; }
-        const nextId = state.games.reduce((m, g) => Math.max(m, g.id), 100) + 1;
-        state.games.push({
+        state.players.push({
           id: nextId,
-          date: document.getElementById("addGameDate")?.value || "2026-12-20",
-          time: document.getElementById("addGameTime")?.value || "10:30 AM",
-          type: document.getElementById("addGameType")?.value || "League",
-          title: document.getElementById("addGameTitle")?.value || "League Game",
-          opponent: opp,
-          arena: document.getElementById("addGameArena")?.value || "Bow River Arena",
-          brbScore: 0,
-          oppScore: 0,
-          brbSog: 0,
-          oppSog: 0,
-          status: "Scheduled",
-          manualOverride: false
+          num,
+          name,
+          pos,
+          hand,
+          rank,
+          balancedSide,
+          present: true,
+          gp: 0,
+          goals: 0,
+          assists: 0,
+          shots: 0,
+          fShifts: 0,
+          dShifts: 0
         });
-        state.showAddGame = false;
+        normalizePlayerRanks();
+        state.security.showAddPlayerForm = false;
         persistState();
         renderApp();
-        showToast(`Added game vs ${opp}`);
+        showToast(`Added #${num} ${name} to Master Roster`);
         return;
       }
 
-      if (action === "toggle-edit-game") {
-        const id = Number(actBtn.getAttribute("data-id"));
-        state.editingGameId = state.editingGameId === id ? null : id;
+      if (action === "edit-roster-player") {
+        state.security.editingPlayerId = Number(actBtn.getAttribute("data-id"));
         renderApp();
         return;
       }
 
-      if (action === "save-game-override") {
-        const id = Number(actBtn.getAttribute("data-id"));
-        const target = state.games.find(g => g.id === id);
-        if (target) {
-          target.brbScore = Math.max(0, parseInt(document.getElementById(`ovBrb-${id}`)?.value || "0", 10));
-          target.oppScore = Math.max(0, parseInt(document.getElementById(`ovOpp-${id}`)?.value || "0", 10));
-          target.status = document.getElementById(`ovStatus-${id}`)?.value || "Final";
-          target.manualOverride = true;
-          state.editingGameId = null;
-          persistState();
-          renderApp();
-          showToast(`Saved & Locked Score (${target.brbScore}-${target.oppScore} ${target.status})`);
-        }
+      if (action === "cancel-edit-player") {
+        state.security.editingPlayerId = null;
+        renderApp();
         return;
       }
 
-      if (action === "unlock-game-override") {
-        const id = Number(actBtn.getAttribute("data-id"));
-        const target = state.games.find(g => g.id === id);
-        if (target) {
-          target.manualOverride = false;
-          persistState();
-          renderApp();
-          showToast("Manual override unlocked — API auto-sync enabled");
+      if (action === "save-roster-player") {
+        const pid = Number(actBtn.getAttribute("data-id"));
+        const p = getPlayerById(pid);
+        if (p) {
+          const nameVal = (document.getElementById(`edPlName-${pid}`)?.value || "").trim();
+          if (nameVal) p.name = nameVal;
+          p.num = Math.max(0, parseInt(document.getElementById(`edPlNum-${pid}`)?.value || String(p.num), 10));
+          p.pos = document.getElementById(`edPlPos-${pid}`)?.value || p.pos;
+          p.hand = document.getElementById(`edPlHand-${pid}`)?.value || p.hand;
+          p.rank = Math.max(1, parseInt(document.getElementById(`edPlRank-${pid}`)?.value || String(p.rank), 10));
+          p.balancedSide = document.getElementById(`edPlBal-${pid}`)?.value === "B" ? "B" : "A";
+          normalizePlayerRanks();
         }
+        state.security.editingPlayerId = null;
+        persistState();
+        renderApp();
+        showToast("Updated player in Master Roster");
         return;
       }
 
-      if (action === "delete-game") {
-        const id = Number(actBtn.getAttribute("data-id"));
-        const idx = state.games.findIndex(g => g.id === id);
+      if (action === "delete-roster-player") {
+        const pid = Number(actBtn.getAttribute("data-id"));
+        const idx = state.players.findIndex(p => p.id === pid);
         if (idx !== -1) {
-          const removed = state.games[idx];
-          state.games.splice(idx, 1);
-          if (state.activeGameId === id && state.games.length) {
-            state.activeGameId = state.games[0].id;
-          }
+          const removed = state.players[idx];
+          state.players.splice(idx, 1);
+          normalizePlayerRanks();
           persistState();
           renderApp();
-          showToast(`Deleted game vs ${removed.opponent}`, () => {
-            state.games.splice(Math.min(idx, state.games.length), 0, removed);
+          showToast(`Removed #${removed.num} ${removed.name}`, () => {
+            state.players.splice(Math.min(idx, state.players.length), 0, removed);
+            normalizePlayerRanks();
             persistState();
             renderApp();
-            showToast(`Restored game vs ${removed.opponent}`);
+            showToast(`Restored #${removed.num} ${removed.name}`);
           });
         }
         return;
       }
 
-      if (action === "open-game-shifts") {
-        state.activeGameId = Number(actBtn.getAttribute("data-id"));
-        state.activeTab = "shifts";
-        persistState();
-        renderApp();
-        return;
-      }
-
-      // Shifts & Live Bench Actions
-      if (action === "toggle-timer") {
-        state.shifts.timerRunning = !state.shifts.timerRunning;
-        renderApp();
-        return;
-      }
-
-      if (action === "reset-shift-clock") {
-        state.shifts.secondsRemaining = 120;
-        renderApp();
-        return;
-      }
-
-      if (action === "sound-horn") {
-        playHorn();
-        showToast("2-Minute Shift Horn!");
-        return;
-      }
-
-      if (action === "advance-shift" || action === "jump-shift") {
-        const nextShift = action === "jump-shift"
-          ? Number(actBtn.getAttribute("data-shift"))
-          : (state.shifts.currentShift >= 32 ? 1 : state.shifts.currentShift + 1);
-
-        // Credit shift counts to players on ice
-        const lineup = getShiftLineup(state.shifts.currentShift);
-        lineup.forwards.forEach(p => { p.fShifts += 1; });
-        lineup.defense.forEach(p => { p.dShifts += 1; });
-
-        state.shifts.currentShift = nextShift;
-        state.shifts.secondsRemaining = 120;
-        if (action === "advance-shift") playHorn();
-        persistState();
-        renderApp();
-        return;
-      }
-
-      if ((action === "log-brb-goal" || action === "log-brb-shot") && game) {
-        const isGoal = action === "log-brb-goal";
-        if (isGoal) {
-          game.brbScore += 1;
-          game.brbSog += 1;
-        } else {
-          game.brbSog += 1;
-        }
-        if (game.status === "Scheduled") game.status = "Live";
-
-        const sNum = state.shifts.currentShift;
-        const brandCode = getTeamBrand().shortCode;
-        const ev = {
-          id: Date.now(),
-          shift: sNum,
-          time: `${sNum <= 16 ? "1st H" : "2nd H"} • S${sNum}`,
-          team: "BRB",
-          type: isGoal ? "Goal" : "Shot",
-          scorerId: null,
-          assistId: null,
-          text: isGoal ? `GOAL! ${brandCode}` : `Shot on Goal — ${brandCode}`
-        };
-        state.shifts.events.unshift(ev);
-        persistState();
-        renderApp();
-        openAttributionModal(ev);
-        return;
-      }
-
-      if ((action === "log-opp-goal" || action === "log-opp-shot") && game) {
-        const isGoal = action === "log-opp-goal";
-        if (isGoal) {
-          game.oppScore += 1;
-          game.oppSog += 1;
-        } else {
-          game.oppSog += 1;
-        }
-        if (game.status === "Scheduled") game.status = "Live";
-        const sNum = state.shifts.currentShift;
-        state.shifts.events.unshift({
-          id: Date.now(),
-          shift: sNum,
-          time: `${sNum <= 16 ? "1st H" : "2nd H"} • S${sNum}`,
-          team: "OPP",
-          type: isGoal ? "Goal" : "Shot",
-          text: isGoal ? `Opponent Goal (${game.opponent})` : `Opponent Shot (${game.opponent})`
-        });
-        persistState();
-        renderApp();
-        showToast(isGoal ? "Logged Opponent Goal" : "Logged Opponent Shot");
-        return;
-      }
-
-      if (action === "edit-shift-event") {
-        const evId = Number(actBtn.getAttribute("data-ev-id"));
-        const ev = state.shifts.events.find(x => x.id === evId);
-        if (ev) openAttributionModal(ev);
-        return;
-      }
-
-      if (action === "undo-last-shift-event" && game) {
-        const ev = state.shifts.events.shift();
-        if (ev) {
-          if (ev.team === "BRB") {
-            if (ev.credited) applyEventStats(ev, null, null);
-            if (ev.type === "Goal") {
-              game.brbScore = Math.max(0, game.brbScore - 1);
-              game.brbSog = Math.max(0, game.brbSog - 1);
-            } else {
-              game.brbSog = Math.max(0, game.brbSog - 1);
-            }
-          } else {
-            if (ev.type === "Goal") {
-              game.oppScore = Math.max(0, game.oppScore - 1);
-              game.oppSog = Math.max(0, game.oppSog - 1);
-            } else {
-              game.oppSog = Math.max(0, game.oppSog - 1);
-            }
-          }
-          closeModal();
+      if (action === "move-player-rank") {
+        const pid = Number(actBtn.getAttribute("data-id"));
+        const dir = Number(actBtn.getAttribute("data-dir"));
+        const sorted = [...state.players].sort((a, b) => (Number(a.rank) || 99) - (Number(b.rank) || 99) || a.id - b.id);
+        const idx = sorted.findIndex(p => p.id === pid);
+        const swapIdx = idx + dir;
+        if (idx >= 0 && swapIdx >= 0 && swapIdx < sorted.length) {
+          const tmp = sorted[idx];
+          sorted[idx] = sorted[swapIdx];
+          sorted[swapIdx] = tmp;
+          sorted.forEach((p, i) => { p.rank = i + 1; });
           persistState();
           renderApp();
-          showToast("Undid last logged event");
         }
         return;
       }
 
-      // Attribution modal selections
-      if (action === "attr-pick-scorer" && activeModal && activeModal.type === "attr") {
-        const pid = Number(actBtn.getAttribute("data-id"));
-        activeModal.scorerId = activeModal.scorerId === pid ? null : pid;
-        if (activeModal.assistId === pid) activeModal.assistId = null;
-        if (activeModal.rerender) activeModal.rerender();
-        return;
-      }
-
-      if (action === "attr-pick-assist" && activeModal && activeModal.type === "attr") {
-        const pid = Number(actBtn.getAttribute("data-id"));
-        activeModal.assistId = activeModal.assistId === pid ? null : pid;
-        if (activeModal.rerender) activeModal.rerender();
-        return;
-      }
-
-      if (action === "save-attr" && activeModal && activeModal.type === "attr") {
-        const ev = state.shifts.events.find(x => x.id === activeModal.eventId);
-        if (ev) {
-          applyEventStats(ev, activeModal.scorerId, activeModal.assistId);
+      if (action === "toggle-player-balanced") {
+        const p = getPlayerById(actBtn.getAttribute("data-id"));
+        if (p) {
+          p.balancedSide = p.balancedSide === "A" ? "B" : "A";
           persistState();
           renderApp();
-          showToast(ev.text);
         }
-        closeModal();
         return;
       }
 
-      // Roster actions
       if (action === "toggle-roster-present") {
         const p = getPlayerById(actBtn.getAttribute("data-id"));
         if (p) {
@@ -3210,45 +2455,237 @@
         return;
       }
 
-      if (action === "clear-shot-map") {
-        state.shifts.shotPoints = [];
+      if (action === "set-split-mode") {
+        state.splitMode = actBtn.getAttribute("data-mode") || "Modified A/B";
+        persistState();
+        renderApp();
+        showToast(`Split mode set to ${state.splitMode}`);
+        return;
+      }
+
+      if (action === "auto-snake-balanced") {
+        const sorted = [...state.players].sort((a, b) => (Number(a.rank) || 99) - (Number(b.rank) || 99) || a.id - b.id);
+        sorted.forEach((p, i) => {
+          const mod = i % 4;
+          p.balancedSide = (mod === 0 || mod === 3) ? "A" : "B";
+        });
+        persistState();
+        renderApp();
+        showToast("Auto-balanced A/B sides using 1-2-2-1 snake");
+        return;
+      }
+
+      if (action === "apply-ab-game") {
+        const gNum = Number(actBtn.getAttribute("data-ab-game")) || 1;
+        state.activeAbGame = gNum;
+        const g = getActiveGame();
+        if (g) {
+          g.title = `${state.splitMode} • Game ${gNum}`;
+        }
+        persistState();
+        renderApp();
+        showToast(`Active game configured for ${state.splitMode} (Game ${gNum})`);
+        return;
+      }
+
+      if (action === "reset-roster-filters") {
+        state.rosterFilter = {
+          search: "",
+          pos: "ALL",
+          hand: "ALL",
+          group: "ALL",
+          balanced: "ALL",
+          game1: "ALL",
+          game2: "ALL",
+          status: "ALL",
+          sortBy: "rank"
+        };
+        renderApp();
+        return;
+      }
+
+      // Live Shifts & Scoring Actions
+      if (action === "toggle-timer") {
+        state.shifts.timerRunning = !state.shifts.timerRunning;
+        renderApp();
+        return;
+      }
+
+      if (action === "reset-timer") {
+        state.shifts.secondsRemaining = 120;
+        renderApp();
+        return;
+      }
+
+      if (action === "next-shift") {
+        if (state.shifts.currentShift < 32) {
+          state.shifts.currentShift += 1;
+          state.shifts.secondsRemaining = 120;
+          playBuzzerTone();
+          persistState();
+          renderApp();
+        }
+        return;
+      }
+
+      if (action === "jump-shift") {
+        state.shifts.currentShift = Number(actBtn.getAttribute("data-shift")) || 1;
+        state.shifts.secondsRemaining = 120;
         persistState();
         renderApp();
         return;
       }
-    });
 
-    // Keyboard support for Rankings PIN Gate (0-9, Backspace, Enter)
-    document.addEventListener("keydown", (e) => {
-      if (state.activeTab !== "rankings" || state.security.rankingsUnlocked) return;
-      if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+      if (action === "open-attr") {
+        openAttributionModal(actBtn.getAttribute("data-type") || "GOAL");
+        return;
+      }
 
-      if (/^[0-9]$/.test(e.key)) {
-        if (state.security.pinBuffer.length < 8) {
-          state.security.pinBuffer += e.key;
-          state.security.pinError = "";
-          renderApp();
+      if (action === "attr-pick-scorer" && activeModal && activeModal.type === "attr") {
+        activeModal.draft.scorerId = Number(actBtn.getAttribute("data-id"));
+        if (activeModal.draft.assistId === activeModal.draft.scorerId) activeModal.draft.assistId = null;
+        if (activeModal.rerender) activeModal.rerender();
+        return;
+      }
+
+      if (action === "attr-pick-assist" && activeModal && activeModal.type === "attr") {
+        const rawId = actBtn.getAttribute("data-id");
+        activeModal.draft.assistId = rawId ? Number(rawId) : null;
+        if (activeModal.rerender) activeModal.rerender();
+        return;
+      }
+
+      if (action === "save-attr" && activeModal && activeModal.type === "attr") {
+        const g = getActiveGame();
+        const scorer = getPlayerById(activeModal.draft.scorerId);
+        const assist = activeModal.draft.assistId ? getPlayerById(activeModal.draft.assistId) : null;
+        if (g) {
+          g.brbSog = (Number(g.brbSog) || 0) + 1;
+          if (activeModal.draft.type === "GOAL") g.brbScore = (Number(g.brbScore) || 0) + 1;
         }
-      } else if (e.key === "Backspace") {
-        state.security.pinBuffer = state.security.pinBuffer.slice(0, -1);
-        state.security.pinError = "";
+        if (scorer) {
+          scorer.shots = (Number(scorer.shots) || 0) + 1;
+          if (activeModal.draft.type === "GOAL") scorer.goals = (Number(scorer.goals) || 0) + 1;
+        }
+        if (assist && activeModal.draft.type === "GOAL") {
+          assist.assists = (Number(assist.assists) || 0) + 1;
+        }
+        state.shifts.events.unshift({
+          id: Date.now(),
+          shift: state.shifts.currentShift,
+          type: activeModal.draft.type,
+          team: "BRB",
+          scorerId: scorer ? scorer.id : null,
+          assistId: assist ? assist.id : null,
+          time: formatClock(state.shifts.secondsRemaining)
+        });
+        closeModal();
+        persistState();
         renderApp();
-      } else if (e.key === "Enter") {
-        if (verifyCoachPin(state.security.pinBuffer)) {
-          state.security.rankingsUnlocked = true;
-          state.security.pinBuffer = "";
-          state.security.pinError = "";
-          state.security.lastUnlockActivityMs = Date.now();
-          renderApp();
-          showToast("Confidential Rankings Unlocked");
-        } else {
-          state.security.pinError = "Incorrect Coach PIN. Try default 2018 (or 1234) if not yet customized.";
-          state.security.pinBuffer = "";
-          renderApp();
+        showToast(`Logged ${activeModal.draft.type}${scorer ? ` (#${scorer.num} ${scorer.name})` : ""}`);
+        return;
+      }
+
+      if (action === "opp-plus") {
+        const g = getActiveGame();
+        const t = actBtn.getAttribute("data-type") || "SHOT";
+        if (g) {
+          g.oppSog = (Number(g.oppSog) || 0) + 1;
+          if (t === "GOAL") g.oppScore = (Number(g.oppScore) || 0) + 1;
         }
+        state.shifts.events.unshift({
+          id: Date.now(),
+          shift: state.shifts.currentShift,
+          type: t,
+          team: "OPP",
+          scorerId: null,
+          assistId: null,
+          time: formatClock(state.shifts.secondsRemaining)
+        });
+        persistState();
+        renderApp();
+        showToast(`Logged Opponent ${t}`);
+        return;
+      }
+
+      // Schedule Actions
+      if (action === "sync-scores-now") {
+        state.sync.isSyncing = true;
+        renderApp();
+        setTimeout(() => {
+          state.sync.isSyncing = false;
+          state.sync.lastSynced = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+          state.sync.secondsUntilNext = 900;
+          persistState(false);
+          renderApp();
+          showToast("Synced with Hockey Calgary (Manual overrides preserved)");
+        }, 400);
+        return;
+      }
+
+      if (action === "unlock-game-score") {
+        const g = state.games.find(x => x.id === Number(actBtn.getAttribute("data-id")));
+        if (g) {
+          g.manualOverride = false;
+          persistState();
+          renderApp();
+          showToast("Unlocked score for auto-sync");
+        }
+        return;
+      }
+
+      if (action === "set-active-game") {
+        state.activeGameId = Number(actBtn.getAttribute("data-id"));
+        persistState();
+        renderApp();
+        showToast("Loaded active game");
+        return;
+      }
+
+      if (action === "delete-game") {
+        const gid = Number(actBtn.getAttribute("data-id"));
+        const idx = state.games.findIndex(x => x.id === gid);
+        if (idx !== -1) {
+          const removed = state.games[idx];
+          state.games.splice(idx, 1);
+          if (state.activeGameId === gid && state.games[0]) state.activeGameId = state.games[0].id;
+          persistState();
+          renderApp();
+          showToast(`Deleted ${removed.title}`, () => {
+            state.games.splice(Math.min(idx, state.games.length), 0, removed);
+            persistState();
+            renderApp();
+            showToast(`Restored ${removed.title}`);
+          });
+        }
+        return;
+      }
+
+      if (action === "add-new-game") {
+        const nextId = state.games.reduce((m, g) => Math.max(m, g.id), 100) + 1;
+        state.games.push({
+          id: nextId,
+          date: "2026-12-20",
+          time: "10:30 AM",
+          type: "League",
+          title: `League #${state.games.length + 1}`,
+          opponent: "Calgary North Opponent",
+          arena: "Bow River Arena",
+          brbScore: 0,
+          oppScore: 0,
+          brbSog: 0,
+          oppSog: 0,
+          status: "Scheduled",
+          manualOverride: false
+        });
+        persistState();
+        renderApp();
+        showToast("Added new scheduled game");
+        return;
       }
     });
 
+    // Change & Input Listeners
     document.addEventListener("change", (e) => {
       if (e.target.id === "chkAutoLockTab") {
         state.security.autoLockOnTabSwitch = Boolean(e.target.checked);
@@ -3257,14 +2694,45 @@
       } else if (e.target.id === "chkPrintIncludeRankings") {
         state.security.includeRankingsInPrint = Boolean(e.target.checked);
         renderApp();
+      } else if (e.target.id === "fltRosterPos") {
+        state.rosterFilter.pos = e.target.value;
+        renderApp();
+      } else if (e.target.id === "fltRosterHand") {
+        state.rosterFilter.hand = e.target.value;
+        renderApp();
+      } else if (e.target.id === "fltRosterGroup") {
+        state.rosterFilter.group = e.target.value;
+        renderApp();
+      } else if (e.target.id === "fltRosterBalanced") {
+        state.rosterFilter.balanced = e.target.value;
+        renderApp();
+      } else if (e.target.id === "fltRosterGame1") {
+        state.rosterFilter.game1 = e.target.value;
+        renderApp();
+      } else if (e.target.id === "fltRosterGame2") {
+        state.rosterFilter.game2 = e.target.value;
+        renderApp();
+      } else if (e.target.id === "fltRosterSort") {
+        state.rosterFilter.sortBy = e.target.value;
+        renderApp();
       } else if (e.target.id === "shiftGameSelector") {
         state.activeGameId = Number(e.target.value);
         persistState();
         renderApp();
-      } else if (e.target.id === "rinkModeSelector") {
-        state.shifts.rinkMode = e.target.value;
-        persistState();
-        renderApp();
+      } else if (e.target.hasAttribute("data-score-game")) {
+        const gid = Number(e.target.getAttribute("data-score-game"));
+        const side = e.target.getAttribute("data-score-side");
+        const g = state.games.find(x => x.id === gid);
+        if (g) {
+          const val = Math.max(0, parseInt(e.target.value || "0", 10));
+          if (side === "brb") g.brbScore = val;
+          else g.oppScore = val;
+          if (g.status === "Scheduled") g.status = "Final";
+          g.manualOverride = true;
+          persistState();
+          renderApp();
+          showToast(`Manual score override locked (${g.brbScore}-${g.oppScore})`);
+        }
       } else if (e.target.id === "brandLogoFileInput" && activeModal && activeModal.type === "branding") {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
@@ -3275,86 +2743,115 @@
           if (activeModal.rerender) activeModal.rerender();
         };
         reader.readAsDataURL(file);
-      } else if (e.target.id === "brandCustomColorInput" && activeModal && activeModal.type === "branding") {
-        activeModal.draft.customAccent = e.target.value;
-        if (activeModal.rerender) activeModal.rerender();
       }
     });
 
     document.addEventListener("input", (e) => {
+      if (e.target.id === "fltRosterSearch") {
+        state.rosterFilter.search = e.target.value;
+        renderApp();
+        const el = document.getElementById("fltRosterSearch");
+        if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
+        return;
+      }
       if (!activeModal || activeModal.type !== "branding") return;
       if (e.target.id === "brandTitleInput") activeModal.draft.headerTitle = e.target.value;
       else if (e.target.id === "brandSubInput") activeModal.draft.headerSubtitle = e.target.value;
       else if (e.target.id === "brandCodeInput") activeModal.draft.shortCode = e.target.value.toUpperCase();
     });
 
-    // 1-Second Clock, Inactivity Auto-Lock & API Sync Countdown
-    setInterval(() => {
-      if (state.security.rankingsUnlocked && (Date.now() - state.security.lastUnlockActivityMs) > 10 * 60 * 1000) {
-        lockRankingsNow("Confidential Rankings auto-locked after 10 minutes of inactivity");
+    // Physical Keyboard Support for PIN Gate
+    document.addEventListener("keydown", (e) => {
+      if (state.activeTab !== "rankings" || state.security.rankingsUnlocked) return;
+      if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+      if (/^\d$/.test(e.key) && state.security.pinBuffer.length < 8) {
+        state.security.pinBuffer += e.key;
+        state.security.pinError = "";
         renderApp();
-      }
-
-      if (state.shifts.timerRunning) {
-        if (state.shifts.secondsRemaining > 0) {
-          state.shifts.secondsRemaining -= 1;
-          const el = document.getElementById("liveShiftTimerDisplay");
-          if (el) el.textContent = fmtClock(state.shifts.secondsRemaining);
-          if (state.shifts.secondsRemaining === 0) {
-            state.shifts.timerRunning = false;
-            playHorn();
-            renderApp();
-            showToast("2:00 Buzzer! Time to change lines.");
-          }
+      } else if (e.key === "Backspace") {
+        state.security.pinBuffer = state.security.pinBuffer.slice(0, -1);
+        renderApp();
+      } else if (e.key === "Enter") {
+        if (verifyRankingsPin(state.security.pinBuffer)) {
+          state.security.rankingsUnlocked = true;
+          state.security.pinBuffer = "";
+          state.security.pinError = "";
+          renderApp();
+        } else {
+          state.security.pinBuffer = "";
+          state.security.pinError = "Incorrect Coach PIN. Try again (Default: 2018).";
+          renderApp();
         }
       }
+    });
 
+    // Header Quick Buttons & Undo Button
+    const bindHeaderControls = () => {
+      const btnPres = document.getElementById("btnPresence");
+      if (btnPres) btnPres.onclick = openPresenceModal;
+      const btnTheme = document.getElementById("btnThemeSwitch");
+      if (btnTheme) btnTheme.onclick = openBrandingModal;
+      const badgeEl = document.getElementById("brandBadge");
+      if (badgeEl) badgeEl.onclick = openBrandingModal;
+      const titleWrap = document.getElementById("brandTitleWrap");
+      if (titleWrap) titleWrap.onclick = openBrandingModal;
+      const btnPrint = document.getElementById("btnHeaderPrint");
+      if (btnPrint) btnPrint.onclick = () => { state.activeTab = "print"; renderApp(); };
+      const undoBtn = document.getElementById("toastUndoBtn");
+      if (undoBtn) {
+        undoBtn.onclick = () => {
+          if (typeof undoCallback === "function") undoCallback();
+          const bar = document.getElementById("toastBar");
+          if (bar) bar.classList.remove("show");
+        };
+      }
+    };
+
+    // Background 1-Second Clock & Sync Countdown
+    timerInterval = setInterval(() => {
+      let dirty = false;
+      if (state.shifts.timerRunning && state.shifts.secondsRemaining > 0) {
+        state.shifts.secondsRemaining -= 1;
+        if (state.shifts.secondsRemaining === 0) {
+          state.shifts.timerRunning = false;
+          playBuzzerTone();
+          showToast(`Shift #${state.shifts.currentShift} Buzzer!`);
+        }
+        dirty = true;
+      }
       if (state.sync.secondsUntilNext > 0) {
         state.sync.secondsUntilNext -= 1;
       } else {
-        syncScoresFromApi(false);
+        state.sync.secondsUntilNext = 900;
+        state.sync.lastSynced = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        if (state.activeTab === "schedule") dirty = true;
       }
+      if (dirty) renderApp();
     }, 1000);
 
-    // -------------------------------------------------------------------------
-    // IMMEDIATE SYNCHRONOUS BOOT (Zero CDN Blocking)
-    // -------------------------------------------------------------------------
-    function bootApp() {
-      loadFromLocal();
-      renderApp();
+    // Boot Immediately
+    loadSavedState();
+    bindHeaderControls();
+    renderApp();
 
-      // Connect Cloud Real-Time Sync & Coaches Online Presence asynchronously
+    if (typeof window.__initBenchBossCloud === "function") {
       window.__onCloudConnected = () => {
         state.cloudConnected = true;
-        renderApp();
+        const mb = document.getElementById("memoryBadge");
+        if (mb) mb.textContent = "Cloud Sync: Live";
       };
-
-      setTimeout(() => {
-        if (typeof window.__initBenchBossCloud === "function") {
-          window.__initBenchBossCloud(
-            (remoteState) => {
-              if (remoteState.branding) state.branding = { ...DEFAULT_BRANDING, ...remoteState.branding };
-              if (remoteState.players) state.players = remoteState.players;
-              if (remoteState.games) state.games = remoteState.games;
-              if (remoteState.evaluations) state.evaluations = { ...INITIAL_EVALUATIONS, ...remoteState.evaluations };
-              if (remoteState.shifts) state.shifts = { ...state.shifts, ...remoteState.shifts };
-              persistState(false);
-              renderApp();
-            },
-            (activeList) => {
-              state.livePresence = activeList;
-              renderApp();
-              if (activeModal && activeModal.type === "presence") openPresenceModal();
-            }
-          );
+      window.__initBenchBossCloud(
+        (remoteState) => {
+          if (remoteState.players) state.players = remoteState.players;
+          if (remoteState.games) state.games = remoteState.games;
+          if (remoteState.branding) state.branding = { ...DEFAULT_BRANDING, ...remoteState.branding };
+          renderApp();
+        },
+        (presenceList) => {
+          state.livePresence = presenceList || [];
+          renderApp();
         }
-      }, 50);
-    }
-
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", bootApp);
-    } else {
-      bootApp();
+      );
     }
   })();
   </script>
