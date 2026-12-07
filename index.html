@@ -293,6 +293,93 @@
   .badge-blue { background: #dbeafe; color: #1e40af; }
   .badge-red { background: #fee2e2; color: #991b1b; }
 
+  .drawer {
+    background: #f8fafc;
+    border: 2px solid var(--bg-header);
+    border-radius: 12px;
+    padding: 13px;
+    margin-bottom: 14px;
+  }
+
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  .data-table th, .data-table td {
+    border: 1px solid #cbd5e1;
+    padding: 7px 8px;
+    text-align: left;
+  }
+  .data-table th {
+    background: #0f172a;
+    color: #ffffff;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  /* =========================================================================
+     SHIFTS & LIVE BENCH HERO + CHIPS
+     ========================================================================= */
+  .bench-hero {
+    background: #0b1120;
+    color: #ffffff;
+    border: 2px solid var(--accent);
+    border-radius: 12px;
+  }
+
+  .pos-chip {
+    display: inline-block;
+    border-radius: 6px;
+    padding: 3px 7px;
+    font-weight: 800;
+    font-size: 12px;
+  }
+  .pos-f { background: #dbeafe; color: #1e3a8a; border: 1px solid #93c5fd; }
+  .pos-d { background: #dcfce7; color: #14532d; border: 1px solid #86efac; }
+
+  .shift-card {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .shift-card.current {
+    background: #fefce8;
+    border: 2px solid var(--accent);
+  }
+  .shift-card.done {
+    background: #f1f5f9;
+    opacity: 0.65;
+  }
+  .shift-card.done .shift-line {
+    text-decoration: line-through;
+    color: #64748b;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #0f172a;
+    color: #ffffff;
+    border: 2px solid var(--accent);
+    padding: 9px 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 800;
+    z-index: 9999;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    white-space: nowrap;
+  }
+
   /* =========================================================================
      OFFICIAL GAME DAY / ROSTER SHEET (MATCHING PRINTED BENCH SHEET)
      ========================================================================= */
@@ -441,122 +528,114 @@
   }
 
   .sheet-status-cell {
-    text-align: center;
     font-style: italic;
-    font-weight: 700;
     font-size: 12px;
-    width: 86px;
     color: #334155;
+    text-align: center;
+    width: 82px;
   }
 
   .sheet-notes-hdr {
     background: #090d16;
     color: #facc15;
-    font-weight: 900;
     text-align: center;
-    padding: 5px;
+    font-weight: 900;
     font-size: 13px;
+    padding: 5px;
+    border-top: 2px solid #090d16;
   }
 
   .sheet-notes-body {
     background: #090d16;
     color: #ffffff;
     text-align: center;
-    padding: 8px 12px;
-    font-size: 12.5px;
-    line-height: 1.55;
-  }
-
-  /* Shifts Live Bench Banner */
-  .bench-hero {
-    background: #0f172a;
-    color: #ffffff;
-    border-radius: 14px;
-    padding: 14px;
-    margin-bottom: 14px;
-    border: 2px solid var(--accent);
-  }
-
-  .shift-card {
-    background: #ffffff;
-    border: 1px solid #cbd5e1;
-    border-radius: 10px;
-    padding: 9px 11px;
-    margin-bottom: 7px;
-    cursor: pointer;
-  }
-
-  .shift-card.current {
-    border: 2px solid var(--accent);
-    background: #fefce8;
-  }
-
-  .shift-card.done {
-    background: #f1f5f9;
-    opacity: 0.62;
-  }
-
-  .shift-card.done .shift-line {
-    text-decoration: line-through;
-    color: #64748b;
-  }
-
-  .pos-chip {
-    display: inline-block;
-    padding: 3px 8px;
-    border-radius: 6px;
     font-size: 12px;
-    font-weight: 800;
-    margin: 2px 4px 2px 0;
-  }
-  .pos-f { background: #dbeafe; color: #1e3a8a; }
-  .pos-d { background: #dcfce7; color: #14532d; }
-  .pos-ds { background: #fef08a; color: #713f12; border: 1px solid #eab308; }
-
-  .table-wrap { overflow-x: auto; }
-  table.data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-  table.data-table th {
-    background: #0f172a;
-    color: #ffffff;
-    padding: 8px;
-    text-align: left;
-    font-size: 11.5px;
-    text-transform: uppercase;
-  }
-  table.data-table td {
-    border-bottom: 1px solid #e2e8f0;
-    padding: 8px;
-  }
-
-  .drawer {
-    background: #f8fafc;
-    border: 2px solid #2563eb;
-    border-radius: 12px;
-    padding: 13px;
-    margin-bottom: 14px;
-  }
-
-  .toast {
-    position: fixed;
-    bottom: 20px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: #0f172a;
-    color: #ffffff;
-    border: 2px solid var(--accent);
-    padding: 9px 18px;
-    border-radius: 999px;
-    font-size: 13px;
-    font-weight: 800;
-    z-index: 9999;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    font-weight: 600;
+    padding: 8px 12px;
+    line-height: 1.5;
   }
 
   @media print {
+    @page {
+      size: letter portrait;
+      margin: 0.25in;
+    }
+    * {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+      color-adjust: exact !important;
+    }
     .no-print { display: none !important; }
-    body { background: #ffffff !important; }
-    .main-container { padding: 0 !important; max-width: 100% !important; }
-    .sheet-paper { border: 1.5px solid #000000 !important; box-shadow: none !important; border-radius: 0 !important; }
+    html, body {
+      background: #ffffff !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      font-size: 10.5px !important;
+      line-height: 1.2 !important;
+    }
+    .main-container {
+      padding: 0 !important;
+      margin: 0 !important;
+      max-width: 100% !important;
+    }
+    .sheet-paper {
+      border: 1.5px solid #000000 !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      margin: 0 !important;
+      page-break-inside: avoid !important;
+      break-inside: avoid !important;
+    }
+    .sheet-title-bar {
+      background-color: #090d16 !important;
+      color: #ffffff !important;
+      font-size: 13px !important;
+      padding: 4px !important;
+    }
+    .sheet-team-bar {
+      background-color: #facc15 !important;
+      color: #090d16 !important;
+      font-size: 12px !important;
+      padding: 3px !important;
+    }
+    .sheet-table {
+      font-size: 10px !important;
+    }
+    .sheet-table td, .sheet-table th {
+      padding: 2px 5px !important;
+      line-height: 1.18 !important;
+    }
+    .sheet-side-a-hdr, .sheet-side-b-hdr {
+      font-size: 12px !important;
+      padding: 3px !important;
+    }
+    .sheet-game1-a {
+      background-color: #1e3a8a !important;
+      color: #ffffff !important;
+      font-size: 10.5px !important;
+    }
+    .sheet-game1-b {
+      background-color: #b45309 !important;
+      color: #ffffff !important;
+      font-size: 10.5px !important;
+    }
+    .sheet-absent-row td {
+      background-color: #fee2e2 !important;
+      color: #991b1b !important;
+    }
+    .sheet-notes-hdr {
+      background-color: #090d16 !important;
+      color: #facc15 !important;
+      font-size: 10.5px !important;
+      padding: 3px !important;
+    }
+    .sheet-notes-body {
+      background-color: #090d16 !important;
+      color: #ffffff !important;
+      font-size: 9.8px !important;
+      padding: 4px 8px !important;
+      line-height: 1.28 !important;
+    }
   }
 </style>
 </head>
@@ -581,8 +660,8 @@
 
       <nav class="nav-tabs" id="navTabs">
         <button type="button" class="nav-tab active" data-tab="gameday">Game Day Sheet</button>
-        <button type="button" class="nav-tab" data-tab="shifts">Shifts (6/7/8)</button>
-        <button type="button" class="nav-tab" data-tab="shotscore">Shot / Score</button>
+        <button type="button" class="nav-tab" data-tab="shifts">Shifts &amp; Score</button>
+        <button type="button" class="nav-tab" data-tab="shotscore">Player Shots</button>
         <button type="button" class="nav-tab" data-tab="rankings">Rankings &amp; A/B</button>
         <button type="button" class="nav-tab" data-tab="stats">Stats (+/-)</button>
         <button type="button" class="nav-tab" data-tab="schedule">Schedule</button>
@@ -597,7 +676,7 @@
   (function() {
     "use strict";
 
-    var STORAGE_KEY = "benchboss_u9_clean_v4";
+    var STORAGE_KEY = "benchboss_u9_clean_v5";
 
     var DEFAULT_PLAYERS = [
       { id: 1,  num: 17, name: "Luka Murphy",        pos: "F", hand: "L", rank: 1,  side: "A", goalieRole: "",         present: true,  injured: false, gp: 6, goals: 4, assists: 3, shots: 12, pc: 1, mvp1: 1, mvp2: 0 },
@@ -657,13 +736,22 @@
       }
     ];
 
+    var DEFAULT_COACH_MAP = {
+      "Alex": [5],
+      "Kent": [2, 13],
+      "Andrew": [],
+      "Cory": [],
+      "Mike": [],
+      "Jason": []
+    };
+
     var state = {
       activeTab: "gameday",
       activeGameId: 1,
       players: JSON.parse(JSON.stringify(DEFAULT_PLAYERS)),
       games: JSON.parse(JSON.stringify(DEFAULT_GAMES)),
+      coachMap: JSON.parse(JSON.stringify(DEFAULT_COACH_MAP)),
       drawer: "",
-      editingPlayerId: null,
       shifts: {
         activeSet: "G1_A",
         shiftDurationSec: 90,
@@ -673,14 +761,13 @@
         timerRunning: false,
         doneShifts: {}
       },
-      events: [],
       toast: ""
     };
 
     var timerInterval = null;
 
     function esc(str) {
-      return String(str === null || str === undefined ? "" : str)
+      return String(str == null ? "" : str)
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
@@ -689,7 +776,14 @@
 
     function fmtPlayer(p) {
       if (!p) return "";
-      return p.name + " #" + p.num + " (" + p.hand + ")";
+      return p.name + " #" + p.num + (p.hand ? " (" + p.hand + ")" : "");
+    }
+
+    function formatClock(sec) {
+      var s = Math.max(0, Math.floor(sec || 0));
+      var m = Math.floor(s / 60);
+      var r = s % 60;
+      return m + ":" + (r < 10 ? "0" + r : r);
     }
 
     function getActiveGame() {
@@ -700,9 +794,9 @@
     }
 
     function getPlayerById(id) {
-      var num = Number(id);
+      var numId = Number(id);
       for (var i = 0; i < state.players.length; i++) {
-        if (state.players[i].id === num) return state.players[i];
+        if (state.players[i].id === numId) return state.players[i];
       }
       return null;
     }
@@ -725,6 +819,7 @@
           activeGameId: state.activeGameId,
           players: state.players,
           games: state.games,
+          coachMap: state.coachMap,
           shifts: {
             activeSet: state.shifts.activeSet,
             shiftDurationSec: state.shifts.shiftDurationSec,
@@ -732,8 +827,7 @@
             currentShift: state.shifts.currentShift,
             secondsRemaining: state.shifts.secondsRemaining,
             doneShifts: state.shifts.doneShifts
-          },
-          events: state.events
+          }
         }));
       } catch (e) {}
     }
@@ -747,23 +841,16 @@
         if (s.activeGameId) state.activeGameId = s.activeGameId;
         if (Array.isArray(s.players) && s.players.length) state.players = s.players;
         if (Array.isArray(s.games) && s.games.length) state.games = s.games;
+        if (s.coachMap && typeof s.coachMap === "object") state.coachMap = s.coachMap;
         if (s.shifts) {
-          state.shifts.activeSet = s.shifts.activeSet || "G1_A";
-          state.shifts.shiftDurationSec = s.shifts.shiftDurationSec || 90;
-          state.shifts.periodLengthMin = s.shifts.periodLengthMin || 24;
-          state.shifts.currentShift = s.shifts.currentShift || 1;
-          state.shifts.secondsRemaining = s.shifts.secondsRemaining || state.shifts.shiftDurationSec;
-          state.shifts.doneShifts = s.shifts.doneShifts || {};
+          if (s.shifts.activeSet) state.shifts.activeSet = s.shifts.activeSet;
+          if (s.shifts.shiftDurationSec) state.shifts.shiftDurationSec = Number(s.shifts.shiftDurationSec) || 90;
+          if (s.shifts.periodLengthMin) state.shifts.periodLengthMin = Number(s.shifts.periodLengthMin) || 24;
+          if (s.shifts.currentShift) state.shifts.currentShift = Number(s.shifts.currentShift) || 1;
+          if (typeof s.shifts.secondsRemaining === "number") state.shifts.secondsRemaining = s.shifts.secondsRemaining;
+          if (s.shifts.doneShifts) state.shifts.doneShifts = s.shifts.doneShifts;
         }
-        if (Array.isArray(s.events)) state.events = s.events;
       } catch (e) {}
-    }
-
-    function formatClock(sec) {
-      var s = Math.max(0, Number(sec) || 0);
-      var m = Math.floor(s / 60);
-      var r = s % 60;
-      return m + ":" + (r < 10 ? "0" + r : r);
     }
 
     function playBuzzer() {
@@ -775,41 +862,42 @@
         var gain = ctx.createGain();
         osc.type = "sawtooth";
         osc.frequency.setValueAtTime(220, ctx.currentTime);
-        gain.gain.setValueAtTime(0.16, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.6);
+        gain.gain.setValueAtTime(0.18, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.55);
         osc.connect(gain);
         gain.connect(ctx.destination);
         osc.start();
-        osc.stop(ctx.currentTime + 0.6);
+        osc.stop(ctx.currentTime + 0.55);
       } catch (e) {}
     }
 
-    /* =========================================================================
-       CORE LINEUP BUILDER: MAX 8 SKATERS PER SIDE, MODIFIED A/B VS BALANCED A/B
-       ========================================================================= */
+    // =========================================================================
+    // LINEUP BUILDER (STRICT MAX 8 SKATERS PER SIDE + HALF 1 & HALF 2 ROTATION)
+    // =========================================================================
     function computeGameLineups(game) {
       var absent = [];
+      var active = [];
       var goalieA = null;
       var goalieB = null;
-      var availableSkaters = [];
 
       for (var i = 0; i < state.players.length; i++) {
         var p = state.players[i];
         if (!p.present || p.injured) {
           absent.push(p);
-        } else if (p.goalieRole === "Goalie A" && !goalieA) {
-          goalieA = p;
-        } else if (p.goalieRole === "Goalie B" && !goalieB) {
-          goalieB = p;
-        } else {
-          availableSkaters.push(p);
+          continue;
         }
+        if (p.goalieRole === "Goalie A" && !goalieA) {
+          goalieA = p;
+          continue;
+        }
+        if (p.goalieRole === "Goalie B" && !goalieB) {
+          goalieB = p;
+          continue;
+        }
+        active.push(p);
       }
 
-      availableSkaters.sort(function(a, b) {
-        if (a.rank !== b.rank) return a.rank - b.rank;
-        return a.num - b.num;
-      });
+      active.sort(function(a, b) { return a.rank - b.rank || a.num - b.num; });
 
       var g1A = [];
       var g1B = [];
@@ -817,181 +905,214 @@
       var g2B = [];
 
       if (game.rosterMode === "Modified A/B") {
-        // Core A (Top 4), Rotating Mid (Next 8), Core B (Remaining)
-        var coreA = availableSkaters.slice(0, 4);
-        var mid = availableSkaters.slice(4, 12);
-        var coreB = availableSkaters.slice(12);
-
-        var midFirstHalfA = [];
-        var midFirstHalfB = [];
-        for (var m = 0; m < mid.length; m++) {
-          if (m % 2 === 0) midFirstHalfA.push(mid[m]);
-          else midFirstHalfB.push(mid[m]);
+        var coreA = [];
+        var mid = [];
+        var coreB = [];
+        for (var j = 0; j < active.length; j++) {
+          var sk = active[j];
+          if (sk.rank <= 4) coreA.push(sk);
+          else if (sk.rank <= 14) mid.push(sk);
+          else coreB.push(sk);
         }
+        var midA = [];
+        var midB = [];
+        for (var m = 0; m < mid.length; m++) {
+          if (m % 2 === 0) midA.push(mid[m]);
+          else midB.push(mid[m]);
+        }
+        g1A = coreA.concat(midA);
+        g1B = midB.concat(coreB);
 
-        g1A = coreA.concat(midFirstHalfA);
-        g1B = midFirstHalfB.concat(coreB);
-
-        // In Game 2 (Half 2), the rotating mid groups swap sides!
-        g2A = coreA.concat(midFirstHalfB);
-        g2B = midFirstHalfA.concat(coreB);
+        var swapCount = Math.floor(Math.min(midA.length, midB.length) / 2);
+        g2A = coreA.concat(midA.slice(swapCount)).concat(midB.slice(0, swapCount));
+        g2B = midB.slice(swapCount).concat(midA.slice(0, swapCount)).concat(coreB);
       } else {
-        // Balanced A/B or Full-Ice: uses each player's assigned Side A / Side B
-        for (var s = 0; s < availableSkaters.length; s++) {
-          if (availableSkaters[s].side === "B") g1B.push(availableSkaters[s]);
-          else g1A.push(availableSkaters[s]);
+        for (var k = 0; k < active.length; k++) {
+          if (active[k].side === "B") g1B.push(active[k]);
+          else g1A.push(active[k]);
         }
         g2A = g1A.slice();
         g2B = g1B.slice();
       }
 
-      // Strictly cap at NO MORE THAN 8 skaters per side
-      function enforceMax8(listA, listB) {
+      // Strictly cap at max 8 skaters per side
+      function balanceCap(arrA, arrB) {
         var overflow = [];
-        while (listA.length > 8) overflow.push(listA.pop());
-        while (listB.length > 8) overflow.push(listB.pop());
-        while (overflow.length > 0 && listA.length < 8) listA.push(overflow.shift());
-        while (overflow.length > 0 && listB.length < 8) listB.push(overflow.shift());
+        while (arrA.length > 8) overflow.push(arrA.pop());
+        while (arrB.length > 8) overflow.push(arrB.pop());
+        while (overflow.length > 0 && arrA.length < 8) arrA.push(overflow.shift());
+        while (overflow.length > 0 && arrB.length < 8) arrB.push(overflow.shift());
       }
-      enforceMax8(g1A, g1B);
-      enforceMax8(g2A, g2B);
+      balanceCap(g1A, g1B);
+      balanceCap(g2A, g2B);
+
+      // In Half 2, Goalie A & Goalie B skate out on their bench if room (<8 skaters)
+      if (goalieA && g2A.length < 8) g2A.splice(Math.min(2, g2A.length), 0, goalieA);
+      if (goalieB && g2B.length < 8) g2B.splice(Math.min(4, g2B.length), 0, goalieB);
 
       return {
         absent: absent,
         goalieA: goalieA,
         goalieB: goalieB,
-        g1A: g1A,
-        g1B: g1B,
-        g2A: g2A,
-        g2B: g2B
+        g1A: g1A.slice(0, 8),
+        g1B: g1B.slice(0, 8),
+        g2A: g2A.slice(0, 8),
+        g2B: g2B.slice(0, 8)
       };
     }
 
-    /* =========================================================================
-       DYNAMIC 6 / 7 / 8 SKATER BENCH ROTATION ENGINE (F1 Dog, F2 Fox, D1 Hawk, D2 Rhino)
-       ========================================================================= */
+    // =========================================================================
+    // HOCKEY CANADA U9 EQUAL-POSITION ROTATION ENGINE (8, 7, OR 6 SKATERS)
+    // Guarantees equal F1(Dog)/F2(Fox) and D1(Hawk)/D2(Rhino) shifts per skater
+    // =========================================================================
     function getShiftConfig() {
-      var dur = Math.max(15, Number(state.shifts.shiftDurationSec) || 90);
-      var per = Math.max(5, Number(state.shifts.periodLengthMin) || 24);
-      var perHalf = Math.max(1, Math.round((per * 60) / dur));
+      var dur = Math.max(15, Math.min(600, Number(state.shifts.shiftDurationSec) || 90));
+      var perMin = Math.max(5, Math.min(90, Number(state.shifts.periodLengthMin) || 24));
+      var shiftsPerHalf = Math.max(1, Math.floor((perMin * 60) / dur));
       return {
         shiftDurationSec: dur,
-        periodLengthMin: per,
-        shiftsPerHalf: perHalf,
-        totalShifts: perHalf * 2
+        periodLengthMin: perMin,
+        shiftsPerHalf: shiftsPerHalf,
+        totalShifts: shiftsPerHalf * 2
       };
     }
+
+    var HC_8_SKATER_MATRIX = [
+      [0, 1, 2, 3], [4, 5, 6, 7], [0, 1, 2, 3], [4, 5, 6, 7],
+      [2, 3, 0, 1], [6, 7, 4, 5], [2, 3, 0, 1], [6, 7, 4, 5],
+      [0, 2, 1, 3], [4, 6, 5, 7], [0, 2, 1, 3], [4, 6, 5, 7],
+      [1, 3, 0, 2], [5, 7, 4, 6], [1, 3, 0, 2], [5, 7, 4, 6]
+    ];
+
+    var HC_7_SKATER_MATRIX = [
+      [0, 1, 2, 3],
+      [4, 5, 6, 0],
+      [1, 2, 3, 4],
+      [5, 6, 0, 1],
+      [2, 3, 4, 5],
+      [6, 0, 1, 2],
+      [3, 4, 5, 6]
+    ];
+
+    var HC_6_SKATER_MATRIX = [
+      [0, 1, 2, 3],
+      [4, 5, 0, 1],
+      [2, 3, 4, 5]
+    ];
 
     function getShiftLineupForSet(shiftNum, setCode) {
       var game = getActiveGame();
-      var lineups = computeGameLineups(game);
-      var cfg = getShiftConfig();
-      var half = shiftNum <= cfg.shiftsPerHalf ? 1 : 2;
-      var idx = shiftNum - 1;
-
+      var lu = computeGameLineups(game);
       var roster = [];
       var goalie = null;
-      var setLabel = "";
+      var setLabel = "Game 1 (Half 1) • Side A";
 
-      if (setCode === "G1_A") { roster = lineups.g1A; goalie = lineups.goalieA; setLabel = "Game 1 (Half 1) • Side A"; }
-      else if (setCode === "G1_B") { roster = lineups.g1B; goalie = lineups.goalieB; setLabel = "Game 1 (Half 1) • Side B"; }
-      else if (setCode === "G2_A") { roster = lineups.g2A; goalie = lineups.goalieA; setLabel = "Game 2 (Half 2) • Side A"; }
-      else { roster = lineups.g2B; goalie = lineups.goalieB; setLabel = "Game 2 (Half 2) • Side B"; }
+      if (setCode === "G1_A") { roster = lu.g1A; goalie = lu.goalieA; setLabel = "Game 1 (Half 1) • Side A"; }
+      else if (setCode === "G1_B") { roster = lu.g1B; goalie = lu.goalieB; setLabel = "Game 1 (Half 1) • Side B"; }
+      else if (setCode === "G2_A") { roster = lu.g2A; goalie = lu.goalieA; setLabel = "Game 2 (Half 2) • Side A"; }
+      else { roster = lu.g2B; goalie = lu.goalieB; setLabel = "Game 2 (Half 2) • Side B"; }
 
       var n = roster.length;
+      var idx = Math.max(0, (shiftNum || 1) - 1);
       if (n === 0) {
-        return { onIce: [], bench: [], goalie: goalie, half: half, setLabel: setLabel, count: 0, note: "No active skaters" };
+        return { setLabel: setLabel, goalie: goalie, count: 0, onIce: [], bench: [], note: "No active skaters" };
       }
 
-      var onIce = [];
-      var note = "";
+      var slots = [];
+      var note = "8-Skater Equal F/D Matrix (16 F / 16 D)";
 
-      if (n === 6) {
-        // 6-Skater Double-Shift Cycle (3-shift pattern)
-        var c6 = idx % 3;
-        var map6 = c6 === 0 ? [0, 1, 2, 3] : (c6 === 1 ? [4, 5, 0, 1] : [2, 3, 4, 5]);
-        onIce = [
-          { player: roster[map6[0]], role: "F1 (Dog)" },
-          { player: roster[map6[1]], role: "F2 (Fox)" },
-          { player: roster[map6[2]], role: "D1 (Hawk)" },
-          { player: roster[map6[3]], role: "D2 (Rhino)" }
-        ];
-        note = "6-Skater Bench: F1 & F2 double-shift to D next";
+      if (n >= 8) {
+        var pat8 = HC_8_SKATER_MATRIX[idx % HC_8_SKATER_MATRIX.length];
+        slots = [roster[pat8[0]], roster[pat8[1]], roster[pat8[2]], roster[pat8[3]]];
+        note = "8-Skater Equal Matrix (Exact 50% F / 50% D)";
       } else if (n === 7) {
-        // 7-Skater Continuous Rotation (1 player double-shifts each shift)
-        var b7 = (3 * idx) % 7;
-        onIce = [
-          { player: roster[(b7 + 1) % 7], role: "F1 (Dog)" },
-          { player: roster[b7 % 7], role: "F2 (Fox)" },
-          { player: roster[(b7 + 2) % 7], role: "D1 (Hawk)" },
-          { player: roster[(b7 + 3) % 7], role: "D2 (Rhino)" }
-        ];
-        note = "7-Skater Bench: D2 (" + onIce[3].player.name.split(" ")[0] + ") double-shifts to F2 next";
+        var pat7 = HC_7_SKATER_MATRIX[idx % HC_7_SKATER_MATRIX.length];
+        slots = [roster[pat7[0]], roster[pat7[1]], roster[pat7[2]], roster[pat7[3]]];
+        note = "7-Skater Equal F/D Rotation (" + slots[3].name.split(" ")[0] + " D2 -> F2 next)";
+      } else if (n === 6) {
+        var pat6 = HC_6_SKATER_MATRIX[idx % HC_6_SKATER_MATRIX.length];
+        slots = [roster[pat6[0]], roster[pat6[1]], roster[pat6[2]], roster[pat6[3]]];
+        note = "6-Skater Equal F/D Double-Shift (F1/F2 -> D1/D2 next)";
       } else {
-        // Standard 8-Skater Line 1 / Line 2 Rotation (or fewer if <6)
-        var b8 = (4 * idx) % n;
-        var roles = ["F1 (Dog)", "F2 (Fox)", "D1 (Hawk)", "D2 (Rhino)"];
         for (var k = 0; k < Math.min(4, n); k++) {
-          var pl = roster[(b8 + k) % n];
-          var rLabel = roles[k];
-          if (half === 2 && k < 2 && pl.pos === "D") rLabel += " • U9 D→F";
-          onIce.push({ player: pl, role: rLabel });
+          slots.push(roster[(idx * 2 + k) % n]);
         }
-        note = n + "-Skater Bench: Equal 2-Line Rotation";
+        note = n + "-Skater Equal F/D Rotation";
       }
 
+      var roleNames = ["F1 (Dog)", "F2 (Fox)", "D1 (Hawk)", "D2 (Rhino)"];
+      var onIce = [];
       var onIceIds = {};
-      for (var x = 0; x < onIce.length; x++) onIceIds[onIce[x].player.id] = true;
-      var bench = [];
-      for (var y = 0; y < roster.length; y++) {
-        if (!onIceIds[roster[y].id]) bench.push(roster[y]);
+      for (var s = 0; s < slots.length; s++) {
+        if (slots[s]) {
+          onIce.push({ role: roleNames[s], player: slots[s] });
+          onIceIds[slots[s].id] = true;
+        }
       }
 
-      return { onIce: onIce, bench: bench, goalie: goalie, half: half, setLabel: setLabel, count: n, note: note };
+      var bench = roster.filter(function(p) { return !onIceIds[p.id]; });
+      return { setLabel: setLabel, goalie: goalie, count: n, onIce: onIce, bench: bench, note: note };
+    }
+
+    function computeEqualPositionBalance(setCode, totalShifts) {
+      var game = getActiveGame();
+      var lu = computeGameLineups(game);
+      var roster = setCode === "G1_A" ? lu.g1A : (setCode === "G1_B" ? lu.g1B : (setCode === "G2_A" ? lu.g2A : lu.g2B));
+      var map = {};
+      for (var i = 0; i < roster.length; i++) {
+        map[roster[i].id] = { player: roster[i], f: 0, d: 0, total: 0 };
+      }
+      for (var s = 1; s <= totalShifts; s++) {
+        var inf = getShiftLineupForSet(s, setCode);
+        for (var o = 0; o < inf.onIce.length; o++) {
+          var slot = inf.onIce[o];
+          if (!map[slot.player.id]) continue;
+          if (slot.role.indexOf("F") === 0) map[slot.player.id].f += 1;
+          else map[slot.player.id].d += 1;
+          map[slot.player.id].total += 1;
+        }
+      }
+      return roster.map(function(p) { return map[p.id]; });
     }
 
     /* =========================================================================
-       TAB 1: GAME DAY SHEET (EXACT MATCH TO YOUR PRINTED BENCH SHEET + CONTROLS)
+       TAB 1: GAME DAY SHEET (BUILDER + PRINTABLE 1-PAGE BENCH SHEET)
        ========================================================================= */
     function renderGameDayTab() {
       var game = getActiveGame();
       var lu = computeGameLineups(game);
-      var maxRowsG1 = Math.max(8, lu.g1A.length, lu.g1B.length);
-      var maxRowsG2 = Math.max(8, lu.g2A.length, lu.g2B.length);
 
       var inG2A = {};
       var inG2B = {};
       for (var i = 0; i < lu.g2A.length; i++) inG2A[lu.g2A[i].id] = true;
       for (var j = 0; j < lu.g2B.length; j++) inG2B[lu.g2B[j].id] = true;
 
-      var html = "";
+      var maxRowsG1 = Math.max(8, lu.g1A.length, lu.g1B.length);
+      var maxRowsG2 = Math.max(8, lu.g2A.length, lu.g2B.length);
+
+      var html = '';
 
       // Top Coach Builder Controls (Hidden when printing)
       html += '<div class="card no-print">';
       html += '  <div class="card-header">';
-      html += '    <div><h2 class="card-title">Step 1: Set Up Game Sheet &amp; Load Teams</h2><p class="card-sub">Edit details below or tap + New Game Sheet — updates the printable sheet immediately</p></div>';
+      html += '    <div><h2 class="card-title">Step 1: Set Up Game Sheet &amp; Load Teams</h2><p class="card-sub">Edit details below or tap + Create New Game Sheet — updates the 1-page printable sheet immediately</p></div>';
       html += '    <div class="toolbar">';
       html += '      <button type="button" class="btn btn-primary btn-sm" data-action="toggle-drawer" data-drawer="newgame">+ Create New Game Sheet</button>';
-      html += '      <button type="button" class="btn btn-blue btn-sm" data-action="toggle-drawer" data-drawer="roster">Quick Attendance / Injury / Goalies</button>';
+      html += '      <button type="button" class="btn btn-blue btn-sm" data-action="toggle-drawer" data-drawer="roster">Attendance / Injury / Goalies</button>';
+      html += '      <button type="button" class="btn btn-success btn-sm" data-action="toggle-drawer" data-drawer="coachmap">Coaches &amp; Kid Map</button>';
       html += '      <button type="button" class="btn btn-sm" data-action="do-print">Print Sheet</button>';
       html += '    </div>';
       html += '  </div>';
 
       html += '  <div class="form-grid">';
       html += '    <div><label class="field-label">Select Game Sheet</label><select class="select" id="gdSelectGame">';
-      for (var g = 0; g < state.games.length; g++) {
-        var gm = state.games[g];
-        html += '<option value="' + gm.id + '"' + (gm.id === game.id ? ' selected' : '') + '>' + esc(gm.date + " — vs " + gm.homeTeam) + '</option>';
+      for (var gIdx = 0; gIdx < state.games.length; gIdx++) {
+        var gm = state.games[gIdx];
+        html += '<option value="' + gm.id + '"' + (gm.id === game.id ? ' selected' : '') + '>' + esc(gm.date + " • " + gm.homeTeam + " vs " + gm.visitorTeam) + '</option>';
       }
       html += '    </select></div>';
-      html += '    <div><label class="field-label">Format</label><select class="select" id="gdFormat">';
-      html += '      <option value="Half-Ice"' + (game.format === "Half-Ice" ? ' selected' : '') + '>Half-Ice (2 Sides A &amp; B)</option>';
-      html += '      <option value="Full-Ice"' + (game.format === "Full-Ice" ? ' selected' : '') + '>Full-Ice</option>';
-      html += '    </select></div>';
-      html += '    <div><label class="field-label">Roster Mode (Load Teams)</label><select class="select" id="gdRosterMode">';
-      html += '      <option value="Modified A/B"' + (game.rosterMode === "Modified A/B" ? ' selected' : '') + '>Modified A/B (Half 1 &amp; Half 2 Swap)</option>';
-      html += '      <option value="Balanced A/B"' + (game.rosterMode === "Balanced A/B" ? ' selected' : '') + '>Balanced A/B (Fixed Sides)</option>';
-      html += '    </select></div>';
+      html += '    <div><label class="field-label">Format</label><select class="select" id="gdFormat"><option value="Half-Ice"' + (game.format === "Half-Ice" ? " selected" : "") + '>Half-Ice (U9)</option><option value="Cross-Ice"' + (game.format === "Cross-Ice" ? " selected" : "") + '>Cross-Ice</option><option value="Full-Ice"' + (game.format === "Full-Ice" ? " selected" : "") + '>Full-Ice</option></select></div>';
+      html += '    <div><label class="field-label">Roster Mode</label><select class="select" id="gdRosterMode"><option value="Modified A/B"' + (game.rosterMode === "Modified A/B" ? " selected" : "") + '>Modified A/B</option><option value="Balanced A/B"' + (game.rosterMode === "Balanced A/B" ? " selected" : "") + '>Balanced A/B</option></select></div>';
       html += '    <div><label class="field-label">Side A Bench Coaches</label><input type="text" class="input" id="gdCoachA" value="' + esc(game.sideACoaches) + '"></div>';
       html += '    <div><label class="field-label">Side B Bench Coaches</label><input type="text" class="input" id="gdCoachB" value="' + esc(game.sideBCoaches) + '"></div>';
       html += '  </div>';
@@ -1005,20 +1126,20 @@
       html += '  </div>';
       html += '</div>';
 
-      // New Game Drawer
+      // Create New Game Sheet Drawer
       if (state.drawer === "newgame") {
         html += '<div class="drawer no-print">';
-        html += '  <div class="card-header"><h3 class="card-title">Create New Game Day Sheet</h3><button type="button" class="btn btn-sm" data-action="close-drawer">Close</button></div>';
+        html += '  <div class="card-header"><h3 class="card-title">+ Create New Game Day Sheet</h3><button type="button" class="btn btn-sm" data-action="close-drawer">Close</button></div>';
         html += '  <div class="form-grid">';
         html += '    <div><label class="field-label">Date</label><input type="text" class="input" id="ngDate" value="Saturday, December 19, 2026"></div>';
         html += '    <div><label class="field-label">Time</label><input type="text" class="input" id="ngTime" value="10:45 AM"></div>';
         html += '    <div><label class="field-label">Arena</label><input type="text" class="input" id="ngArena" value="Bow River"></div>';
-        html += '    <div><label class="field-label">Home Team</label><input type="text" class="input" id="ngHome" placeholder="e.g. NWW Warriors 1 White"></div>';
-        html += '    <div><label class="field-label">Visitor Team</label><input type="text" class="input" id="ngVisitor" value="Bow River Bruins 1 Black"></div>';
-        html += '    <div><label class="field-label">Format</label><select class="select" id="ngFormat"><option value="Half-Ice">Half-Ice</option><option value="Full-Ice">Full-Ice</option></select></div>';
+        html += '    <div><label class="field-label">Home Team</label><input type="text" class="input" id="ngHome" value="Bow River Bruins 1 Black"></div>';
+        html += '    <div><label class="field-label">Visitor Team</label><input type="text" class="input" id="ngVisitor" value="NWW Warriors 1 White"></div>';
+        html += '    <div><label class="field-label">Format</label><select class="select" id="ngFormat"><option value="Half-Ice">Half-Ice</option><option value="Cross-Ice">Cross-Ice</option><option value="Full-Ice">Full-Ice</option></select></div>';
         html += '    <div><label class="field-label">Roster Mode</label><select class="select" id="ngMode"><option value="Modified A/B">Modified A/B</option><option value="Balanced A/B">Balanced A/B</option></select></div>';
         html += '  </div>';
-        html += '  <button type="button" class="btn btn-success" id="btnSaveNewGame">Create &amp; Load Game Sheet</button>';
+        html += '  <button type="button" class="btn btn-success" id="btnSaveNewGame">Save &amp; Load Game Day Sheet</button>';
         html += '</div>';
       }
 
@@ -1046,7 +1167,49 @@
         html += '</div>';
       }
 
-      // THE OFFICIAL GAME DAY / ROSTER SHEET (Exact visual layout from your photo)
+      // Coach-to-Kid Mapping Drawer so every coach stays on their own kid's bench
+      if (state.drawer === "coachmap") {
+        html += '<div class="drawer no-print">';
+        html += '  <div class="card-header"><div><h3 class="card-title">Coaches &amp; Kid Mapping (Keep Coaches on Their Kid\'s Side)</h3><p class="card-sub">Link each coach to their skater(s) and tap Auto-Align to place coaches on their kid\'s bench (Side A or Side B)</p></div><button type="button" class="btn btn-sm" data-action="close-drawer">Done</button></div>';
+        var coachNames = Object.keys(state.coachMap);
+        for (var cmIdx = 0; cmIdx < coachNames.length; cmIdx++) {
+          var cName = coachNames[cmIdx];
+          var kidIds = state.coachMap[cName] || [];
+          var kidBadges = [];
+          for (var ki = 0; ki < kidIds.length; ki++) {
+            var kp = getPlayerById(kidIds[ki]);
+            if (kp) {
+              var onA = lu.g1A.some(function(x) { return x.id === kp.id; }) || (lu.goalieA && lu.goalieA.id === kp.id);
+              var onB = lu.g1B.some(function(x) { return x.id === kp.id; }) || (lu.goalieB && lu.goalieB.id === kp.id);
+              var sideTag = onA ? "Side A" : (onB ? "Side B" : "Absent");
+              kidBadges.push(fmtPlayer(kp) + " [" + sideTag + "]");
+            }
+          }
+          html += '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:7px 10px;background:#ffffff;border:1px solid #cbd5e1;border-radius:8px;margin-bottom:6px;">';
+          html += '  <div><strong>Coach ' + esc(cName) + '</strong> &rarr; <span class="badge badge-blue">' + (kidBadges.length ? esc(kidBadges.join(", ")) : "No kid linked") + '</span></div>';
+          html += '  <div class="toolbar">';
+          html += '    <select class="select" style="width:auto;min-height:30px;padding:2px 6px;font-size:12px;" data-coach-kid-select="' + esc(cName) + '"><option value="">+ Link Skater...</option>';
+          for (var spIdx = 0; spIdx < state.players.length; spIdx++) {
+            var spObj = state.players[spIdx];
+            html += '<option value="' + spObj.id + '">' + esc(fmtPlayer(spObj)) + '</option>';
+          }
+          html += '    </select>';
+          if (kidIds.length > 0) {
+            html += '  <button type="button" class="btn btn-sm" data-action="clear-coach-kids" data-coach="' + esc(cName) + '">Unlink</button>';
+          }
+          html += '    <button type="button" class="btn btn-sm btn-danger" data-action="remove-coach" data-coach="' + esc(cName) + '">Remove</button>';
+          html += '  </div>';
+          html += '</div>';
+        }
+        html += '  <div class="toolbar" style="margin-top:8px;">';
+        html += '    <input type="text" class="input" id="inpAddCoachName" placeholder="New coach name..." style="max-width:210px;">';
+        html += '    <button type="button" class="btn btn-sm" id="btnAddCoachEntry">+ Add Coach</button>';
+        html += '    <button type="button" class="btn btn-primary btn-sm" id="btnAutoAlignCoaches">Auto-Align Coaches to Kids\' Sides</button>';
+        html += '  </div>';
+        html += '</div>';
+      }
+
+      // THE OFFICIAL GAME DAY / ROSTER SHEET
       var absentText = lu.absent.length ? lu.absent.map(fmtPlayer).join(", ") : "None";
 
       html += '<div class="sheet-paper">';
@@ -1072,7 +1235,6 @@
       html += '    </tr>';
       html += '  </table>';
 
-      // Side A & Side B 6-column table
       html += '  <table class="sheet-table" style="border-top:none;">';
       html += '    <tr>';
       html += '      <th colspan="3" class="sheet-side-a-hdr">SIDE A (Left Side - Parents View) &bull; ' + lu.g1A.length + '/8 Skaters</th>';
@@ -1087,7 +1249,6 @@
       html += '      <td class="sheet-goalie-b">Goalie:</td><td colspan="2" class="sheet-goalie-b">' + esc(lu.goalieB ? fmtPlayer(lu.goalieB) : "Unassigned") + '</td>';
       html += '    </tr>';
 
-      // GAME 1 (Half 1) — Starting Lineup
       html += '    <tr>';
       html += '      <td colspan="3" class="sheet-game1-a">GAME 1 (Half 1) &mdash; Starting Lineup (' + lu.g1A.length + ' Skaters)</td>';
       html += '      <td colspan="3" class="sheet-game1-b">GAME 1 (Half 1) &mdash; Starting Lineup (' + lu.g1B.length + ' Skaters)</td>';
@@ -1110,7 +1271,6 @@
         html += '    </tr>';
       }
 
-      // GAME 2 (Half 2) — Rotated Lineup
       html += '    <tr>';
       html += '      <td colspan="3" class="sheet-game1-a">GAME 2 (Half 2) &mdash; Rotated Lineup (' + lu.g2A.length + ' Skaters)</td>';
       html += '      <td colspan="3" class="sheet-game1-b">GAME 2 (Half 2) &mdash; Rotated Lineup (' + lu.g2B.length + ' Skaters)</td>';
@@ -1143,11 +1303,9 @@
       html += '    </tr>';
       html += '  </table>';
 
-      // Game Notes / Tactics Banner
       html += '  <div class="sheet-notes-hdr">Game Notes / Tactics</div>';
       html += '  <div class="sheet-notes-body">' + esc(game.notes).replace(/\n/g, "<br>") + '</div>';
 
-      // Running Score A & Running Score B
       html += '  <table class="sheet-table">';
       html += '    <tr>';
       html += '      <th colspan="3" style="text-align:center;color:#1d4ed8;background:#f8fafc;">Running Score A</th>';
@@ -1184,7 +1342,6 @@
       html += '  </table>';
       html += '</div>';
 
-      // Editable Notes Box below sheet (hidden on print)
       html += '<div class="card no-print">';
       html += '  <label class="field-label">Edit Game Notes / Tactics (Prints in dark banner above)</label>';
       html += '  <textarea class="textarea" id="gdNotes" rows="3">' + esc(game.notes) + '</textarea>';
@@ -1194,9 +1351,11 @@
     }
 
     /* =========================================================================
-       TAB 2: SHIFTS (AUTO-ADJUSTS FOR 6, 7, OR 8 SKATERS + F1 DOG, F2 FOX, D1 HAWK, D2 RHINO)
+       TAB 2: SHIFTS & LIVE SCORE (EQUAL F/D MATRIX + MOBILE ROW LIST + RESTORE)
        ========================================================================= */
     function renderShiftsTab() {
+      var game = getActiveGame();
+      var lu = computeGameLineups(game);
       var cfg = getShiftConfig();
       var activeSet = state.shifts.activeSet || "G1_A";
       var curShift = Math.min(Math.max(1, state.shifts.currentShift), cfg.totalShifts);
@@ -1204,32 +1363,160 @@
       var nextNum = curShift < cfg.totalShifts ? curShift + 1 : 1;
       var nextInfo = getShiftLineupForSet(nextNum, activeSet);
 
+      var isSideB = activeSet.indexOf("_B") !== -1;
+      var isHalf2 = activeSet.indexOf("G2_") === 0;
+      var usField = isSideB ? (isHalf2 ? "scoreB_h2_us" : "scoreB_h1_us") : (isHalf2 ? "scoreA_h2_us" : "scoreA_h1_us");
+      var oppField = isSideB ? (isHalf2 ? "scoreB_h2_opp" : "scoreB_h1_opp") : (isHalf2 ? "scoreA_h2_opp" : "scoreA_h1_opp");
+
+      var injuredPlayers = state.players.filter(function(p) { return p.present && p.injured; });
+      var currentBenchList = activeSet === "G1_A" ? lu.g1A : (activeSet === "G1_B" ? lu.g1B : (activeSet === "G2_A" ? lu.g2A : lu.g2B));
+
       var sets = [
-        { code: "G1_A", label: "Game 1 • Side A" },
-        { code: "G1_B", label: "Game 1 • Side B" },
-        { code: "G2_A", label: "Game 2 • Side A" },
-        { code: "G2_B", label: "Game 2 • Side B" }
+        { code: "G1_A", label: "G1 • Side A" },
+        { code: "G1_B", label: "G1 • Side B" },
+        { code: "G2_A", label: "G2 • Side A" },
+        { code: "G2_B", label: "G2 • Side B" }
       ];
 
       var html = '';
-      html += '<div class="bench-hero">';
-      html += '  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">';
+
+      // 1. Compact Mobile Bench Header + Clock + Next Shift Button
+      html += '<div class="bench-hero" style="padding:11px 12px;margin-bottom:10px;">';
+      html += '  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">';
       html += '    <div>';
-      html += '      <span class="badge badge-move">' + esc(info.setLabel) + ' &bull; ' + info.count + ' Active Skaters</span>';
-      html += '      <h2 style="margin:4px 0 0;font-size:21px;font-weight:900;">Shift #' + curShift + ' of ' + cfg.totalShifts + ' &bull; <span class="tabular-nums" style="color:var(--accent);">' + formatClock(state.shifts.secondsRemaining) + '</span></h2>';
+      html += '      <div style="font-size:11px;font-weight:800;color:#cbd5e1;text-transform:uppercase;">' + esc(info.setLabel) + ' &bull; ' + info.count + ' Skaters &bull; G: ' + (info.goalie ? '#' + info.goalie.num : 'TBD') + '</div>';
+      html += '      <div style="font-size:20px;font-weight:900;line-height:1.15;">Shift #' + curShift + '/' + cfg.totalShifts + ' &bull; <span class="tabular-nums" style="color:var(--accent);">' + formatClock(state.shifts.secondsRemaining) + '</span></div>';
       html += '    </div>';
       html += '    <div class="toolbar">';
-      html += '      <button type="button" class="btn btn-primary btn-sm" data-action="toggle-timer">' + (state.shifts.timerRunning ? "Pause Clock" : "Start Clock") + '</button>';
-      html += '      <button type="button" class="btn btn-sm" data-action="reset-timer">Reset ' + formatClock(cfg.shiftDurationSec) + '</button>';
-      html += '      <button type="button" class="btn btn-success btn-sm" data-action="next-shift">Next Shift &rarr;</button>';
+      html += '      <button type="button" class="btn btn-primary btn-sm" data-action="toggle-timer">' + (state.shifts.timerRunning ? "Pause" : "Start") + '</button>';
+      html += '      <button type="button" class="btn btn-sm" data-action="reset-timer">Reset</button>';
+      html += '      <button type="button" class="btn btn-success" data-action="next-shift" style="font-weight:900;">Next Shift &rarr;</button>';
       html += '    </div>';
       html += '  </div>';
 
-      // Custom Shift Buzzer & Period Length
-      html += '  <div style="margin-top:10px;padding:8px 10px;background:#1e293b;border-radius:9px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;">';
+      html += '  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:9px;">';
+      for (var s = 0; s < sets.length; s++) {
+        var st = sets[s];
+        var isSel = activeSet === st.code;
+        html += '<button type="button" data-action="set-active-shift-set" data-set="' + st.code + '" style="padding:6px 4px;border-radius:7px;border:2px solid ' + (isSel ? 'var(--accent)' : '#334155') + ';background:' + (isSel ? 'var(--accent)' : '#1e293b') + ';color:' + (isSel ? '#0f172a' : '#ffffff') + ';font-weight:900;font-size:12px;">' + esc(st.label) + '</button>';
+      }
+      html += '  </div>';
+      html += '</div>';
+
+      // 2. Single-Glance Mobile Row List (ON ICE NOW -> NEXT SHIFT -> BENCH / INJURED)
+      html += '<div class="card" style="padding:10px 12px;margin-bottom:10px;">';
+      html += '  <div style="padding:8px 10px;background:#fefce8;border:2px solid var(--accent);border-radius:9px;margin-bottom:7px;">';
+      html += '    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">';
+      html += '      <span style="font-size:11px;font-weight:900;color:#854d0e;text-transform:uppercase;">ON ICE NOW &bull; SHIFT #' + curShift + '</span>';
+      html += '      <span style="font-size:11px;font-weight:800;color:#475569;">' + esc(info.note) + '</span>';
+      html += '    </div>';
+      html += '    <div style="display:flex;flex-wrap:wrap;gap:5px;">';
+      for (var o = 0; o < info.onIce.length; o++) {
+        var slot = info.onIce[o];
+        var isDef = slot.role.indexOf("D") === 0;
+        html += '<span class="pos-chip ' + (isDef ? 'pos-d' : 'pos-f') + '" style="font-size:13px;padding:4px 8px;">' + esc(slot.role) + ': #' + slot.player.num + ' ' + esc(slot.player.name.split(" ")[0]) + '</span>';
+      }
+      html += '    </div>';
+      html += '  </div>';
+
+      html += '  <div style="padding:8px 10px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:9px;margin-bottom:7px;">';
+      html += '    <div style="font-size:11px;font-weight:900;color:#1d4ed8;text-transform:uppercase;margin-bottom:4px;">NEXT SHIFT #' + nextNum + ' (Line up: Dog &rarr; Fox &rarr; Hawk &rarr; Rhino)</div>';
+      html += '    <div style="display:flex;flex-wrap:wrap;gap:5px;">';
+      for (var nx = 0; nx < nextInfo.onIce.length; nx++) {
+        var nslot = nextInfo.onIce[nx];
+        html += '<span class="pos-chip" style="background:#ffffff;border:1px solid #94a3b8;color:#0f172a;font-size:12.5px;">' + esc(nslot.role) + ': #' + nslot.player.num + ' ' + esc(nslot.player.name.split(" ")[0]) + '</span>';
+      }
+      html += '    </div>';
+      html += '  </div>';
+
+      // Active Bench & Injured/Out Quick Toggle Row (1-tap Out & 1-tap Restore)
+      html += '  <div style="padding-top:4px;">';
+      html += '    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">';
+      html += '      <span style="font-size:11px;font-weight:800;color:#475569;text-transform:uppercase;">Tap Player to Mark Out / Restore (' + info.count + ' Active)</span>';
+      if (injuredPlayers.length > 0) {
+        html += '    <button type="button" class="btn btn-success btn-sm" data-action="restore-all-injured">Restore All Out (' + injuredPlayers.length + ')</button>';
+      }
+      html += '    </div>';
       html += '    <div class="toolbar">';
-      html += '      <label style="font-size:12px;font-weight:700;">Shift Buzzer (sec): <input type="number" id="shDurInp" min="15" max="600" step="5" value="' + cfg.shiftDurationSec + '" style="width:66px;padding:3px 6px;border-radius:6px;border:1px solid #475569;background:#0f172a;color:#fde047;font-weight:800;"></label>';
-      html += '      <label style="font-size:12px;font-weight:700;">Period Length (min): <input type="number" id="shPerInp" min="5" max="90" step="1" value="' + cfg.periodLengthMin + '" style="width:62px;padding:3px 6px;border-radius:6px;border:1px solid #475569;background:#0f172a;color:#fde047;font-weight:800;"></label>';
+      for (var b = 0; b < currentBenchList.length; b++) {
+        var bp = currentBenchList[b];
+        html += '<button type="button" class="btn btn-sm" data-action="toggle-injured" data-id="' + bp.id + '">#' + bp.num + ' ' + esc(bp.name.split(" ")[0]) + ' (Out)</button>';
+      }
+      for (var inj = 0; inj < injuredPlayers.length; inj++) {
+        var ip = injuredPlayers[inj];
+        html += '<button type="button" class="btn btn-danger btn-sm" data-action="toggle-injured" data-id="' + ip.id + '">#' + ip.num + ' ' + esc(ip.name.split(" ")[0]) + ' (OUT &bull; Tap Restore)</button>';
+      }
+      html += '    </div>';
+      html += '  </div>';
+      html += '</div>';
+
+      // 3. Built-In Live Score & Shot Counter
+      html += '<div class="card" style="padding:10px 12px;margin-bottom:10px;">';
+      html += '  <div style="font-size:11px;font-weight:900;color:#475569;text-transform:uppercase;margin-bottom:6px;">Live Score &amp; Shots &bull; ' + (isSideB ? 'Side B' : 'Side A') + ' (' + (isHalf2 ? 'Game 2 / Half 2' : 'Game 1 / Half 1') + ')</div>';
+      html += '  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">';
+      html += '    <div style="background:#eff6ff;border:1px solid #93c5fd;border-radius:8px;padding:7px 9px;display:flex;justify-content:space-between;align-items:center;">';
+      html += '      <strong style="font-size:13px;color:#1d4ed8;">Bruins</strong>';
+      html += '      <div class="stepper"><button type="button" class="step-btn" data-action="game-score-step" data-field="' + usField + '" data-delta="-1">&minus;</button><strong style="font-size:17px;min-width:22px;text-align:center;">' + (game[usField] || 0) + '</strong><button type="button" class="step-btn" data-action="game-score-step" data-field="' + usField + '" data-delta="1">+</button></div>';
+      html += '    </div>';
+      html += '    <div style="background:#fff7ed;border:1px solid #fdba74;border-radius:8px;padding:7px 9px;display:flex;justify-content:space-between;align-items:center;">';
+      html += '      <strong style="font-size:13px;color:#c2410c;">Visitors</strong>';
+      html += '      <div class="stepper"><button type="button" class="step-btn" data-action="game-score-step" data-field="' + oppField + '" data-delta="-1">&minus;</button><strong style="font-size:17px;min-width:22px;text-align:center;">' + (game[oppField] || 0) + '</strong><button type="button" class="step-btn" data-action="game-score-step" data-field="' + oppField + '" data-delta="1">+</button></div>';
+      html += '    </div>';
+      html += '  </div>';
+      html += '  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">';
+      html += '    <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:6px 9px;display:flex;justify-content:space-between;align-items:center;">';
+      html += '      <span style="font-size:12px;font-weight:800;">Bruins SOG</span>';
+      html += '      <div class="stepper"><button type="button" class="step-btn" data-action="game-score-step" data-field="sogUs" data-delta="-1">&minus;</button><strong style="min-width:22px;text-align:center;">' + (game.sogUs || 0) + '</strong><button type="button" class="step-btn" data-action="game-score-step" data-field="sogUs" data-delta="1">+</button></div>';
+      html += '    </div>';
+      html += '    <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:6px 9px;display:flex;justify-content:space-between;align-items:center;">';
+      html += '      <span style="font-size:12px;font-weight:800;">Opp SOG</span>';
+      html += '      <div class="stepper"><button type="button" class="step-btn" data-action="game-score-step" data-field="sogOpp" data-delta="-1">&minus;</button><strong style="min-width:22px;text-align:center;">' + (game.sogOpp || 0) + '</strong><button type="button" class="step-btn" data-action="game-score-step" data-field="sogOpp" data-delta="1">+</button></div>';
+      html += '    </div>';
+      html += '  </div>';
+      html += '</div>';
+
+      // 4. Compact Row List of All Shifts
+      html += '<div class="card" style="padding:10px 12px;margin-bottom:10px;">';
+      html += '  <div style="font-size:13px;font-weight:900;margin-bottom:6px;">All ' + cfg.totalShifts + ' Shifts &mdash; Tap Row to Jump</div>';
+      for (var shIdx = 1; shIdx <= cfg.totalShifts; shIdx++) {
+        var rowInf = getShiftLineupForSet(shIdx, activeSet);
+        var halfIdx = (shIdx - 1) % cfg.shiftsPerHalf;
+        var startSec = (cfg.periodLengthMin * 60) - (halfIdx * cfg.shiftDurationSec);
+        var isCur = shIdx === curShift;
+        var isDone = !!state.shifts.doneShifts[activeSet + "_" + shIdx];
+        var lineTxt = rowInf.onIce.map(function(oi) {
+          return oi.role.split(" ")[0] + ":#" + oi.player.num + " " + oi.player.name.split(" ")[0];
+        }).join("  |  ");
+
+        html += '<div class="shift-card ' + (isCur ? 'current' : (isDone ? 'done' : '')) + '" data-action="jump-shift" data-shift="' + shIdx + '" style="padding:7px 9px;margin-bottom:5px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px;">';
+        html += '  <strong style="font-size:12.5px;min-width:74px;">#' + shIdx + ' (' + formatClock(startSec) + ')</strong>';
+        html += '  <span class="shift-line" style="font-size:12px;font-weight:700;">' + esc(lineTxt) + '</span>';
+        html += '</div>';
+      }
+      html += '</div>';
+
+      // 4b. Equal F / D Position Fairness Verification Summary
+      var eqStats = computeEqualPositionBalance(activeSet, cfg.totalShifts);
+      html += '<div class="card" style="padding:10px 12px;margin-bottom:10px;">';
+      html += '  <div style="font-size:12px;font-weight:900;margin-bottom:6px;text-transform:uppercase;color:#15803d;">Equal Position &amp; Ice-Time Proof (' + cfg.totalShifts + ' Shifts)</div>';
+      html += '  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:5px;">';
+      for (var eq = 0; eq < eqStats.length; eq++) {
+        var item = eqStats[eq];
+        html += '<div style="padding:5px 8px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:7px;font-size:11.5px;display:flex;justify-content:space-between;align-items:center;">';
+        html += '  <strong>#' + item.player.num + ' ' + esc(item.player.name.split(" ")[0]) + '</strong>';
+        html += '  <span class="badge badge-stay">' + item.f + 'F / ' + item.d + 'D (' + item.total + ')</span>';
+        html += '</div>';
+      }
+      html += '  </div>';
+      html += '</div>';
+
+      // 5. Custom Buzzer & Period Length Settings
+      html += '<div class="card" style="padding:10px 12px;">';
+      html += '  <div style="font-size:12px;font-weight:800;margin-bottom:6px;">Buzzer &amp; Period Length Settings</div>';
+      html += '  <div class="toolbar" style="justify-content:space-between;">';
+      html += '    <div class="toolbar">';
+      html += '      <label style="font-size:12px;font-weight:700;">Buzzer (sec): <input type="number" id="shDurInp" min="15" max="600" step="5" value="' + cfg.shiftDurationSec + '" style="width:62px;padding:4px 6px;border-radius:6px;border:1px solid #94a3b8;font-weight:800;"></label>';
+      html += '      <label style="font-size:12px;font-weight:700;">Period (min): <input type="number" id="shPerInp" min="5" max="90" step="1" value="' + cfg.periodLengthMin + '" style="width:58px;padding:4px 6px;border-radius:6px;border:1px solid #94a3b8;font-weight:800;"></label>';
       html += '    </div>';
       html += '    <div class="toolbar">';
       html += '      <button type="button" class="btn btn-sm" data-action="preset-clock" data-sec="90" data-min="24">90s / 24m</button>';
@@ -1237,91 +1524,6 @@
       html += '      <button type="button" class="btn btn-sm" data-action="preset-clock" data-sec="90" data-min="15">90s / 15m</button>';
       html += '    </div>';
       html += '  </div>';
-
-      // 4 Roster Set Switcher (2 Games x 2 Sides)
-      html += '  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px;">';
-      for (var s = 0; s < sets.length; s++) {
-        var st = sets[s];
-        var stInf = getShiftLineupForSet(1, st.code);
-        var isSel = activeSet === st.code;
-        html += '<button type="button" data-action="set-active-shift-set" data-set="' + st.code + '" style="text-align:left;padding:8px 10px;border-radius:9px;border:2px solid ' + (isSel ? 'var(--accent)' : '#334155') + ';background:' + (isSel ? 'rgba(234,179,8,0.18)' : '#1e293b') + ';color:#ffffff;">';
-        html += '  <div style="font-weight:900;font-size:12.5px;color:' + (isSel ? 'var(--accent)' : '#ffffff') + ';">' + esc(st.label) + '</div>';
-        html += '  <div style="font-size:11px;color:#cbd5e1;">' + stInf.count + ' Skaters &bull; G: ' + (stInf.goalie ? '#' + stInf.goalie.num : 'TBD') + '</div>';
-        html += '</button>';
-      }
-      html += '  </div>';
-      html += '</div>';
-
-      // On-the-fly Injury / Absence Adjuster for Active Bench
-      var game = getActiveGame();
-      var lu = computeGameLineups(game);
-      var currentBenchList = activeSet === "G1_A" ? lu.g1A : (activeSet === "G1_B" ? lu.g1B : (activeSet === "G2_A" ? lu.g2A : lu.g2B));
-      html += '<div class="card">';
-      html += '  <div class="card-header">';
-      html += '    <div><h3 class="card-title">On-The-Fly Bench Adjuster (' + info.count + ' Active Skaters)</h3><p class="card-sub">' + esc(info.note) + ' — tap any player to mark Injured/Out (automatically recalculates 8 &rarr; 7 &rarr; 6 rotation)</p></div>';
-      html += '    <button type="button" class="btn btn-sm btn-blue" data-action="toggle-drawer" data-drawer="roster">Restore / Edit Full Roster</button>';
-      html += '  </div>';
-      html += '  <div class="toolbar">';
-      for (var b = 0; b < currentBenchList.length; b++) {
-        var bp = currentBenchList[b];
-        html += '<button type="button" class="btn btn-sm" data-action="toggle-injured" data-id="' + bp.id + '">#' + bp.num + ' ' + esc(bp.name.split(" ")[0]) + ' (Mark Out)</button>';
-      }
-      html += '  </div>';
-      html += '</div>';
-
-      // On Ice Now vs On Deck Next Shift
-      html += '<div class="grid-2">';
-      html += '  <div class="card" style="border:2px solid var(--accent);">';
-      html += '    <span class="badge badge-stay">ON ICE NOW &mdash; SHIFT #' + curShift + '</span>';
-      html += '    <p class="card-sub" style="margin-top:4px;">Goalie: <strong>' + (info.goalie ? esc(fmtPlayer(info.goalie)) : 'TBD') + '</strong> &bull; Bench: ' + (info.bench.map(function(x) { return "#" + x.num + " " + x.name.split(" ")[0]; }).join(", ") || "None") + '</p>';
-      html += '    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">';
-      for (var o = 0; o < info.onIce.length; o++) {
-        var slot = info.onIce[o];
-        html += '<div style="background:#fefce8;border:1px solid #fde047;border-radius:9px;padding:9px;">';
-        html += '  <div style="font-size:11px;font-weight:900;color:#854d0e;">' + esc(slot.role) + '</div>';
-        html += '  <div style="font-size:15px;font-weight:900;margin-top:2px;">#' + slot.player.num + ' ' + esc(slot.player.name) + '</div>';
-        html += '</div>';
-      }
-      html += '    </div>';
-      html += '  </div>';
-
-      html += '  <div class="card" style="background:#f8fafc;border:2px dashed #94a3b8;">';
-      html += '    <span class="badge badge-blue">ON DECK &mdash; NEXT SHIFT #' + nextNum + '</span>';
-      html += '    <p class="card-sub" style="margin-top:4px;">Line up at bench gate: <strong>Dog &rarr; Fox &rarr; Hawk &rarr; Rhino</strong></p>';
-      html += '    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">';
-      for (var nx = 0; nx < nextInfo.onIce.length; nx++) {
-        var nslot = nextInfo.onIce[nx];
-        html += '<div style="background:#ffffff;border:1px solid #cbd5e1;border-radius:9px;padding:9px;">';
-        html += '  <div style="font-size:11px;font-weight:900;color:#475569;">' + esc(nslot.role) + '</div>';
-        html += '  <div style="font-size:14px;font-weight:800;margin-top:2px;">#' + nslot.player.num + ' ' + esc(nslot.player.name) + '</div>';
-        html += '</div>';
-      }
-      html += '    </div>';
-      html += '  </div>';
-      html += '</div>';
-
-      // Full Shift List
-      html += '<div class="card"><h3 class="card-title" style="margin-bottom:8px;">Full ' + cfg.totalShifts + '-Shift Rotation (' + esc(info.setLabel) + ')</h3>';
-      for (var shIdx = 1; shIdx <= cfg.totalShifts; shIdx++) {
-        var rowInf = getShiftLineupForSet(shIdx, activeSet);
-        var halfIdx = (shIdx - 1) % cfg.shiftsPerHalf;
-        var startSec = (cfg.periodLengthMin * 60) - (halfIdx * cfg.shiftDurationSec);
-        var isCur = shIdx === curShift;
-        var isDone = !!state.shifts.doneShifts[activeSet + "_" + shIdx];
-        html += '<div class="shift-card ' + (isCur ? 'current' : (isDone ? 'done' : '')) + '" data-action="jump-shift" data-shift="' + shIdx + '">';
-        html += '  <div style="display:flex;justify-content:space-between;font-weight:900;font-size:13px;margin-bottom:4px;">';
-        html += '    <span>Shift #' + shIdx + ' (Half ' + rowInf.half + ')</span>';
-        html += '    <span>Clock: ' + formatClock(startSec) + '</span>';
-        html += '  </div>';
-        html += '  <div class="shift-line">';
-        for (var rItem = 0; rItem < rowInf.onIce.length; rItem++) {
-          var oi = rowInf.onIce[rItem];
-          var isDef = oi.role.indexOf("D") === 0;
-          html += '<span class="pos-chip ' + (isDef ? 'pos-d' : 'pos-f') + '">' + esc(oi.role.split(" ")[0]) + ': #' + oi.player.num + ' ' + esc(oi.player.name.split(" ")[0]) + '</span>';
-        }
-        html += '  </div>';
-        html += '</div>';
-      }
       html += '</div>';
 
       return html;
@@ -1343,7 +1545,6 @@
       html += '  </div>';
 
       html += '  <div class="grid-2">';
-      // Side A Running Score Box
       html += '    <div style="background:#eff6ff;border:2px solid #93c5fd;border-radius:12px;padding:12px;">';
       html += '      <h3 style="margin:0 0 8px;color:#1d4ed8;font-size:15px;">Running Score A</h3>';
       html += '      <div class="toolbar" style="justify-content:space-between;margin-bottom:8px;"><strong>Game 1 (Half) — Bruins:</strong><div class="stepper"><button type="button" class="step-btn" data-action="game-score-step" data-field="scoreA_h1_us" data-delta="-1">&minus;</button><strong style="min-width:24px;text-align:center;">' + (game.scoreA_h1_us || 0) + '</strong><button type="button" class="step-btn" data-action="game-score-step" data-field="scoreA_h1_us" data-delta="1">+</button></div></div>';
@@ -1352,7 +1553,6 @@
       html += '      <div class="toolbar" style="justify-content:space-between;"><strong>Game 2 (Half) — Visitors:</strong><div class="stepper"><button type="button" class="step-btn" data-action="game-score-step" data-field="scoreA_h2_opp" data-delta="-1">&minus;</button><strong style="min-width:24px;text-align:center;">' + (game.scoreA_h2_opp || 0) + '</strong><button type="button" class="step-btn" data-action="game-score-step" data-field="scoreA_h2_opp" data-delta="1">+</button></div></div>';
       html += '    </div>';
 
-      // Side B Running Score Box
       html += '    <div style="background:#fff7ed;border:2px solid #fdba74;border-radius:12px;padding:12px;">';
       html += '      <h3 style="margin:0 0 8px;color:#c2410c;font-size:15px;">Running Score B</h3>';
       html += '      <div class="toolbar" style="justify-content:space-between;margin-bottom:8px;"><strong>Game 1 (Half) — Bruins:</strong><div class="stepper"><button type="button" class="step-btn" data-action="game-score-step" data-field="scoreB_h1_us" data-delta="-1">&minus;</button><strong style="min-width:24px;text-align:center;">' + (game.scoreB_h1_us || 0) + '</strong><button type="button" class="step-btn" data-action="game-score-step" data-field="scoreB_h1_us" data-delta="1">+</button></div></div>';
@@ -1362,14 +1562,12 @@
       html += '    </div>';
       html += '  </div>';
 
-      // Team Shots on Goal (+ / -)
       html += '  <div style="margin-top:12px;padding:10px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-around;">';
       html += '    <div class="toolbar"><strong>Bruins Shots on Goal (SOG):</strong><div class="stepper"><button type="button" class="step-btn" data-action="game-score-step" data-field="sogUs" data-delta="-1">&minus;</button><strong style="min-width:28px;text-align:center;">' + (game.sogUs || 0) + '</strong><button type="button" class="step-btn" data-action="game-score-step" data-field="sogUs" data-delta="1">+</button></div></div>';
       html += '    <div class="toolbar"><strong>Opponent Shots on Goal (SOG):</strong><div class="stepper"><button type="button" class="step-btn" data-action="game-score-step" data-field="sogOpp" data-delta="-1">&minus;</button><strong style="min-width:28px;text-align:center;">' + (game.sogOpp || 0) + '</strong><button type="button" class="step-btn" data-action="game-score-step" data-field="sogOpp" data-delta="1">+</button></div></div>';
       html += '  </div>';
       html += '</div>';
 
-      // Player Goals, Assists & Shots (+ / -)
       html += '<div class="card">';
       html += '  <h3 class="card-title" style="margin-bottom:8px;">Individual Player Goals, Assists &amp; Shots (+ / &minus; Adjustment)</h3>';
       html += '  <div class="table-wrap"><table class="data-table"><thead><tr><th>#</th><th>Player</th><th>Goals (+ / &minus;)</th><th>Assists (+ / &minus;)</th><th>Points</th><th>Shots (+ / &minus;)</th></tr></thead><tbody>';
@@ -1472,7 +1670,7 @@
     }
 
     /* =========================================================================
-       TAB 6: SCHEDULE (MANUAL GAME MANAGEMENT — NO BROKEN API)
+       TAB 6: SCHEDULE (MANUAL GAME MANAGEMENT)
        ========================================================================= */
     function renderScheduleTab() {
       var html = '<div class="card">';
@@ -1508,7 +1706,6 @@
       html += '    <button type="button" class="btn btn-primary" data-action="do-print">Print / Save PDF</button>';
       html += '  </div>';
       html += '</div>';
-      // Reuse the exact Game Day sheet layout cleanly
       var full = renderGameDayTab();
       var idx = full.indexOf('<div class="sheet-paper">');
       if (idx !== -1) {
@@ -1583,6 +1780,25 @@
         render();
         return;
       }
+      if (action === "clear-coach-kids") {
+        var cClear = actEl.getAttribute("data-coach");
+        if (cClear && state.coachMap[cClear]) {
+          state.coachMap[cClear] = [];
+          saveState();
+          render();
+        }
+        return;
+      }
+      if (action === "remove-coach") {
+        var cRem = actEl.getAttribute("data-coach");
+        if (cRem && Object.prototype.hasOwnProperty.call(state.coachMap, cRem)) {
+          delete state.coachMap[cRem];
+          saveState();
+          render();
+          showToast("Removed Coach " + cRem);
+        }
+        return;
+      }
       if (action === "do-print") {
         window.print();
         return;
@@ -1602,8 +1818,17 @@
           p2.injured = !p2.injured;
           saveState();
           render();
-          showToast(p2.name + (p2.injured ? " marked Injured/Out — rotation recalculated" : " cleared to play"));
+          showToast(p2.name + (p2.injured ? " marked Out — rotation recalculated" : " restored to bench rotation"));
         }
+        return;
+      }
+      if (action === "restore-all-injured") {
+        for (var ri = 0; ri < state.players.length; ri++) {
+          state.players[ri].injured = false;
+        }
+        saveState();
+        render();
+        showToast("All injured/out players restored to rotation");
         return;
       }
       if (action === "toggle-side") {
@@ -1731,8 +1956,47 @@
       }
     });
 
-    // Save New Game Sheet & Add Player clicks
+    // Save New Game Sheet, Coaches & Add Player clicks
     document.addEventListener("click", function(e) {
+      if (e.target && e.target.id === "btnAddCoachEntry") {
+        var cInp = document.getElementById("inpAddCoachName");
+        var cVal = cInp ? cInp.value.trim() : "";
+        if (!cVal) return;
+        if (!state.coachMap[cVal]) state.coachMap[cVal] = [];
+        saveState();
+        render();
+        showToast("Added Coach " + cVal);
+        return;
+      }
+      if (e.target && e.target.id === "btnAutoAlignCoaches") {
+        var curGame = getActiveGame();
+        var curLu = computeGameLineups(curGame);
+        var sideAList = [];
+        var sideBList = [];
+        var allCoaches = Object.keys(state.coachMap);
+        for (var ci = 0; ci < allCoaches.length; ci++) {
+          var cn = allCoaches[ci];
+          var kids = state.coachMap[cn] || [];
+          var targetSide = "A";
+          for (var kj = 0; kj < kids.length; kj++) {
+            var kidObj = getPlayerById(kids[kj]);
+            if (!kidObj) continue;
+            var isSideB = curLu.g1B.some(function(x) { return x.id === kidObj.id; }) || (curLu.goalieB && curLu.goalieB.id === kidObj.id);
+            if (isSideB) {
+              targetSide = "B";
+              break;
+            }
+          }
+          if (targetSide === "B") sideBList.push(cn);
+          else sideAList.push(cn);
+        }
+        if (sideAList.length) curGame.sideACoaches = "Coach " + sideAList.join(" / ");
+        if (sideBList.length) curGame.sideBCoaches = "Coach " + sideBList.join(" / ");
+        saveState();
+        render();
+        showToast("Aligned coaches with their kids' sides!");
+        return;
+      }
       if (e.target && e.target.id === "btnSaveNewGame") {
         var nextId = state.games.reduce(function(m, g) { return Math.max(m, g.id); }, 0) + 1;
         var cur = getActiveGame();
@@ -1798,15 +2062,28 @@
       else if (id === "gdVisitor") { game.visitorTeam = e.target.value; saveState(); render(); }
       else if (id === "gdNotes") { game.notes = e.target.value; saveState(); render(); }
       else if (id === "shDurInp") {
-        var s = Math.max(15, Number(e.target.value) || 90);
-        state.shifts.shiftDurationSec = s;
-        state.shifts.secondsRemaining = s;
+        var newDur = Math.max(15, Math.min(600, Number(e.target.value) || 90));
+        state.shifts.shiftDurationSec = newDur;
+        state.shifts.secondsRemaining = newDur;
         saveState();
         render();
       } else if (id === "shPerInp") {
-        state.shifts.periodLengthMin = Math.max(5, Number(e.target.value) || 24);
+        var newPer = Math.max(5, Math.min(90, Number(e.target.value) || 24));
+        state.shifts.periodLengthMin = newPer;
         saveState();
         render();
+      } else if (e.target.hasAttribute("data-coach-kid-select")) {
+        var coachKey = e.target.getAttribute("data-coach-kid-select");
+        var chosenKidId = Number(e.target.value);
+        if (coachKey && chosenKidId) {
+          if (!Array.isArray(state.coachMap[coachKey])) state.coachMap[coachKey] = [];
+          if (state.coachMap[coachKey].indexOf(chosenKidId) === -1) {
+            state.coachMap[coachKey].push(chosenKidId);
+          }
+          saveState();
+          render();
+          showToast("Linked Coach " + coachKey + " to skater");
+        }
       } else if (e.target.hasAttribute("data-goalie-player")) {
         var pid = Number(e.target.getAttribute("data-goalie-player"));
         var role = e.target.value;
