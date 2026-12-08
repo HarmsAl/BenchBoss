@@ -1428,36 +1428,54 @@
     var usSog = isSideB ? sc.sideBSogUs : sc.sideASogUs;
     var oppGoals = isSideB ? sc.sideBGoalsOpp : sc.sideAGoalsOpp;
     var oppSog = isSideB ? sc.sideBSogOpp : sc.sideASogOpp;
-    var svPct = oppSog > 0 ? Math.round(((oppSog - oppGoals) / oppSog) * 100) + "%" : "100%";
+    var goalieSaves = Math.max(0, oppSog - oppGoals);
+    var svPct = oppSog > 0 ? Math.round((goalieSaves / oppSog) * 100) + "%" : "100%";
 
-    html += '<div class="scoreboard">';
-    html += '  <div class="score-team">';
+    html += '<div class="scoreboard" style="grid-template-columns:1fr auto 1fr;gap:12px;padding:12px 14px;">';
+    html += '  <div class="score-team" style="background:rgba(255,255,255,0.06);border-radius:10px;padding:8px;">';
     html += '    <div class="score-label">SIDE ' + sideKey + ' &bull; US</div>';
     html += '    <div class="score-num">' + usGoals + '</div>';
-    html += '    <div class="score-sog">SOG: ' + usSog + '</div>';
-    html += '    <div class="toolbar" style="justify-content:center;margin:5px 0 0;gap:4px;">';
-    html += '      <button type="button" class="btn btn-sm btn-success" data-action="quick-score" data-bench="' + sideKey + '" data-side="Us" data-type="Goal" data-delta="1">+G</button>';
-    html += '      <button type="button" class="btn btn-sm" data-action="quick-score" data-bench="' + sideKey + '" data-side="Us" data-type="Goal" data-delta="-1">-G</button>';
-    html += '      <button type="button" class="btn btn-sm" data-action="quick-score" data-bench="' + sideKey + '" data-side="Us" data-type="SOG" data-delta="1">+SOG</button>';
+    html += '    <div class="toolbar" style="justify-content:center;margin:4px 0;gap:5px;">';
+    html += '      <button type="button" class="btn btn-sm" data-action="quick-score" data-bench="' + sideKey + '" data-side="Us" data-type="Goal" data-delta="-1" style="min-width:34px;">&minus;</button>';
+    html += '      <span style="font-size:11px;font-weight:800;min-width:44px;">GOALS</span>';
+    html += '      <button type="button" class="btn btn-sm btn-success" data-action="quick-score" data-bench="' + sideKey + '" data-side="Us" data-type="Goal" data-delta="1" style="min-width:34px;">+</button>';
+    html += '    </div>';
+    html += '    <div class="toolbar" style="justify-content:center;margin:4px 0 0;gap:5px;">';
+    html += '      <button type="button" class="btn btn-sm" data-action="quick-score" data-bench="' + sideKey + '" data-side="Us" data-type="SOG" data-delta="-1" style="min-width:34px;">&minus;</button>';
+    html += '      <span style="font-size:11px;font-weight:800;color:#93c5fd;min-width:44px;">SOG: ' + usSog + '</span>';
+    html += '      <button type="button" class="btn btn-sm btn-primary" data-action="quick-score" data-bench="' + sideKey + '" data-side="Us" data-type="SOG" data-delta="1" style="min-width:34px;">+</button>';
     html += '    </div>';
     html += '  </div>';
-    html += '  <div style="text-align:center;font-weight:800;font-size:12px;">';
-    html += '    <div class="toolbar" style="justify-content:center;margin:0 0 5px;gap:4px;">';
-    html += '      <button type="button" class="btn btn-sm ' + (!isSideB ? "btn-accent" : "") + '" data-action="set-bench-side" data-side="A">Side A Score</button>';
-    html += '      <button type="button" class="btn btn-sm ' + (isSideB ? "btn-accent" : "") + '" data-action="set-bench-side" data-side="B">Side B Score</button>';
+
+    html += '  <div style="text-align:center;font-weight:800;font-size:12px;display:flex;flex-direction:column;justify-content:space-between;gap:6px;">';
+    html += '    <div class="toolbar" style="justify-content:center;margin:0;gap:4px;">';
+    html += '      <button type="button" class="btn btn-sm ' + (!isSideB ? "btn-accent" : "") + '" data-action="set-bench-side" data-side="A">Side A</button>';
+    html += '      <button type="button" class="btn btn-sm ' + (isSideB ? "btn-accent" : "") + '" data-action="set-bench-side" data-side="B">Side B</button>';
     html += '    </div>';
-    html += '    <span style="color:#fde047;">G: ' + esc(gName) + '</span><br>';
-    html += '    <span style="color:#86efac;">Saves: ' + Math.max(0, oppSog - oppGoals) + '/' + oppSog + ' (' + svPct + ')</span><br>';
-    html += '    <span style="color:#cbd5e1;font-size:11px;">Game Sheet Total: ' + sc.bruinsGoals + ' - ' + sc.oppGoals + '</span>';
+    html += '    <div>';
+    html += '      <div style="color:#fde047;font-size:13px;">G: ' + esc(gName) + '</div>';
+    html += '      <div style="color:#86efac;font-size:13px;">Saves: ' + goalieSaves + ' (' + svPct + ')</div>';
+    html += '    </div>';
+    html += '    <div class="toolbar" style="justify-content:center;margin:0;gap:5px;">';
+    html += '      <button type="button" class="btn btn-sm" data-action="quick-score" data-bench="' + sideKey + '" data-side="Opponent" data-type="Save" data-delta="-1" style="min-width:34px;">&minus;</button>';
+    html += '      <span style="font-size:11px;font-weight:800;color:#86efac;">SAVES</span>';
+    html += '      <button type="button" class="btn btn-sm btn-success" data-action="quick-score" data-bench="' + sideKey + '" data-side="Opponent" data-type="Save" data-delta="1" style="min-width:34px;">+</button>';
+    html += '    </div>';
+    html += '    <div style="color:#cbd5e1;font-size:11px;">Game Total: ' + sc.bruinsGoals + ' &ndash; ' + sc.oppGoals + '</div>';
     html += '  </div>';
-    html += '  <div class="score-team">';
+
+    html += '  <div class="score-team" style="background:rgba(255,255,255,0.06);border-radius:10px;padding:8px;">';
     html += '    <div class="score-label">SIDE ' + sideKey + ' &bull; OPP</div>';
     html += '    <div class="score-num">' + oppGoals + '</div>';
-    html += '    <div class="score-sog">Shots on G: ' + oppSog + '</div>';
-    html += '    <div class="toolbar" style="justify-content:center;margin:5px 0 0;gap:4px;">';
-    html += '      <button type="button" class="btn btn-sm btn-danger" data-action="quick-score" data-bench="' + sideKey + '" data-side="Opponent" data-type="Goal" data-delta="1">+GA</button>';
-    html += '      <button type="button" class="btn btn-sm btn-primary" data-action="quick-score" data-bench="' + sideKey + '" data-side="Opponent" data-type="SOG" data-delta="1">+Save</button>';
-    html += '      <button type="button" class="btn btn-sm" data-action="quick-score" data-bench="' + sideKey + '" data-side="Opponent" data-type="SOG" data-delta="-1">-1</button>';
+    html += '    <div class="toolbar" style="justify-content:center;margin:4px 0;gap:5px;">';
+    html += '      <button type="button" class="btn btn-sm" data-action="quick-score" data-bench="' + sideKey + '" data-side="Opponent" data-type="Goal" data-delta="-1" style="min-width:34px;">&minus;</button>';
+    html += '      <span style="font-size:11px;font-weight:800;min-width:44px;">GOALS</span>';
+    html += '      <button type="button" class="btn btn-sm btn-danger" data-action="quick-score" data-bench="' + sideKey + '" data-side="Opponent" data-type="Goal" data-delta="1" style="min-width:34px;">+</button>';
+    html += '    </div>';
+    html += '    <div class="toolbar" style="justify-content:center;margin:4px 0 0;gap:5px;">';
+    html += '      <button type="button" class="btn btn-sm" data-action="quick-score" data-bench="' + sideKey + '" data-side="Opponent" data-type="SOG" data-delta="-1" style="min-width:34px;">&minus;</button>';
+    html += '      <span style="font-size:11px;font-weight:800;color:#93c5fd;min-width:44px;">SOG: ' + oppSog + '</span>';
+    html += '      <button type="button" class="btn btn-sm btn-primary" data-action="quick-score" data-bench="' + sideKey + '" data-side="Opponent" data-type="SOG" data-delta="1" style="min-width:34px;">+</button>';
     html += '    </div>';
     html += '  </div>';
     html += '</div>';
@@ -1626,20 +1644,52 @@
     // Dual Simultaneous Goalie & Game Scoreboards
     var gAName = sides.goalieA ? formatPlayer(sides.goalieA) : "Goalie A (TBD)";
     var gBName = sides.goalieB ? formatPlayer(sides.goalieB) : "Goalie B (TBD)";
-    var svA = sc.sideASogOpp > 0 ? Math.round(((sc.sideASogOpp - sc.sideAGoalsOpp) / sc.sideASogOpp) * 100) + "%" : "100%";
-    var svB = sc.sideBSogOpp > 0 ? Math.round(((sc.sideBSogOpp - sc.sideBGoalsOpp) / sc.sideBSogOpp) * 100) + "%" : "100%";
+    var savesA = Math.max(0, sc.sideASogOpp - sc.sideAGoalsOpp);
+    var savesB = Math.max(0, sc.sideBSogOpp - sc.sideBGoalsOpp);
+    var svA = sc.sideASogOpp > 0 ? Math.round((savesA / sc.sideASogOpp) * 100) + "%" : "100%";
+    var svB = sc.sideBSogOpp > 0 ? Math.round((savesB / sc.sideBSogOpp) * 100) + "%" : "100%";
 
     html += '<div class="grid-2" style="margin-bottom:12px;">';
-    html += '  <div class="scoreboard" style="margin-bottom:0;border:2px solid ' + (shotSide === "A" ? "var(--brand-accent)" : "#334155") + ';">';
-    html += '    <div class="score-team"><div class="score-label">SIDE A &bull; US</div><div class="score-num">' + sc.sideAGoalsUs + '</div><div class="score-sog">SOG: ' + sc.sideASogUs + '</div></div>';
-    html += '    <div style="text-align:center;font-weight:800;font-size:12px;"><span class="badge badge-catchup">SIDE A GAME</span><br><span style="color:#fde047;">' + esc(gAName) + '</span><br><span style="color:#86efac;">Saves: ' + Math.max(0, sc.sideASogOpp - sc.sideAGoalsOpp) + '/' + sc.sideASogOpp + ' (' + svA + ')</span></div>';
-    html += '    <div class="score-team"><div class="score-label">SIDE A &bull; OPP</div><div class="score-num">' + sc.sideAGoalsOpp + '</div><div class="score-sog">Shots on G: ' + sc.sideASogOpp + '</div></div>';
+    html += '  <div class="scoreboard" style="margin-bottom:0;border:2px solid ' + (shotSide === "A" ? "var(--brand-accent)" : "#334155") + ';padding:10px 12px;">';
+    html += '    <div class="score-team">';
+    html += '      <div class="score-label">SIDE A &bull; US</div>';
+    html += '      <div class="score-num">' + sc.sideAGoalsUs + '</div>';
+    html += '      <div class="toolbar" style="justify-content:center;margin:3px 0;gap:4px;"><button type="button" class="btn btn-sm" data-action="quick-score" data-bench="A" data-side="Us" data-type="Goal" data-delta="-1">&minus;</button><span style="font-size:10px;font-weight:800;">G</span><button type="button" class="btn btn-sm btn-success" data-action="quick-score" data-bench="A" data-side="Us" data-type="Goal" data-delta="1">+</button></div>';
+    html += '      <div class="toolbar" style="justify-content:center;margin:3px 0 0;gap:4px;"><button type="button" class="btn btn-sm" data-action="quick-score" data-bench="A" data-side="Us" data-type="SOG" data-delta="-1">&minus;</button><span style="font-size:10px;font-weight:800;color:#93c5fd;">SOG ' + sc.sideASogUs + '</span><button type="button" class="btn btn-sm btn-primary" data-action="quick-score" data-bench="A" data-side="Us" data-type="SOG" data-delta="1">+</button></div>';
+    html += '    </div>';
+    html += '    <div style="text-align:center;font-weight:800;font-size:12px;">';
+    html += '      <span class="badge badge-catchup">SIDE A</span><br>';
+    html += '      <span style="color:#fde047;">' + esc(gAName) + '</span><br>';
+    html += '      <span style="color:#86efac;">Saves: ' + savesA + ' (' + svA + ')</span>';
+    html += '      <div class="toolbar" style="justify-content:center;margin:4px 0 0;gap:4px;"><button type="button" class="btn btn-sm" data-action="quick-score" data-bench="A" data-side="Opponent" data-type="Save" data-delta="-1">&minus;</button><span style="font-size:10px;font-weight:800;color:#86efac;">SV</span><button type="button" class="btn btn-sm btn-success" data-action="quick-score" data-bench="A" data-side="Opponent" data-type="Save" data-delta="1">+</button></div>';
+    html += '    </div>';
+    html += '    <div class="score-team">';
+    html += '      <div class="score-label">SIDE A &bull; OPP</div>';
+    html += '      <div class="score-num">' + sc.sideAGoalsOpp + '</div>';
+    html += '      <div class="toolbar" style="justify-content:center;margin:3px 0;gap:4px;"><button type="button" class="btn btn-sm" data-action="quick-score" data-bench="A" data-side="Opponent" data-type="Goal" data-delta="-1">&minus;</button><span style="font-size:10px;font-weight:800;">G</span><button type="button" class="btn btn-sm btn-danger" data-action="quick-score" data-bench="A" data-side="Opponent" data-type="Goal" data-delta="1">+</button></div>';
+    html += '      <div class="toolbar" style="justify-content:center;margin:3px 0 0;gap:4px;"><button type="button" class="btn btn-sm" data-action="quick-score" data-bench="A" data-side="Opponent" data-type="SOG" data-delta="-1">&minus;</button><span style="font-size:10px;font-weight:800;color:#93c5fd;">SOG ' + sc.sideASogOpp + '</span><button type="button" class="btn btn-sm btn-primary" data-action="quick-score" data-bench="A" data-side="Opponent" data-type="SOG" data-delta="1">+</button></div>';
+    html += '    </div>';
     html += '  </div>';
 
-    html += '  <div class="scoreboard" style="margin-bottom:0;border:2px solid ' + (shotSide === "B" ? "var(--brand-accent)" : "#334155") + ';">';
-    html += '    <div class="score-team"><div class="score-label">SIDE B &bull; US</div><div class="score-num">' + sc.sideBGoalsUs + '</div><div class="score-sog">SOG: ' + sc.sideBSogUs + '</div></div>';
-    html += '    <div style="text-align:center;font-weight:800;font-size:12px;"><span class="badge badge-stay">SIDE B GAME</span><br><span style="color:#fde047;">' + esc(gBName) + '</span><br><span style="color:#86efac;">Saves: ' + Math.max(0, sc.sideBSogOpp - sc.sideBGoalsOpp) + '/' + sc.sideBSogOpp + ' (' + svB + ')</span></div>';
-    html += '    <div class="score-team"><div class="score-label">SIDE B &bull; OPP</div><div class="score-num">' + sc.sideBGoalsOpp + '</div><div class="score-sog">Shots on G: ' + sc.sideBSogOpp + '</div></div>';
+    html += '  <div class="scoreboard" style="margin-bottom:0;border:2px solid ' + (shotSide === "B" ? "var(--brand-accent)" : "#334155") + ';padding:10px 12px;">';
+    html += '    <div class="score-team">';
+    html += '      <div class="score-label">SIDE B &bull; US</div>';
+    html += '      <div class="score-num">' + sc.sideBGoalsUs + '</div>';
+    html += '      <div class="toolbar" style="justify-content:center;margin:3px 0;gap:4px;"><button type="button" class="btn btn-sm" data-action="quick-score" data-bench="B" data-side="Us" data-type="Goal" data-delta="-1">&minus;</button><span style="font-size:10px;font-weight:800;">G</span><button type="button" class="btn btn-sm btn-success" data-action="quick-score" data-bench="B" data-side="Us" data-type="Goal" data-delta="1">+</button></div>';
+    html += '      <div class="toolbar" style="justify-content:center;margin:3px 0 0;gap:4px;"><button type="button" class="btn btn-sm" data-action="quick-score" data-bench="B" data-side="Us" data-type="SOG" data-delta="-1">&minus;</button><span style="font-size:10px;font-weight:800;color:#93c5fd;">SOG ' + sc.sideBSogUs + '</span><button type="button" class="btn btn-sm btn-primary" data-action="quick-score" data-bench="B" data-side="Us" data-type="SOG" data-delta="1">+</button></div>';
+    html += '    </div>';
+    html += '    <div style="text-align:center;font-weight:800;font-size:12px;">';
+    html += '      <span class="badge badge-stay">SIDE B</span><br>';
+    html += '      <span style="color:#fde047;">' + esc(gBName) + '</span><br>';
+    html += '      <span style="color:#86efac;">Saves: ' + savesB + ' (' + svB + ')</span>';
+    html += '      <div class="toolbar" style="justify-content:center;margin:4px 0 0;gap:4px;"><button type="button" class="btn btn-sm" data-action="quick-score" data-bench="B" data-side="Opponent" data-type="Save" data-delta="-1">&minus;</button><span style="font-size:10px;font-weight:800;color:#86efac;">SV</span><button type="button" class="btn btn-sm btn-success" data-action="quick-score" data-bench="B" data-side="Opponent" data-type="Save" data-delta="1">+</button></div>';
+    html += '    </div>';
+    html += '    <div class="score-team">';
+    html += '      <div class="score-label">SIDE B &bull; OPP</div>';
+    html += '      <div class="score-num">' + sc.sideBGoalsOpp + '</div>';
+    html += '      <div class="toolbar" style="justify-content:center;margin:3px 0;gap:4px;"><button type="button" class="btn btn-sm" data-action="quick-score" data-bench="B" data-side="Opponent" data-type="Goal" data-delta="-1">&minus;</button><span style="font-size:10px;font-weight:800;">G</span><button type="button" class="btn btn-sm btn-danger" data-action="quick-score" data-bench="B" data-side="Opponent" data-type="Goal" data-delta="1">+</button></div>';
+    html += '      <div class="toolbar" style="justify-content:center;margin:3px 0 0;gap:4px;"><button type="button" class="btn btn-sm" data-action="quick-score" data-bench="B" data-side="Opponent" data-type="SOG" data-delta="-1">&minus;</button><span style="font-size:10px;font-weight:800;color:#93c5fd;">SOG ' + sc.sideBSogOpp + '</span><button type="button" class="btn btn-sm btn-primary" data-action="quick-score" data-bench="B" data-side="Opponent" data-type="SOG" data-delta="1">+</button></div>';
+    html += '    </div>';
     html += '  </div>';
     html += '</div>';
 
@@ -2668,27 +2718,37 @@
           if (qType === "Goal") {
             if (qBench === "B") {
               scQ.sideBGoalsUs = Math.max(0, scQ.sideBGoalsUs + qDelta);
-              if (qDelta > 0) scQ.sideBSogUs += 1;
+              scQ.sideBSogUs = Math.max(scQ.sideBGoalsUs, scQ.sideBSogUs + qDelta);
             } else {
               scQ.sideAGoalsUs = Math.max(0, scQ.sideAGoalsUs + qDelta);
-              if (qDelta > 0) scQ.sideASogUs += 1;
+              scQ.sideASogUs = Math.max(scQ.sideAGoalsUs, scQ.sideASogUs + qDelta);
             }
           } else {
-            if (qBench === "B") scQ.sideBSogUs = Math.max(0, scQ.sideBSogUs + qDelta);
-            else scQ.sideASogUs = Math.max(0, scQ.sideASogUs + qDelta);
+            if (qBench === "B") scQ.sideBSogUs = Math.max(scQ.sideBGoalsUs, scQ.sideBSogUs + qDelta);
+            else scQ.sideASogUs = Math.max(scQ.sideAGoalsUs, scQ.sideASogUs + qDelta);
           }
         } else {
           if (qType === "Goal") {
             if (qBench === "B") {
               scQ.sideBGoalsOpp = Math.max(0, scQ.sideBGoalsOpp + qDelta);
-              if (qDelta > 0) scQ.sideBSogOpp += 1;
+              scQ.sideBSogOpp = Math.max(scQ.sideBGoalsOpp, scQ.sideBSogOpp + qDelta);
             } else {
               scQ.sideAGoalsOpp = Math.max(0, scQ.sideAGoalsOpp + qDelta);
-              if (qDelta > 0) scQ.sideASogOpp += 1;
+              scQ.sideASogOpp = Math.max(scQ.sideAGoalsOpp, scQ.sideASogOpp + qDelta);
+            }
+          } else if (qType === "Save") {
+            if (qBench === "B") {
+              var curSavesB = Math.max(0, scQ.sideBSogOpp - scQ.sideBGoalsOpp);
+              var nextSavesB = Math.max(0, curSavesB + qDelta);
+              scQ.sideBSogOpp = scQ.sideBGoalsOpp + nextSavesB;
+            } else {
+              var curSavesA = Math.max(0, scQ.sideASogOpp - scQ.sideAGoalsOpp);
+              var nextSavesA = Math.max(0, curSavesA + qDelta);
+              scQ.sideASogOpp = scQ.sideAGoalsOpp + nextSavesA;
             }
           } else {
-            if (qBench === "B") scQ.sideBSogOpp = Math.max(0, scQ.sideBSogOpp + qDelta);
-            else scQ.sideASogOpp = Math.max(0, scQ.sideASogOpp + qDelta);
+            if (qBench === "B") scQ.sideBSogOpp = Math.max(scQ.sideBGoalsOpp, scQ.sideBSogOpp + qDelta);
+            else scQ.sideASogOpp = Math.max(scQ.sideAGoalsOpp, scQ.sideASogOpp + qDelta);
           }
         }
         syncGameTotals(gmQ, scQ);
