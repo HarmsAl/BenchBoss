@@ -816,69 +816,69 @@
   function makeBenchState(count) {
     var done = {};
     for (var i = 0; i < 32; i++) done[i] = false;
-    return { skaterCount: count || 8, currentShift: 0, done: done };
-  }
-
-  function makeGameBenchBundle() {
+  function makeGameShotData(gm) {
+    var halfA = (gm && gm.gf !== null) ? Math.ceil(gm.gf / 2) : 0;
+    var halfB = (gm && gm.gf !== null) ? Math.floor(gm.gf / 2) : 0;
+    var oppHalfA = (gm && gm.ga !== null) ? Math.ceil(gm.ga / 2) : 0;
+    var oppHalfB = (gm && gm.ga !== null) ? Math.floor(gm.ga / 2) : 0;
     return {
-      activeBenchSide: "A",
-      benchA: makeBenchState(8),
-      benchB: makeBenchState(7),
-      customOrderA: [],
-      customOrderB: [],
-      playerStatuses: {}
+      sideAGoalsUs: halfA,
+      sideAGoalsOpp: oppHalfA,
+      sideASogUs: halfA > 0 ? halfA + 4 : 0,
+      sideASogOpp: oppHalfA > 0 ? oppHalfA + 3 : 0,
+      sideBGoalsUs: halfB,
+      sideBGoalsOpp: oppHalfB,
+      sideBSogUs: halfB > 0 ? halfB + 4 : 0,
+      sideBSogOpp: oppHalfB > 0 ? oppHalfB + 3 : 0,
+      bruinsGoals: halfA + halfB,
+      oppGoals: oppHalfA + oppHalfB,
+      bruinsSog: (halfA > 0 ? halfA + 4 : 0) + (halfB > 0 ? halfB + 4 : 0),
+      oppSog: (oppHalfA > 0 ? oppHalfA + 3 : 0) + (oppHalfB > 0 ? oppHalfB + 3 : 0),
+      activeShotSide: "A",
+      iceX: 110,
+      iceY: 100,
+      iceZone: "High Slot",
+      netCell: "Top Right",
+      team: "Us",
+      result: "Save",
+      shooterId: "",
+      shots: []
     };
   }
 
-  var state = {
-    tab: "gameday",
-    activeTeamId: "brb-1-black",
-    activeGameId: 7,
-    players: JSON.parse(JSON.stringify(DEFAULT_PLAYERS)),
-    games: JSON.parse(JSON.stringify(DEFAULT_GAMES)),
-    customOpponents: [],
-    coaches: DEFAULT_COACHES.slice(),
-    coachMap: JSON.parse(JSON.stringify(DEFAULT_COACH_MAP)),
-    gameBenchData: {},
-    openDrawer: "",
-    editingPlayerId: null,
-    confirmDeletePlayerId: null,
-    renamingCoach: "",
-    rankingsPasskey: "2026",
-    rankingsUnlocked: false,
-    gameShots: {},
-    toast: ""
-  };
-
-  function getGameBenchData(gameId) {
-    var id = gameId || state.activeGameId;
-    if (!state.gameBenchData[id]) {
-      state.gameBenchData[id] = makeGameBenchBundle();
+  function syncGameTotals(gm, sc) {
+    sc.bruinsGoals = (sc.sideAGoalsUs || 0) + (sc.sideBGoalsUs || 0);
+    sc.oppGoals = (sc.sideAGoalsOpp || 0) + (sc.sideBGoalsOpp || 0);
+    sc.bruinsSog = (sc.sideASogUs || 0) + (sc.sideBSogUs || 0);
+    sc.oppSog = (sc.sideASogOpp || 0) + (sc.sideBSogOpp || 0);
+    if (gm) {
+      gm.gf = sc.bruinsGoals;
+      gm.ga = sc.oppGoals;
     }
-    return state.gameBenchData[id];
   }
 
   function getGameShotData(gameId) {
     var id = gameId || state.activeGameId;
+    var gm = null;
+    for (var i = 0; i < state.games.length; i++) {
+      if (state.games[i].id === id) { gm = state.games[i]; break; }
+    }
     if (!state.gameShots[id]) {
-      var gm = null;
-      for (var i = 0; i < state.games.length; i++) {
-        if (state.games[i].id === id) { gm = state.games[i]; break; }
+      state.gameShots[id] = makeGameShotData(gm);
+    } else {
+      var sc = state.gameShots[id];
+      if (typeof sc.sideAGoalsUs !== "number") {
+        sc.sideAGoalsUs = sc.bruinsGoals || 0;
+        sc.sideAGoalsOpp = sc.oppGoals || 0;
+        sc.sideASogUs = sc.bruinsSog || 0;
+        sc.sideASogOpp = sc.oppSog || 0;
+        sc.sideBGoalsUs = 0;
+        sc.sideBGoalsOpp = 0;
+        sc.sideBSogUs = 0;
+        sc.sideBSogOpp = 0;
+        sc.activeShotSide = "A";
       }
-      state.gameShots[id] = {
-        bruinsGoals: (gm && gm.gf !== null) ? gm.gf : 0,
-        oppGoals: (gm && gm.ga !== null) ? gm.ga : 0,
-        bruinsSog: (gm && gm.gf !== null) ? Math.max(gm.gf + 6, 12) : 0,
-        oppSog: (gm && gm.ga !== null) ? Math.max(gm.ga + 5, 10) : 0,
-        iceX: 110,
-        iceY: 100,
-        iceZone: "High Slot",
-        netCell: "Top Right",
-        team: "Us",
-        result: "Save",
-        shooterId: "",
-        shots: []
-      };
+      syncGameTotals(gm, sc);
     }
     return state.gameShots[id];
   }
@@ -1019,26 +1019,40 @@
     for (var i = 0; i < state.players.length; i++) {
       var p = state.players[i];
       if (p.status === "Absent") { absent.push(p); continue; }
-      if (p.goalieRole === "Goalie A" && !goalieA) { goalieA = p; continue; }
-      if (p.goalieRole === "Goalie B" && !goalieB) { goalieB = p; continue; }
-      active.push(p);
-    }
-    active.sort(function(a, b) { return a.rank - b.rank; });
-
-    var g1A = [], g1B = [];
+    var g1A = [], g1B = [], g2A = [], g2B = [];
     if (game.splitMode === "Modified A/B") {
+      // Exact EMHW Group 1 (#1-4 Blue/A), Group 2 (#5-14 alternating Blue/Red & swapping in Game 2), Group 3 (#15-18 Red/B)
+      var grp1 = [], grp2 = [], grp3 = [];
       for (var j = 0; j < active.length; j++) {
         var sk = active[j];
-        if (sk.rank <= 4) g1A.push(sk);
-        else if (sk.rank >= 15) g1B.push(sk);
-        else if (j % 2 === 0) g1A.push(sk);
-        else g1B.push(sk);
+        if (sk.rank <= 4) grp1.push(sk);
+        else if (sk.rank <= 14) grp2.push(sk);
+        else grp3.push(sk);
       }
+      var g2Blue = [], g2Red = [];
+      for (var m = 0; m < grp2.length; m++) {
+        if (m % 2 === 0) g2Blue.push(grp2[m]);
+        else g2Red.push(grp2[m]);
+      }
+      g1A = grp1.concat(g2Blue);
+      g1B = g2Red.concat(grp3);
+      g2A = grp1.concat(g2Red);
+      g2B = g2Blue.concat(grp3);
+    } else if (game.splitMode === "Top/Bottom 1-18") {
+      // Top Half (#1-9) on Side A vs Bottom Half (#10-18) on Side B
+      var halfIdx = Math.ceil(active.length / 2);
+      g1A = active.slice(0, halfIdx);
+      g1B = active.slice(halfIdx);
+      g2A = g1A.slice();
+      g2B = g1B.slice();
     } else {
+      // Balanced A/B (Evenly Balanced Team 1 / Team 2)
       for (var k = 0; k < active.length; k++) {
         if (active[k].side === "B") g1B.push(active[k]);
         else g1A.push(active[k]);
       }
+      g2A = g1A.slice();
+      g2B = g1B.slice();
     }
 
     function applyOrder(list, orderArr) {
@@ -1057,22 +1071,8 @@
 
     g1A = applyOrder(g1A, gbd.customOrderA);
     g1B = applyOrder(g1B, gbd.customOrderB);
-
-    var g2A = [];
-    var g2B = [];
-    if (game.splitMode === "Modified A/B" && g1A.length >= 4 && g1B.length >= 4) {
-      var swapCount = Math.min(2, g1A.length - 4, g1B.length - 4);
-      if (swapCount > 0) {
-        g2A = g1A.slice(0, g1A.length - swapCount).concat(g1B.slice(0, swapCount));
-        g2B = g1B.slice(swapCount).concat(g1A.slice(g1A.length - swapCount));
-      } else {
-        g2A = g1A.slice();
-        g2B = g1B.slice();
-      }
-    } else {
-      g2A = g1A.slice();
-      g2B = g1B.slice();
-    }
+    g2A = g2A.slice(0, 8);
+    g2B = g2B.slice(0, 8);
 
     return { absent: absent, goalieA: goalieA, goalieB: goalieB, g1A: g1A, g1B: g1B, g2A: g2A, g2B: g2B };
   }
@@ -1218,7 +1218,7 @@
     html += '    </select></div>';
     html += '    <div><label class="field-label">Game Type</label><select class="select" id="selGameType"><option value="League"' + (gType === "League" ? " selected" : "") + '>League Game</option><option value="Tournament"' + (gType === "Tournament" ? " selected" : "") + '>Tournament Game</option><option value="Seeding"' + (gType === "Seeding" ? " selected" : "") + '>Seeding Game</option><option value="Exhibition"' + (gType === "Exhibition" ? " selected" : "") + '>Exhibition Game</option></select></div>';
     html += '    <div><label class="field-label">Tournament / Event Name</label><input type="text" class="input" id="inpTournamentName" value="' + esc(game.tournamentName || "") + '" placeholder="e.g. Trails West Wolves Classic"></div>';
-    html += '    <div><label class="field-label">Lineup Split Format</label><select class="select" id="selSplitMode"><option value="Modified A/B"' + (game.splitMode === "Modified A/B" ? " selected" : "") + '>Modified A/B (Tiered)</option><option value="Balanced A/B"' + (game.splitMode === "Balanced A/B" ? " selected" : "") + '>Balanced A/B (Equal)</option></select></div>';
+    html += '    <div><label class="field-label">Lineup Split Format</label><select class="select" id="selSplitMode"><option value="Modified A/B"' + (game.splitMode === "Modified A/B" ? " selected" : "") + '>Modified A/B (EMHW Group 1/2/3)</option><option value="Balanced A/B"' + (game.splitMode === "Balanced A/B" ? " selected" : "") + '>Balanced A/B (Evenly Balanced)</option><option value="Top/Bottom 1-18"' + (game.splitMode === "Top/Bottom 1-18" ? " selected" : "") + '>1-18 Tiered (Top #1-9 A / #10-18 B)</option></select></div>';
     html += '    <div><label class="field-label">Side A Coaches / Side B Coaches</label><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;"><input type="text" class="input" id="inpSideACoaches" value="' + esc(game.sideACoaches) + '"><input type="text" class="input" id="inpSideBCoaches" value="' + esc(game.sideBCoaches) + '"></div></div>';
     html += '  </div>';
     html += '</div>';
@@ -1275,14 +1275,27 @@
 
     if (state.openDrawer === "coachmap") {
       html += '<div class="drawer"><div class="toolbar" style="justify-content:space-between;"><div class="card-title">Coach &amp; Kid Assignment Map</div><button type="button" class="btn btn-sm" data-action="close-drawer">Close</button></div>';
+      html += '<div class="card-sub">Link each coach to their kid(s) — auto-assign checks which bench (Side A or Side B) each kid is actually playing on for this game.</div>';
       for (var c = 0; c < state.coaches.length; c++) {
         var cn = state.coaches[c];
         var mappedIds = state.coachMap[cn] || [];
         var labels = [];
         for (var m = 0; m < mappedIds.length; m++) {
           var mp = getPlayerById(mappedIds[m]);
-          if (mp) labels.push("#" + mp.num + " " + mp.name);
+          if (mp) {
+            var onSideA = sides.g1A.some(function(x) { return x.id === mp.id; }) || (sides.goalieA && sides.goalieA.id === mp.id);
+            var onSideB = sides.g1B.some(function(x) { return x.id === mp.id; }) || (sides.goalieB && sides.goalieB.id === mp.id);
+            var benchBadge = onSideA ? ' <span class="badge badge-catchup">Side A</span>' : (onSideB ? ' <span class="badge badge-stay">Side B</span>' : ' <span class="badge badge-inj">Absent</span>');
+            labels.push("#" + mp.num + " " + esc(mp.name) + benchBadge);
+          }
         }
+        html += '<div class="player-row"><div><strong>Coach ' + esc(cn) + '</strong> &rarr; ' + (labels.length ? labels.join(", ") : '<span style="color:#64748b;">No kid linked</span>') + '</div>';
+        html += '<div class="toolbar" style="margin:0;"><select class="select" style="width:auto;padding:4px 6px;font-size:12px;" data-coach-link="' + esc(cn) + '"><option value="">+ Link Kid...</option>';
+        for (var p = 0; p < state.players.length; p++) html += '<option value="' + state.players[p].id + '">' + esc(formatPlayer(state.players[p])) + '</option>';
+        html += '</select><button type="button" class="btn btn-sm" data-action="clear-coach-map" data-coach="' + esc(cn) + '">Clear</button><button type="button" class="btn btn-sm btn-danger" data-action="delete-coach" data-coach="' + esc(cn) + '">X</button></div></div>';
+      }
+      html += '<div class="toolbar" style="margin-top:8px;"><input type="text" class="input" id="newCoachName" placeholder="New coach name" style="max-width:200px;"><button type="button" class="btn btn-sm" id="btnAddCoach">+ Add Coach</button><button type="button" class="btn btn-primary btn-sm" id="btnAlignCoaches">Auto-Assign Coaches to Kids\' Benches</button></div></div>';
+    }
         html += '<div class="player-row"><div><strong>Coach ' + esc(cn) + '</strong> &rarr; ' + (labels.length ? esc(labels.join(", ")) : "No kid linked") + '</div>';
         html += '<div class="toolbar" style="margin:0;"><select class="select" style="width:auto;padding:4px 6px;font-size:12px;" data-coach-link="' + esc(cn) + '"><option value="">+ Link Kid...</option>';
         for (var p = 0; p < state.players.length; p++) html += '<option value="' + state.players[p].id + '">' + esc(formatPlayer(state.players[p])) + '</option>';
@@ -1371,70 +1384,70 @@
       html += '    <button type="button" class="step-btn" title="Slide Up" data-action="slide-line" data-side="' + sideKey + '" data-idx="' + i + '" data-dir="-1">&uarr;</button>';
       html += '    <button type="button" class="step-btn" title="Slide Down" data-action="slide-line" data-side="' + sideKey + '" data-idx="' + i + '" data-dir="1">&darr;</button>';
       html += '    <button type="button" class="btn btn-sm" data-action="slide-side" data-id="' + p.id + '">&rarr; ' + (isA ? "B" : "A") + '</button>';
-      html += '  </div>';
-      html += '</div>';
-    }
-    html += '</div>';
-    return html;
-  }
+    // Simultaneous Side A & Side B Goalie & Game Scoreboards (Two Half-Ice Games At Once)
+    var gAName = sides.goalieA ? ("#" + sides.goalieA.num + " " + sides.goalieA.name.split(" ")[0]) : "Goalie A";
+    var gBName = sides.goalieB ? ("#" + sides.goalieB.num + " " + sides.goalieB.name.split(" ")[0]) : "Goalie B";
+    var svPctA = sc.sideASogOpp > 0 ? Math.round(((sc.sideASogOpp - sc.sideAGoalsOpp) / sc.sideASogOpp) * 100) + "%" : "100%";
+    var svPctB = sc.sideBSogOpp > 0 ? Math.round(((sc.sideBSogOpp - sc.sideBGoalsOpp) / sc.sideBSogOpp) * 100) + "%" : "100%";
 
-  /* TAB 2: HOCKEY CANADA U9 SHIFT GENERATOR & GOALS SHEET */
-  function renderLiveBench(sides) {
-    var tm = getActiveTeam();
-    var game = getActiveGame();
-    var gbd = getGameBenchData(game.id);
-    var sc = getGameShotData(game.id);
-    var sideKey = gbd.activeBenchSide === "B" ? "B" : "A";
-    var bench = sideKey === "A" ? gbd.benchA : gbd.benchB;
-    var sideList = sideKey === "A" ? sides.g1A : sides.g1B;
-    var rotPack = computeBalancedRotation(sideList, game.id);
-    var rows = rotPack.rows;
-    var curIdx = Math.max(0, Math.min(31, bench.currentShift || 0));
-    var nextIdx = Math.min(31, curIdx + 1);
-    var curRow = rows[curIdx];
-    var nextRow = rows[nextIdx];
-    var activeSkatersCount = curRow ? curRow.activeCount : sideList.length;
-
-    var doneCount = 0;
-    for (var i = 0; i < 32; i++) if (bench.done && bench.done[i]) doneCount++;
-
-    // 1. Game & Bench Selector + Goals Scoreboard Bar
-    var html = '<div class="card" style="padding:10px 14px;">';
-    html += '  <div class="form-grid" style="margin-bottom:0;">';
-    html += '    <div><label class="field-label">Active Game (Shift Sheet &amp; Goals Stored Per Game)</label><select class="select" id="selLiveBenchGame">';
-    for (var gi = 0; gi < state.games.length; gi++) {
-      var gm = state.games[gi];
-      var gsd = getGameShotData(gm.id);
-      html += '<option value="' + gm.id + '"' + (gm.id === game.id ? " selected" : "") + '>' + esc(gm.date + " — " + gm.title + " vs " + gm.opponent + " (" + gsd.bruinsGoals + "-" + gsd.oppGoals + ")") + '</option>';
-    }
-    html += '    </select></div>';
-    html += '    <div style="display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap;">';
-    html += '      <button type="button" class="btn btn-sm ' + (sideKey === "A" ? "btn-primary" : "") + '" data-action="set-bench-side" data-side="A">Side A (' + sides.g1A.length + ')</button>';
-    html += '      <button type="button" class="btn btn-sm ' + (sideKey === "B" ? "btn-success" : "") + '" data-action="set-bench-side" data-side="B">Side B (' + sides.g1B.length + ')</button>';
-    html += '      <button type="button" class="btn btn-accent btn-sm" id="btnAdvanceShift">Next Shift (Buzzer)</button>';
-    html += '      <button type="button" class="btn btn-sm" id="btnResetShifts">Reset Shifts</button>';
-    html += '      <button type="button" class="btn btn-sm" data-tab-jump="shotscore">Shots Tab &rarr;</button>';
+    html += '<div class="grid-2" style="margin-bottom:12px;">';
+    // GAME 1 / SIDE A SCOREBOARD & GOALIE TALLY
+    html += '  <div class="scoreboard" style="margin-bottom:0;border:2px solid ' + (sideKey === "A" ? "var(--brand-accent)" : "#334155") + ';">';
+    html += '    <div class="score-team">';
+    html += '      <div class="score-label">SIDE A &bull; US</div>';
+    html += '      <div class="score-num">' + sc.sideAGoalsUs + '</div>';
+    html += '      <div class="score-sog">SOG: ' + sc.sideASogUs + '</div>';
+    html += '      <div class="toolbar" style="justify-content:center;margin:5px 0 0;gap:4px;">';
+    html += '        <button type="button" class="btn btn-sm btn-success" data-action="quick-score" data-bench="A" data-side="Us" data-type="Goal" data-delta="1">+G</button>';
+    html += '        <button type="button" class="btn btn-sm" data-action="quick-score" data-bench="A" data-side="Us" data-type="Goal" data-delta="-1">-G</button>';
+    html += '        <button type="button" class="btn btn-sm" data-action="quick-score" data-bench="A" data-side="Us" data-type="SOG" data-delta="1">+SOG</button>';
+    html += '      </div>';
+    html += '    </div>';
+    html += '    <div style="text-align:center;font-weight:800;font-size:11.5px;">';
+    html += '      <span class="badge badge-catchup">SIDE A GAME</span><br>';
+    html += '      <span style="color:#fde047;">G: ' + esc(gAName) + '</span><br>';
+    html += '      <span style="color:#86efac;">Saves: ' + Math.max(0, sc.sideASogOpp - sc.sideAGoalsOpp) + '/' + sc.sideASogOpp + ' (' + svPctA + ')</span><br>';
+    html += '      <span style="color:#cbd5e1;font-size:11px;">Shift #' + curRow.num + ' (' + esc(curRow.time) + ')</span>';
+    html += '    </div>';
+    html += '    <div class="score-team">';
+    html += '      <div class="score-label">SIDE A &bull; OPP</div>';
+    html += '      <div class="score-num">' + sc.sideAGoalsOpp + '</div>';
+    html += '      <div class="score-sog">Shots on G: ' + sc.sideASogOpp + '</div>';
+    html += '      <div class="toolbar" style="justify-content:center;margin:5px 0 0;gap:4px;">';
+    html += '        <button type="button" class="btn btn-sm btn-danger" data-action="quick-score" data-bench="A" data-side="Opponent" data-type="Goal" data-delta="1">+GA</button>';
+    html += '        <button type="button" class="btn btn-sm btn-primary" data-action="quick-score" data-bench="A" data-side="Opponent" data-type="SOG" data-delta="1">+Save</button>';
+    html += '        <button type="button" class="btn btn-sm" data-action="quick-score" data-bench="A" data-side="Opponent" data-type="SOG" data-delta="-1">-1</button>';
+    html += '      </div>';
     html += '    </div>';
     html += '  </div>';
-    html += '</div>';
 
-    // Goals & Scoreboard Strip
-    html += '<div class="scoreboard">';
-    html += '  <div class="score-team">';
-    html += '    <div class="score-label">' + esc(tm.name) + '</div>';
-    html += '    <div class="score-num">' + sc.bruinsGoals + '</div>';
-    html += '    <div class="toolbar" style="justify-content:center;margin:6px 0 0;gap:5px;">';
-    html += '      <button type="button" class="btn btn-sm btn-success" data-action="quick-score" data-side="Us" data-type="Goal" data-delta="1">+ Goal</button>';
-    html += '      <button type="button" class="btn btn-sm" data-action="quick-score" data-side="Us" data-type="Goal" data-delta="-1">- Goal</button>';
+    // GAME 2 / SIDE B SCOREBOARD & GOALIE TALLY
+    html += '  <div class="scoreboard" style="margin-bottom:0;border:2px solid ' + (sideKey === "B" ? "var(--brand-accent)" : "#334155") + ';">';
+    html += '    <div class="score-team">';
+    html += '      <div class="score-label">SIDE B &bull; US</div>';
+    html += '      <div class="score-num">' + sc.sideBGoalsUs + '</div>';
+    html += '      <div class="score-sog">SOG: ' + sc.sideBSogUs + '</div>';
+    html += '      <div class="toolbar" style="justify-content:center;margin:5px 0 0;gap:4px;">';
+    html += '        <button type="button" class="btn btn-sm btn-success" data-action="quick-score" data-bench="B" data-side="Us" data-type="Goal" data-delta="1">+G</button>';
+    html += '        <button type="button" class="btn btn-sm" data-action="quick-score" data-bench="B" data-side="Us" data-type="Goal" data-delta="-1">-G</button>';
+    html += '        <button type="button" class="btn btn-sm" data-action="quick-score" data-bench="B" data-side="Us" data-type="SOG" data-delta="1">+SOG</button>';
+    html += '      </div>';
     html += '    </div>';
-    html += '  </div>';
-    html += '  <div style="text-align:center;font-weight:800;font-size:12px;">' + esc(game.title) + '<br><span style="color:#fde047;font-size:15px;">SHIFT #' + curRow.num + ' (P' + curRow.period + ')</span><br>' + esc(curRow.time) + ' &bull; Done ' + doneCount + '/32</div>';
-    html += '  <div class="score-team">';
-    html += '    <div class="score-label">' + esc(game.opponent) + '</div>';
-    html += '    <div class="score-num">' + sc.oppGoals + '</div>';
-    html += '    <div class="toolbar" style="justify-content:center;margin:6px 0 0;gap:5px;">';
-    html += '      <button type="button" class="btn btn-sm btn-danger" data-action="quick-score" data-side="Opponent" data-type="Goal" data-delta="1">+ Goal</button>';
-    html += '      <button type="button" class="btn btn-sm" data-action="quick-score" data-side="Opponent" data-type="Goal" data-delta="-1">- Goal</button>';
+    html += '    <div style="text-align:center;font-weight:800;font-size:11.5px;">';
+    html += '      <span class="badge badge-stay">SIDE B GAME</span><br>';
+    html += '      <span style="color:#fde047;">G: ' + esc(gBName) + '</span><br>';
+    html += '      <span style="color:#86efac;">Saves: ' + Math.max(0, sc.sideBSogOpp - sc.sideBGoalsOpp) + '/' + sc.sideBSogOpp + ' (' + svPctB + ')</span><br>';
+    html += '      <span style="color:#cbd5e1;font-size:11px;">Combined: ' + sc.bruinsGoals + ' - ' + sc.oppGoals + '</span>';
+    html += '    </div>';
+    html += '    <div class="score-team">';
+    html += '      <div class="score-label">SIDE B &bull; OPP</div>';
+    html += '      <div class="score-num">' + sc.sideBGoalsOpp + '</div>';
+    html += '      <div class="score-sog">Shots on G: ' + sc.sideBSogOpp + '</div>';
+    html += '      <div class="toolbar" style="justify-content:center;margin:5px 0 0;gap:4px;">';
+    html += '        <button type="button" class="btn btn-sm btn-danger" data-action="quick-score" data-bench="B" data-side="Opponent" data-type="Goal" data-delta="1">+GA</button>';
+    html += '        <button type="button" class="btn btn-sm btn-primary" data-action="quick-score" data-bench="B" data-side="Opponent" data-type="SOG" data-delta="1">+Save</button>';
+    html += '        <button type="button" class="btn btn-sm" data-action="quick-score" data-bench="B" data-side="Opponent" data-type="SOG" data-delta="-1">-1</button>';
+    html += '      </div>';
     html += '    </div>';
     html += '  </div>';
     html += '</div>';
@@ -1442,11 +1455,11 @@
     // Quick Goal Scorer Attribution Bar
     html += '<div class="card" style="padding:10px 12px;">';
     html += '  <div class="toolbar" style="justify-content:space-between;margin:0;">';
-    html += '    <div style="font-size:13px;font-weight:800;">Quick Goal Log (Credits Player + Scoreboard):</div>';
+    html += '    <div style="font-size:13px;font-weight:800;">Quick Goal Log &mdash; Side ' + sideKey + ' (Credits Player + Side ' + sideKey + ' Scoreboard):</div>';
     html += '    <div class="toolbar" style="margin:0;">';
     for (var gq = 0; gq < sideList.length; gq++) {
       var gPl = sideList[gq];
-      html += '<button type="button" class="btn btn-sm btn-success" data-action="credit-player-goal" data-id="' + gPl.id + '">#' + gPl.num + ' ' + esc(gPl.name.split(" ")[0]) + ' (' + (gPl.goals || 0) + 'G)</button>';
+      html += '<button type="button" class="btn btn-sm btn-success" data-action="credit-player-goal" data-bench="' + sideKey + '" data-id="' + gPl.id + '">#' + gPl.num + ' ' + esc(gPl.name.split(" ")[0]) + ' (' + (gPl.goals || 0) + 'G)</button>';
     }
     html += '    </div>';
     html += '  </div>';
@@ -1571,7 +1584,9 @@
   function renderShotScore() {
     var tm = getActiveTeam();
     var game = getActiveGame();
+    var sides = computeSides(game);
     var sc = getGameShotData(game.id);
+    var shotSide = sc.activeShotSide === "B" ? "B" : "A";
     var netZones = ["Top Left", "Top-L Slot", "Top Center", "Top-R Slot", "Top Right", "High Net",
                       "Mid Left", "Mid-L Slot", "Mid Center", "Mid-R Slot", "Mid Right", "5-Hole",
                       "Low Left", "Low-L Slot", "Crease L",   "Crease R",   "Low Right", "Post",
@@ -1586,18 +1601,36 @@
       html += '<option value="' + gm.id + '"' + (gm.id === game.id ? " selected" : "") + '>' + esc(gm.date + " — " + gm.title + " vs " + gm.opponent + " (" + gsd.bruinsGoals + "-" + gsd.oppGoals + " | SOG " + gsd.bruinsSog + "-" + gsd.oppSog + ")") + '</option>';
     }
     html += '    </select></div>';
-    html += '    <div style="display:flex;align-items:flex-end;gap:8px;"><button type="button" class="btn btn-primary" id="btnExportCsvDump">Download Full Data Dump (.CSV)</button></div>';
+    html += '    <div style="display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap;">';
+    html += '      <button type="button" class="btn btn-sm ' + (shotSide === "A" ? "btn-primary" : "") + '" data-action="set-shot-side" data-side="A">Side A Rink (' + (sides.goalieA ? "#" + sides.goalieA.num : "G-A") + ')</button>';
+    html += '      <button type="button" class="btn btn-sm ' + (shotSide === "B" ? "btn-success" : "") + '" data-action="set-shot-side" data-side="B">Side B Rink (' + (sides.goalieB ? "#" + sides.goalieB.num : "G-B") + ')</button>';
+    html += '      <button type="button" class="btn btn-primary btn-sm" id="btnExportCsvDump">Download CSV</button>';
+    html += '    </div>';
     html += '  </div>';
     html += '</div>';
 
-    html += '<div class="scoreboard">';
-    html += '  <div class="score-team"><div class="score-label">' + esc(tm.name) + '</div><div class="score-num">' + sc.bruinsGoals + '</div><div class="score-sog">SOG: ' + sc.bruinsSog + '</div></div>';
-    html += '  <div style="text-align:center;font-weight:800;font-size:13px;">LIVE<br>GAME</div>';
-    html += '  <div class="score-team"><div class="score-label">' + esc(game.opponent) + '</div><div class="score-num">' + sc.oppGoals + '</div><div class="score-sog">SOG: ' + sc.oppSog + '</div></div>';
+    // Dual Simultaneous Goalie & Game Scoreboards
+    var gAName = sides.goalieA ? formatPlayer(sides.goalieA) : "Goalie A (TBD)";
+    var gBName = sides.goalieB ? formatPlayer(sides.goalieB) : "Goalie B (TBD)";
+    var svA = sc.sideASogOpp > 0 ? Math.round(((sc.sideASogOpp - sc.sideAGoalsOpp) / sc.sideASogOpp) * 100) + "%" : "100%";
+    var svB = sc.sideBSogOpp > 0 ? Math.round(((sc.sideBSogOpp - sc.sideBGoalsOpp) / sc.sideBSogOpp) * 100) + "%" : "100%";
+
+    html += '<div class="grid-2" style="margin-bottom:12px;">';
+    html += '  <div class="scoreboard" style="margin-bottom:0;border:2px solid ' + (shotSide === "A" ? "var(--brand-accent)" : "#334155") + ';">';
+    html += '    <div class="score-team"><div class="score-label">SIDE A &bull; US</div><div class="score-num">' + sc.sideAGoalsUs + '</div><div class="score-sog">SOG: ' + sc.sideASogUs + '</div></div>';
+    html += '    <div style="text-align:center;font-weight:800;font-size:12px;"><span class="badge badge-catchup">SIDE A GAME</span><br><span style="color:#fde047;">' + esc(gAName) + '</span><br><span style="color:#86efac;">Saves: ' + Math.max(0, sc.sideASogOpp - sc.sideAGoalsOpp) + '/' + sc.sideASogOpp + ' (' + svA + ')</span></div>';
+    html += '    <div class="score-team"><div class="score-label">SIDE A &bull; OPP</div><div class="score-num">' + sc.sideAGoalsOpp + '</div><div class="score-sog">Shots on G: ' + sc.sideASogOpp + '</div></div>';
+    html += '  </div>';
+
+    html += '  <div class="scoreboard" style="margin-bottom:0;border:2px solid ' + (shotSide === "B" ? "var(--brand-accent)" : "#334155") + ';">';
+    html += '    <div class="score-team"><div class="score-label">SIDE B &bull; US</div><div class="score-num">' + sc.sideBGoalsUs + '</div><div class="score-sog">SOG: ' + sc.sideBSogUs + '</div></div>';
+    html += '    <div style="text-align:center;font-weight:800;font-size:12px;"><span class="badge badge-stay">SIDE B GAME</span><br><span style="color:#fde047;">' + esc(gBName) + '</span><br><span style="color:#86efac;">Saves: ' + Math.max(0, sc.sideBSogOpp - sc.sideBGoalsOpp) + '/' + sc.sideBSogOpp + ' (' + svB + ')</span></div>';
+    html += '    <div class="score-team"><div class="score-label">SIDE B &bull; OPP</div><div class="score-num">' + sc.sideBGoalsOpp + '</div><div class="score-sog">Shots on G: ' + sc.sideBSogOpp + '</div></div>';
+    html += '  </div>';
     html += '</div>';
 
     html += '<div class="grid-2">';
-    html += '<div class="card"><div class="card-title">1. Tap Ice Spot (Shot Origin)</div><div class="card-sub">Zone: <strong>' + esc(sc.iceZone) + '</strong></div>';
+    html += '<div class="card"><div class="card-title">1. Tap Ice Spot &mdash; Side ' + shotSide + ' Rink</div><div class="card-sub">Zone: <strong>' + esc(sc.iceZone) + '</strong></div>';
     html += '<svg id="rinkSvg" viewBox="0 0 340 200" style="width:100%;max-width:440px;background:#e0f2fe;border:2px solid #0284c7;border-radius:10px;display:block;cursor:crosshair;">';
     html += '  <line x1="170" y1="0" x2="170" y2="200" stroke="#dc2626" stroke-width="3"/>';
     html += '  <circle cx="95" cy="65" r="26" fill="none" stroke="#dc2626" stroke-width="1.5"/>';
@@ -1608,11 +1641,27 @@
     html += '  <circle id="puckDot" cx="' + sc.iceX + '" cy="' + sc.iceY + '" r="7" fill="#0f172a" stroke="#fde047" stroke-width="2.5"/>';
     html += '</svg></div>';
 
-    html += '<div class="card"><div class="card-title">2. Tap Net Target &amp; Log Shot</div><div class="card-sub">Target: <strong>' + esc(sc.netCell) + '</strong></div>';
+    html += '<div class="card"><div class="card-title">2. Tap Net Target &amp; Log to Side ' + shotSide + '</div><div class="card-sub">Target: <strong>' + esc(sc.netCell) + '</strong> &bull; Goalie: <strong>' + esc(shotSide === "A" ? gAName : gBName) + '</strong></div>';
     html += '<div class="net-grid">';
     for (var i = 0; i < netZones.length; i++) {
       var nz = netZones[i];
       html += '<button type="button" class="net-cell ' + (sc.netCell === nz ? "picked" : "") + '" data-action="pick-net" data-zone="' + esc(nz) + '">' + esc(nz) + '</button>';
+    }
+    html += '</div>';
+    html += '<div class="form-grid" style="margin-top:10px;">';
+    html += '  <div><label class="field-label">Active Rink / Game Side</label><select class="select" id="shotBenchSide"><option value="A"' + (shotSide === "A" ? " selected" : "") + '>Side A Game (' + esc(gAName) + ')</option><option value="B"' + (shotSide === "B" ? " selected" : "") + '>Side B Game (' + esc(gBName) + ')</option></select></div>';
+    html += '  <div><label class="field-label">Shooting Team</label><select class="select" id="shotTeam"><option value="Us"' + (sc.team === "Us" ? " selected" : "") + '>' + esc(tm.name) + '</option><option value="Opponent"' + (sc.team === "Opponent" ? " selected" : "") + '>' + esc(game.opponent) + '</option></select></div>';
+    html += '  <div><label class="field-label">Result</label><select class="select" id="shotResult"><option value="Save"' + (sc.result === "Save" ? " selected" : "") + '>Shot on Goal (Save)</option><option value="Goal"' + (sc.result === "Goal" ? " selected" : "") + '>GOAL!</option><option value="Miss"' + (sc.result === "Miss" ? " selected" : "") + '>Wide / Miss</option></select></div>';
+    html += '</div>';
+    html += '<div class="toolbar"><button type="button" class="btn btn-accent" id="btnLogShot">+ Log Shot to Side ' + shotSide + '</button><button type="button" class="btn btn-sm" id="btnResetScoreboard">Reset Score</button></div>';
+    html += '</div></div>';
+
+    html += '<div class="card"><div class="card-title">Game Shot Log: ' + esc(game.title) + ' vs ' + esc(game.opponent) + ' (' + sc.shots.length + ' logged shots)</div>';
+    if (!sc.shots.length) html += '<div class="card-sub">No individual shot coordinates logged for this game yet. Tap the rink and net above to record shots for Side A or Side B.</div>';
+    for (var s = 0; s < Math.min(sc.shots.length, 20); s++) {
+      var sh = sc.shots[s];
+      var sTag = sh.benchSide ? ('<span class="badge ' + (sh.benchSide === "B" ? "badge-stay" : "badge-catchup") + '">Side ' + esc(sh.benchSide) + '</span> ') : '';
+      html += '<div class="player-row"><div>' + sTag + (sh.ts ? '<span class="badge badge-stay">' + esc(sh.ts) + '</span> ' : '') + '<strong>' + esc(sh.team) + '</strong> &bull; ' + esc(sh.iceZone) + ' &rarr; <strong>' + esc(sh.netCell) + '</strong></div><span class="badge ' + (sh.result === "Goal" ? "badge-stay" : "badge-move") + '">' + esc(sh.result) + '</span></div>';
     }
     html += '</div>';
     html += '<div class="form-grid" style="margin-top:10px;">';
@@ -1665,12 +1714,20 @@
     }
 
     var sorted = state.players.slice().sort(function(a, b) { return a.rank - b.rank; });
-    html += '<div class="card"><div class="toolbar" style="justify-content:space-between;"><div><div class="card-title">Roster Rankings (#1-#18) <span class="badge badge-stay">Unlocked</span></div><div class="card-sub">Adjust depth chart order for Modified A/B &amp; Snake splits.</div></div>';
+    var activeGame = getActiveGame();
+    html += '<div class="card"><div class="toolbar" style="justify-content:space-between;"><div><div class="card-title">Roster Rankings &amp; Hockey Calgary EMHW Split Matrix <span class="badge badge-stay">Unlocked</span></div><div class="card-sub">Matches Hockey Calgary U9 tiering: Evenly Balanced vs. EMHW Modified Game 1 &amp; Game 2 splits.</div></div>';
     html += '<div class="toolbar" style="margin:0;">';
     html += '  <button type="button" class="btn btn-sm" data-action="toggle-drawer" data-drawer="passkeyset">Change Passkey</button>';
     html += '  <button type="button" class="btn btn-danger btn-sm" id="btnLockRankings">Lock</button>';
-    html += '  <button type="button" class="btn btn-primary btn-sm" id="btnAutoSnake">Auto-Balance A/B Snake</button>';
     html += '</div></div>';
+
+    // Three Auto-Balance & Split Mode Options: Balanced A/B, Modified A/B, and 1-18
+    html += '<div class="toolbar" style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:8px 10px;margin-bottom:10px;">';
+    html += '  <span style="font-size:12px;font-weight:800;color:#334155;">Auto-Balance &amp; Apply Split:</span>';
+    html += '  <button type="button" class="btn btn-sm ' + (activeGame.splitMode === "Balanced A/B" ? "btn-primary" : "") + '" id="btnAutoSnake">Balanced A/B (Team 1 / Team 2)</button>';
+    html += '  <button type="button" class="btn btn-sm ' + (activeGame.splitMode === "Modified A/B" ? "btn-accent" : "") + '" id="btnAutoModified">Modified A/B (EMHW Blue/Red)</button>';
+    html += '  <button type="button" class="btn btn-sm ' + (activeGame.splitMode === "Top/Bottom 1-18" ? "btn-success" : "") + '" id="btnAuto1to18">1-18 Tiered (#1-9 A / #10-18 B)</button>';
+    html += '</div>';
 
     if (state.openDrawer === "passkeyset") {
       html += '<div class="drawer" style="margin-top:8px;">';
@@ -1679,12 +1736,71 @@
       html += '</div>';
     }
 
-    html += '<div class="table-wrap"><table><thead><tr><th>Rank</th><th>Skater</th><th>Group</th><th>Move</th></tr></thead><tbody>';
-    for (var i = 0; i < sorted.length; i++) {
-      var p = sorted[i];
-      var grp = p.rank <= 4 ? "Group 1 (Core A)" : (p.rank <= 14 ? "Group 2 (Mid)" : (p.rank <= 18 ? "Group 3 (Core B)" : "Affiliate"));
-      html += '<tr><td class="num">' + (p.rank <= 18 ? "#" + p.rank : "-") + '</td><td><strong>' + esc(formatPlayer(p)) + '</strong></td><td>' + esc(grp) + '</td>';
-      html += '<td><div class="stepper"><button type="button" class="step-btn" data-action="move-rank" data-id="' + p.id + '" data-dir="-1">&uarr;</button><button type="button" class="step-btn" data-action="move-rank" data-id="' + p.id + '" data-dir="1">&darr;</button></div></td></tr>';
+    var nonAffList = sorted.filter(function(x) { return !x.affiliate; });
+    var affList = sorted.filter(function(x) { return x.affiliate; });
+
+    html += '<div class="table-wrap"><table style="border:2px solid #0f172a;"><thead><tr>';
+    html += '<th style="text-align:center;">Player Ranking</th>';
+    html += '<th>Skater</th>';
+    html += '<th style="text-align:center;">Ex. Traditional<br>Evenly Balanced</th>';
+    html += '<th style="text-align:center;">Group</th>';
+    html += '<th style="text-align:center;">Ex. EMHW<br>Game 1</th>';
+    html += '<th style="text-align:center;">Ex. EMHW<br>Game 2</th>';
+    html += '<th style="text-align:center;">Move</th>';
+    html += '</tr></thead><tbody>';
+
+    for (var i = 0; i < nonAffList.length; i++) {
+      var p = nonAffList[i];
+      var rk = i + 1;
+      var tradTeam = (rk % 2 === 1) ? "Team 1 (A)" : "Team 2 (B)";
+      var emhwG1 = "Blue (A)";
+      var emhwG2 = "Blue (A)";
+      if (rk <= 4) {
+        emhwG1 = "Blue (A)";
+        emhwG2 = "Blue (A)";
+      } else if (rk <= 14) {
+        var isOddRank = (rk % 2 === 1);
+        emhwG1 = isOddRank ? "Blue (A)" : "Red (B)";
+        emhwG2 = isOddRank ? "Red (B)" : "Blue (A)";
+      } else {
+        emhwG1 = "Red (B)";
+        emhwG2 = "Red (B)";
+      }
+
+      var blueStyle = 'background:#93c5fd;color:#0f172a;font-weight:800;text-align:center;';
+      var redStyle = 'background:#fca5a5;color:#0f172a;font-weight:800;text-align:center;';
+
+      html += '<tr>';
+      html += '  <td class="num" style="background:#e2e8f0;font-weight:900;">Player ' + rk + '</td>';
+      html += '  <td><strong>' + esc(formatPlayer(p)) + '</strong>' + (p.goalieRole ? ' <span class="badge badge-pen">' + esc(p.goalieRole) + '</span>' : '') + '</td>';
+      html += '  <td style="text-align:center;font-weight:700;">' + tradTeam + '</td>';
+
+      if (rk === 1) {
+        html += '  <td rowspan="4" style="text-align:center;font-weight:900;background:#f8fafc;vertical-align:middle;">Group 1</td>';
+      } else if (rk === 5) {
+        html += '  <td rowspan="10" style="text-align:center;font-weight:900;background:#f8fafc;vertical-align:middle;">Group 2</td>';
+      } else if (rk === 15) {
+        var g3Span = Math.max(1, nonAffList.length - 14);
+        html += '  <td rowspan="' + g3Span + '" style="text-align:center;font-weight:900;background:#f8fafc;vertical-align:middle;">Group 3</td>';
+      }
+
+      html += '  <td style="' + (emhwG1.indexOf("Blue") === 0 ? blueStyle : redStyle) + '">' + emhwG1 + '</td>';
+      html += '  <td style="' + (emhwG2.indexOf("Blue") === 0 ? blueStyle : redStyle) + '">' + emhwG2 + '</td>';
+      html += '  <td style="text-align:center;"><div class="stepper"><button type="button" class="step-btn" data-action="move-rank" data-id="' + p.id + '" data-dir="-1">&uarr;</button><button type="button" class="step-btn" data-action="move-rank" data-id="' + p.id + '" data-dir="1">&darr;</button></div></td>';
+      html += '</tr>';
+    }
+
+    for (var af = 0; af < affList.length; af++) {
+      var ap = affList[af];
+      html += '<tr style="background:#fefce8;">';
+      html += '  <td class="num">Affiliate (*)</td>';
+      html += '  <td><strong>' + esc(formatPlayer(ap)) + '</strong></td>';
+      html += '  <td style="text-align:center;">Side ' + esc(ap.side) + '</td>';
+      html += '  <td style="text-align:center;">Affiliate</td>';
+      html += '  <td style="text-align:center;">As Needed</td>';
+      html += '  <td style="text-align:center;">As Needed</td>';
+      html += '  <td style="text-align:center;"><button type="button" class="btn btn-sm" data-action="slide-side" data-id="' + ap.id + '">Side ' + esc(ap.side) + '</button></td>';
+      html += '</tr>';
     }
     html += '</tbody></table></div></div>';
     return html;
@@ -2005,21 +2121,34 @@
     if (btnAlign) {
       btnAlign.onclick = function() {
         var g = getActiveGame();
+        var curSides = computeSides(g);
         var aList = [], bList = [];
         for (var i = 0; i < state.coaches.length; i++) {
           var cn = state.coaches[i];
           var kids = state.coachMap[cn] || [];
-          var side = "A";
+          if (!kids.length) continue;
+          var assignedSide = "";
           for (var j = 0; j < kids.length; j++) {
-            var kp = getPlayerById(kids[j]);
-            if (kp) { side = kp.side; break; }
+            var kidId = kids[j];
+            var onA = curSides.g1A.some(function(x) { return x.id === kidId; }) || (curSides.goalieA && curSides.goalieA.id === kidId);
+            var onB = curSides.g1B.some(function(x) { return x.id === kidId; }) || (curSides.goalieB && curSides.goalieB.id === kidId);
+            if (onA) { assignedSide = "A"; break; }
+            if (onB) { assignedSide = "B"; break; }
           }
-          if (side === "B") bList.push(cn);
-          else aList.push(cn);
+          if (!assignedSide) {
+            var kp = getPlayerById(kids[0]);
+            if (kp) assignedSide = kp.side || "A";
+          }
+          if (assignedSide === "B") {
+            if (bList.indexOf(cn) === -1) bList.push(cn);
+          } else if (assignedSide === "A") {
+            if (aList.indexOf(cn) === -1) aList.push(cn);
+          }
         }
         if (aList.length) g.sideACoaches = aList.join(", ");
         if (bList.length) g.sideBCoaches = bList.join(", ");
-        saveState(); showToast("Aligned coaches to kids");
+        saveState();
+        showToast("Aligned coaches to kids' active benches (A: " + (aList.join(", ") || "unchanged") + " | B: " + (bList.join(", ") || "unchanged") + ")");
       };
     }
 
@@ -2082,38 +2211,127 @@
       btnSnake.onclick = function() {
         var sorted = state.players.slice().sort(function(a, b) { return a.rank - b.rank; });
         for (var i = 0; i < sorted.length; i++) {
-          var m = i % 4;
-          sorted[i].side = (m === 0 || m === 3) ? "A" : "B";
+          sorted[i].side = (i % 2 === 0) ? "A" : "B";
         }
-        var gbd = getGameBenchData(getActiveGame().id);
+        var gm = getActiveGame();
+        var gbd = getGameBenchData(gm.id);
         gbd.customOrderA = [];
         gbd.customOrderB = [];
-        getActiveGame().splitMode = "Balanced A/B";
-        saveState(); showToast("Balanced A/B applied");
+        gm.splitMode = "Balanced A/B";
+        saveState(); showToast("Applied Balanced A/B (Team 1 / Team 2)");
       };
     }
 
-    var btnUnlockRank = document.getElementById("btnUnlockRankings");
-    var inpRankPass = document.getElementById("inpRankPasskey");
-    if (btnUnlockRank && inpRankPass) {
-      var tryUnlock = function() {
-        if (inpRankPass.value.trim() === String(state.rankingsPasskey)) {
-          state.rankingsUnlocked = true;
-          showToast("Rankings unlocked");
-        } else {
-          showToast("Incorrect passkey");
+    var btnMod = document.getElementById("btnAutoModified");
+    if (btnMod) {
+      btnMod.onclick = function() {
+        var sorted = state.players.slice().sort(function(a, b) { return a.rank - b.rank; });
+        for (var i = 0; i < sorted.length; i++) {
+          var rk = i + 1;
+          if (rk <= 4) sorted[i].side = "A";
+          else if (rk <= 14) sorted[i].side = (rk % 2 === 1) ? "A" : "B";
+          else sorted[i].side = "B";
         }
+        var gm = getActiveGame();
+        var gbd = getGameBenchData(gm.id);
+        gbd.customOrderA = [];
+        gbd.customOrderB = [];
+        gm.splitMode = "Modified A/B";
+        saveState(); showToast("Applied Modified A/B (EMHW Group 1/2/3)");
       };
-      btnUnlockRank.onclick = tryUnlock;
-      inpRankPass.onkeydown = function(e) { if (e.key === "Enter") tryUnlock(); };
     }
 
-    var btnLockRank = document.getElementById("btnLockRankings");
-    if (btnLockRank) {
-      btnLockRank.onclick = function() {
-        state.rankingsUnlocked = false;
-        state.openDrawer = "";
-        showToast("Rankings locked");
+    var btn1to18 = document.getElementById("btnAuto1to18");
+    if (btn1to18) {
+      btn1to18.onclick = function() {
+        var sorted = state.players.slice().sort(function(a, b) { return a.rank - b.rank; });
+        var half = Math.ceil(sorted.length / 2);
+        for (var i = 0; i < sorted.length; i++) {
+          sorted[i].side = (i < half) ? "A" : "B";
+        }
+        var gm = getActiveGame();
+        var gbd = getGameBenchData(gm.id);
+        gbd.customOrderA = [];
+        gbd.customOrderB = [];
+        gm.splitMode = "Top/Bottom 1-18";
+        saveState(); showToast("Applied 1-18 Tiered Split (#1-9 Side A / #10-18 Side B)");
+      };
+    }
+    var selShotBenchSide = document.getElementById("shotBenchSide");
+    if (selShotBenchSide) {
+      selShotBenchSide.onchange = function() {
+        var sc = getGameShotData(getActiveGame().id);
+        sc.activeShotSide = selShotBenchSide.value === "B" ? "B" : "A";
+        saveState(); render();
+      };
+    }
+
+    var btnLogShot = document.getElementById("btnLogShot");
+    if (btnLogShot) {
+      btnLogShot.onclick = function() {
+        var gm = getActiveGame();
+        var gbd = getGameBenchData(gm.id);
+        var sc = getGameShotData(gm.id);
+        var shotBench = sc.activeShotSide === "B" ? "B" : "A";
+        var activeB = shotBench === "B" ? gbd.benchB : gbd.benchA;
+        var curShiftNum = (activeB.currentShift || 0) + 1;
+        var team = document.getElementById("shotTeam").value || "Us";
+        var res = document.getElementById("shotResult").value || "Save";
+        var shooterEl = document.getElementById("shotShooter");
+        var shooterId = shooterEl ? shooterEl.value : "";
+        var shooterObj = shooterId ? getPlayerById(parseInt(shooterId, 10)) : null;
+
+        sc.team = team; sc.result = res; sc.shooterId = shooterId;
+        if (team === "Us") {
+          if (res === "Goal") {
+            if (shotBench === "B") { sc.sideBGoalsUs += 1; sc.sideBSogUs += 1; }
+            else { sc.sideAGoalsUs += 1; sc.sideASogUs += 1; }
+            if (shooterObj) shooterObj.goals = (shooterObj.goals || 0) + 1;
+          } else if (res === "Save") {
+            if (shotBench === "B") sc.sideBSogUs += 1;
+            else sc.sideASogUs += 1;
+          }
+        } else {
+          if (res === "Goal") {
+            if (shotBench === "B") { sc.sideBGoalsOpp += 1; sc.sideBSogOpp += 1; }
+            else { sc.sideAGoalsOpp += 1; sc.sideASogOpp += 1; }
+          } else if (res === "Save") {
+            if (shotBench === "B") sc.sideBSogOpp += 1;
+            else sc.sideASogOpp += 1;
+          }
+        }
+        syncGameTotals(gm, sc);
+        var nowStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        sc.shots.unshift({
+          ts: nowStr,
+          benchSide: shotBench,
+          shiftNum: curShiftNum,
+          team: team === "Us" ? getActiveTeam().name : gm.opponent,
+          shooter: shooterObj ? ("#" + shooterObj.num + " " + shooterObj.name.split(" ")[0]) : "",
+          iceZone: sc.iceZone,
+          netCell: sc.netCell,
+          result: res
+        });
+        saveState();
+        var dot = document.getElementById("puckDot");
+        if (dot) { dot.setAttribute("cx", "34"); dot.setAttribute("cy", "100"); }
+        setTimeout(function() { showToast("Side " + shotBench + ": " + res + " saved (Shift #" + curShiftNum + ")"); }, 120);
+      };
+    }
+
+    var btnResetScore = document.getElementById("btnResetScoreboard");
+    if (btnResetScore) {
+      btnResetScore.onclick = function() {
+        var gm = getActiveGame();
+        var sc = getGameShotData(gm.id);
+        sc.sideAGoalsUs = 0; sc.sideASogUs = 0;
+        sc.sideAGoalsOpp = 0; sc.sideASogOpp = 0;
+        sc.sideBGoalsUs = 0; sc.sideBSogUs = 0;
+        sc.sideBGoalsOpp = 0; sc.sideBSogOpp = 0;
+        sc.shots = [];
+        syncGameTotals(gm, sc);
+        gm.gf = null; gm.ga = null;
+        saveState(); showToast("Reset Side A & Side B scoreboards");
       };
     }
 
@@ -2467,40 +2685,63 @@
       if (act === "credit-player-goal") {
         var gmG = getActiveGame();
         var scG = getGameShotData(gmG.id);
+        var gBench = el.getAttribute("data-bench") === "B" ? "B" : "A";
         var gPlayer = getPlayerById(parseInt(el.getAttribute("data-id"), 10));
         if (gPlayer) {
           gPlayer.goals = (gPlayer.goals || 0) + 1;
-          scG.bruinsGoals += 1;
-          scG.bruinsSog += 1;
-          gmG.gf = scG.bruinsGoals;
+          if (gBench === "B") {
+            scG.sideBGoalsUs += 1;
+            scG.sideBSogUs += 1;
+          } else {
+            scG.sideAGoalsUs += 1;
+            scG.sideASogUs += 1;
+          }
+          syncGameTotals(gmG, scG);
           saveState();
-          showToast("GOAL! #" + gPlayer.num + " " + gPlayer.name);
+          showToast("Side " + gBench + " GOAL! #" + gPlayer.num + " " + gPlayer.name);
         }
         return;
+      }
+      if (act === "set-shot-side") {
+        var scS = getGameShotData(getActiveGame().id);
+        scS.activeShotSide = el.getAttribute("data-side") === "B" ? "B" : "A";
+        saveState(); render(); return;
       }
       if (act === "quick-score") {
         var gmQ = getActiveGame();
         var scQ = getGameShotData(gmQ.id);
+        var qBench = el.getAttribute("data-bench") === "B" ? "B" : "A";
         var qSide = el.getAttribute("data-side");
         var qType = el.getAttribute("data-type");
         var qDelta = parseInt(el.getAttribute("data-delta"), 10);
         if (qSide === "Us") {
           if (qType === "Goal") {
-            scQ.bruinsGoals = Math.max(0, scQ.bruinsGoals + qDelta);
-            if (qDelta > 0) scQ.bruinsSog += 1;
-            gmQ.gf = scQ.bruinsGoals;
+            if (qBench === "B") {
+              scQ.sideBGoalsUs = Math.max(0, scQ.sideBGoalsUs + qDelta);
+              if (qDelta > 0) scQ.sideBSogUs += 1;
+            } else {
+              scQ.sideAGoalsUs = Math.max(0, scQ.sideAGoalsUs + qDelta);
+              if (qDelta > 0) scQ.sideASogUs += 1;
+            }
           } else {
-            scQ.bruinsSog = Math.max(0, scQ.bruinsSog + qDelta);
+            if (qBench === "B") scQ.sideBSogUs = Math.max(0, scQ.sideBSogUs + qDelta);
+            else scQ.sideASogUs = Math.max(0, scQ.sideASogUs + qDelta);
           }
         } else {
           if (qType === "Goal") {
-            scQ.oppGoals = Math.max(0, scQ.oppGoals + qDelta);
-            if (qDelta > 0) scQ.oppSog += 1;
-            gmQ.ga = scQ.oppGoals;
+            if (qBench === "B") {
+              scQ.sideBGoalsOpp = Math.max(0, scQ.sideBGoalsOpp + qDelta);
+              if (qDelta > 0) scQ.sideBSogOpp += 1;
+            } else {
+              scQ.sideAGoalsOpp = Math.max(0, scQ.sideAGoalsOpp + qDelta);
+              if (qDelta > 0) scQ.sideASogOpp += 1;
+            }
           } else {
-            scQ.oppSog = Math.max(0, scQ.oppSog + qDelta);
+            if (qBench === "B") scQ.sideBSogOpp = Math.max(0, scQ.sideBSogOpp + qDelta);
+            else scQ.sideASogOpp = Math.max(0, scQ.sideASogOpp + qDelta);
           }
         }
+        syncGameTotals(gmQ, scQ);
         saveState(); render(); return;
       }
       if (act === "pick-net") {
